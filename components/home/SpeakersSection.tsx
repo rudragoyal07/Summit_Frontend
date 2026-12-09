@@ -5,6 +5,7 @@ import SpeakerCard from "@/components/home/SpeakerCard";
 import PastGuestsStrip from "@/components/home/PastGuestsStrip";
 import { KEYNOTE_SPEAKER, SIDE_SPEAKERS, SPEAKER_SPARKLES } from "@/data/speakers";
 import { cn } from "@/lib/cn";
+import SplitText from "@/components/ui/SplitText";
 
 /** Figma positions of the two rotated card boxes inside the 1440-wide speakers area. */
 const CARD_POSITIONS = ["md:left-[150px] md:top-[346.55px]", "md:left-[906.8px] md:top-[335.55px]"];
@@ -18,7 +19,7 @@ export default function SpeakersSection() {
           id="speakers-title"
           className="whitespace-nowrap px-5 font-satoshi text-[40px] font-bold leading-[normal] text-white md:px-10 md:text-[48px] min-[1440px]:absolute min-[1440px]:left-[80px] min-[1440px]:top-0 min-[1440px]:px-0 min-[1440px]:text-[56px]"
         >
-          Speakers
+          <SplitText text="Speakers" />
         </h2>
 
         {/* Figma y 2357 overlaps the top of the speakers area (y 2365) — kept as designed. */}

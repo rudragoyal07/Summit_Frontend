@@ -6,6 +6,7 @@ import LoadMoreButton from "@/components/workshops/LoadMoreButton";
 import WorkshopGridCard from "@/components/workshops/WorkshopGridCard";
 import WorkshopsToolbar from "@/components/workshops/WorkshopsToolbar";
 import { WORKSHOP_DAY_FILTERS, WORKSHOPS, WORKSHOPS_PAGE_SIZE, type Workshop, type WorkshopDay } from "@/data/workshops";
+import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 
 const GRID_ID = "workshop-results";
 
@@ -81,15 +82,15 @@ export default function WorkshopGrid() {
           layout={!reduce}
           className="mt-[32px] grid grid-cols-1 gap-[20px] md:grid-cols-2 lg:mt-[48px] lg:grid-cols-3 lg:gap-[25px]"
         >
-          <AnimatePresence initial={false} mode="popLayout">
-            {shown.map((w) => (
+          <AnimatePresence mode="popLayout">
+            {shown.map((w, i) => (
               <motion.li
                 key={w.id}
                 layout={!reduce}
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={reduce ? false : { opacity: 0, y: 32, filter: "blur(8px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                 exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: (i % 3) * 0.07, layout: { duration: 0.5, ease: EASE_OUT_EXPO } }}
                 className="flex"
               >
                 <WorkshopGridCard workshop={w} />

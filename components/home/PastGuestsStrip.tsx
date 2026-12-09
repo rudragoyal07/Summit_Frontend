@@ -1,4 +1,4 @@
-// "Our Recent Past Guests" strip (Figma 410:2262): continuous marquee, pauses on hover; hovered card scales up.
+// "Our Recent Past Guests" strip (Figma 410:2262): continuous marquee, pauses on hover; hovered card lifts up.
 import Marquee from "@/components/ui/Marquee";
 import PastGuestCard from "@/components/home/PastGuestCard";
 import { PAST_GUESTS } from "@/data/pastGuests";

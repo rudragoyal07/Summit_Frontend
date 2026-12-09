@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import { ROUTES } from "@/lib/routes";
+import SplitText from "@/components/ui/SplitText";
+import Reveal from "@/components/ui/Reveal";
 
 /** Figma frame 386:1989 (734×517): artwork plus three #000718 edge fades. Inner positions are % of the frame. */
 function HeroArt() {
@@ -42,13 +44,15 @@ export default function ExpoHero() {
           id="expo-hero-title"
           className="whitespace-nowrap font-satoshi text-[52px] font-bold leading-[normal] text-white sm:text-[72px] lg:text-[88px]"
         >
-          Startup Expo
+          <SplitText text="Startup Expo" onMount delay={0.15} />
         </h1>
+        <Reveal delay={0.45}>
         <p className="mt-[8px] max-w-[620px] font-rubik text-[16px] font-normal leading-[1.55] text-[rgba(255,255,255,0.75)] sm:text-[18px] lg:mt-px lg:max-w-[500px] xl:max-w-[560px] min-[1440px]:max-w-[620px]">
           Three days where India&apos;s most promising startups meet the investors, founders and talent who can take them
           further. Walk the floor, pitch, hire, and get hired.
         </p>
-        <div className="mt-[32px] flex flex-wrap items-start gap-[12px]">
+        </Reveal>
+        <Reveal delay={0.6} className="mt-[32px] flex flex-wrap items-start gap-[12px]">
           <Button variant="primary" size="sm" href={ROUTES.signup} className="h-[46px] w-[198px]">
             Apply for Stall
           </Button>
@@ -58,7 +62,7 @@ export default function ExpoHero() {
           >
             Get a visitor pass
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

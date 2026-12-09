@@ -2,6 +2,8 @@
 import SectionLabel from "@/components/ui/SectionLabel";
 import NetworkingCard from "@/components/startup-expo/NetworkingCard";
 import { networkingEvents } from "@/data/startupExpo";
+import SplitText from "@/components/ui/SplitText";
+import Reveal from "@/components/ui/Reveal";
 
 export default function NetworkingSection() {
   return (
@@ -14,16 +16,16 @@ export default function NetworkingSection() {
         id="expo-networking-title"
         className="mt-[20px] font-rubik text-[32px] font-medium leading-[normal] tracking-[-0.64px] text-white sm:text-[44px] sm:tracking-[-0.88px]"
       >
-        Meet the people who matter
+        <SplitText text="Meet the people who matter" />
       </h2>
       <p className="mt-[10px] font-rubik text-[16px] font-normal leading-[normal] text-[rgba(255,255,255,0.65)]">
         Curated sessions built for real conversations, not business-card swaps.
       </p>
       <ul className="mt-[31px] grid grid-cols-1 gap-[24px] lg:grid-cols-2">
-        {networkingEvents.map((event) => (
-          <li key={event.number}>
+        {networkingEvents.map((event, i) => (
+          <Reveal as="li" key={event.number} delay={(i % 2) * 0.1 + Math.floor(i / 2) * 0.06}>
             <NetworkingCard event={event} />
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

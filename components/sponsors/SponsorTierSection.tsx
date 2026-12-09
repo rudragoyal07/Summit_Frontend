@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import SponsorLogoTile from "@/components/sponsors/SponsorLogoTile";
 import { cn } from "@/lib/cn";
 import type { TierSponsor } from "@/data/sponsors";
+import Reveal from "@/components/ui/Reveal";
 
 export interface SponsorTierSectionProps {
   label: string;
@@ -23,11 +24,13 @@ export default function SponsorTierSection({ label, sponsors = [], children, cla
         <span aria-hidden className="h-px min-w-px flex-1 bg-[rgba(255,255,255,0.12)]" />
       </div>
       {children ?? (
+        <Reveal y={24}>
         <ul className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 min-[1440px]:ml-[1px] min-[1440px]:w-[1278px] min-[1440px]:grid-cols-[repeat(6,213px)]">
           {sponsors.map((s) => (
             <SponsorLogoTile key={s.name} name={s.name} logoSrc={s.logoSrc} />
           ))}
         </ul>
+        </Reveal>
       )}
     </section>
   );

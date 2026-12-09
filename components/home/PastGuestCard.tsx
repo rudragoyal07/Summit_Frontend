@@ -1,8 +1,9 @@
-// Past guest card (Figma 410:2263 small / 410:2278 large): gradient tile, cut-out photo, blue label band; springs up on hover.
+// Past guest card (Figma 410:2263 small / 410:2278 large): gradient tile, cut-out photo, blue label band; lifts smoothly upward on hover.
 "use client";
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import type { PastGuest } from "@/data/pastGuests";
 
@@ -38,10 +39,15 @@ export default function PastGuestCard({ guest, className }: PastGuestCardProps) 
   const s = SIZES[guest.size];
   return (
     <motion.figure
-      className={cn("relative shrink-0 overflow-clip rounded-[8px]", s.card, className)}
+      // Grows from its bottom edge so the hover reads as a lift, not an in-place swell; glow fades in with it.
+      className={cn(
+        "relative shrink-0 origin-bottom overflow-clip rounded-[8px] shadow-[0_0_0_0_rgba(91,124,255,0)] transition-shadow duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-[0_18px_40px_-12px_rgba(91,124,255,0.55)] motion-reduce:transition-none",
+        s.card,
+        className,
+      )}
       style={{ backgroundImage: "linear-gradient(134.21deg, rgb(121, 222, 252) 2.341%, rgb(223, 163, 217) 85.26%)" }}
-      whileHover={reduce ? undefined : { scale: 1.15, zIndex: 10 }}
-      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+      whileHover={reduce ? undefined : { y: -14, scale: 1.08, zIndex: 10 }}
+      transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
     >
       <div className={cn("absolute", s.photo)}>
         <Image src={guest.photo} alt={guest.name} fill sizes={s.sizes} className="pointer-events-none object-cover object-bottom" />

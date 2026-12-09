@@ -5,6 +5,7 @@ import NetworkingSection from "@/components/startup-expo/NetworkingSection";
 import InvestorsSection from "@/components/startup-expo/InvestorsSection";
 import FeaturedStartupsSection from "@/components/startup-expo/FeaturedStartupsSection";
 import ApplyBand from "@/components/startup-expo/ApplyBand";
+import Reveal from "@/components/ui/Reveal";
 
 export default function StartupExpoContent() {
   return (
@@ -24,9 +25,9 @@ export default function StartupExpoContent() {
       <div className="mt-[80px] lg:mt-[120px]">
         <FeaturedStartupsSection />
       </div>
-      <div className="mt-[64px] lg:mt-[100px]">
+      <Reveal className="mt-[64px] lg:mt-[100px]">
         <ApplyBand />
-      </div>
+      </Reveal>
     </div>
   );
 }

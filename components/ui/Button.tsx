@@ -1,4 +1,4 @@
-// Shared button/link: primary = Figma "Register button", outline = Figma "Button / Login", ghost = text button.
+// Shared button/link: primary = Figma "Register button" (with hover light sweep), outline = Figma "Button / Login", ghost = text button.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -26,7 +26,8 @@ const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
 };
 
 const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-[#1e74ff] text-white hover:bg-[#3a86ff] hover:shadow-[0px_0px_18.1px_0px_rgba(31,92,255,0.46)]",
+  primary:
+    "relative isolate before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-[45%] before:-translate-x-[160%] before:skew-x-[-20deg] before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] before:transition-transform before:duration-[900ms] before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:before:translate-x-[330%] motion-reduce:before:hidden bg-[#1e74ff] text-white hover:bg-[#3a86ff] hover:shadow-[0px_0px_18.1px_0px_rgba(31,92,255,0.46)]",
   outline:
     "bg-[rgba(255,255,255,0.04)] border border-solid border-[rgba(255,255,255,0.4)] text-[rgba(255,255,255,0.85)] hover:bg-[rgba(255,255,255,0.1)] hover:border-[rgba(255,255,255,0.6)]",
   ghost: "bg-transparent text-[rgba(255,255,255,0.85)] hover:bg-[rgba(255,255,255,0.1)]",

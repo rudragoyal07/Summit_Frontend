@@ -7,6 +7,8 @@ import { useMemo, useState } from "react";
 import EventCard from "@/components/home/EventCard";
 import { EVENTS } from "@/data/events";
 import { ROUTES } from "@/lib/routes";
+import SplitText from "@/components/ui/SplitText";
+import Reveal from "@/components/ui/Reveal";
 
 /** Thin bracket-cornered frame around the section (Figma 410:2115, 1440×1051.2 at page y 1185.4, opacity 0.7). */
 function CornerMark({ dim }: { dim?: boolean }) {
@@ -55,7 +57,7 @@ export default function EventsSection() {
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-start gap-[32px] px-[20px] pb-[72px] pt-[56px] sm:px-[40px] lg:gap-[40px] lg:px-[64px] lg:pb-[120px] lg:pt-[80px] min-[1440px]:px-[80px]">
         <div className="flex w-full flex-col items-start gap-[20px] sm:flex-row sm:items-end sm:justify-between">
           <h2 id="events-heading" className="whitespace-nowrap font-satoshi text-[40px] font-bold leading-[normal] text-white sm:text-[48px] lg:text-[56px]">
-            Events
+            <SplitText text="Events" />
           </h2>
           <label className="flex w-full items-center gap-[12px] overflow-clip rounded-[4px] border border-solid border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] px-[12px] py-[14px] backdrop-blur-[8px] transition-colors focus-within:border-[rgba(179,199,255,0.6)] sm:w-[320px] lg:w-[380px]">
             <Image src="/icons/home/events-icon-search.svg" alt="" width={18} height={18} unoptimized className="size-[18px] shrink-0" />
@@ -73,10 +75,10 @@ export default function EventsSection() {
 
         {filtered.length > 0 ? (
           <ul className="grid w-full grid-cols-1 gap-[25px] sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((event) => (
-              <li key={event.slug}>
+            {filtered.map((event, i) => (
+              <Reveal as="li" key={event.slug} delay={(i % 3) * 0.08 + Math.floor(i / 3) * 0.06}>
                 <EventCard event={event} />
-              </li>
+              </Reveal>
             ))}
           </ul>
         ) : (

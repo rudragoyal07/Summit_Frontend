@@ -4,6 +4,7 @@ import EventKeyInfo from "@/components/event-details/EventKeyInfo";
 import EventSection from "@/components/event-details/EventSection";
 import EventStageList from "@/components/event-details/EventStageList";
 import { ED_ICONS, type EventDetails } from "@/data/eventDetails";
+import SplitText from "@/components/ui/SplitText";
 
 interface EventMainColumnProps {
   event: EventDetails;
@@ -36,7 +37,9 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
             </li>
           ))}
         </ul>
-        <h1 className="font-satoshi text-[38px] font-bold leading-[normal] text-white sm:text-[48px] lg:text-[56px]">{event.title}</h1>
+        <h1 className="font-satoshi text-[38px] font-bold leading-[normal] text-white sm:text-[48px] lg:text-[56px]">
+          <SplitText text={event.title} onMount delay={0.2} />
+        </h1>
         <p className="w-full font-rubik text-[16px] font-normal leading-[1.55] text-[rgba(255,255,255,0.75)] sm:text-[18px]">{event.description}</p>
       </div>
 

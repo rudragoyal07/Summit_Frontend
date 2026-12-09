@@ -5,6 +5,7 @@ import PassesDecorArt from "@/components/passes/PassesDecorArt";
 import PassesHelpStrip from "@/components/passes/PassesHelpStrip";
 import PassesHero from "@/components/passes/PassesHero";
 import { PASSES } from "@/data/passes";
+import Reveal from "@/components/ui/Reveal";
 
 export default function PassesContent() {
   return (
@@ -16,21 +17,24 @@ export default function PassesContent() {
 
         <div className="mx-auto mt-[40px] grid w-full max-w-[410px] grid-cols-1 items-start gap-[24px] lg:mt-[48px] lg:max-w-none lg:grid-cols-2 xl:grid-cols-3 min-[1440px]:mx-0 min-[1440px]:mt-[54px] min-[1440px]:w-[1278px] min-[1440px]:grid-cols-[repeat(3,410px)]">
           {PASSES.map((pass, i) => (
-            <PassCard
+            <Reveal
               key={pass.id}
-              pass={pass}
-              className={i === PASSES.length - 1 ? "lg:col-span-2 lg:mx-auto lg:max-w-[calc(50%-12px)] xl:col-span-1 xl:max-w-none" : undefined}
-            />
+              delay={0.35 + i * 0.12}
+              y={44}
+              className={i === PASSES.length - 1 ? "w-full lg:col-span-2 lg:mx-auto lg:max-w-[calc(50%-12px)] xl:col-span-1 xl:max-w-none" : "w-full"}
+            >
+              <PassCard pass={pass} />
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-[32px] min-[1440px]:mt-[38px]">
+        <Reveal className="mt-[32px] min-[1440px]:mt-[38px]">
           <ExpoPassBand />
-        </div>
+        </Reveal>
 
-        <div className="mt-[40px] min-[1440px]:mt-[56px]">
+        <Reveal className="mt-[40px] min-[1440px]:mt-[56px]">
           <PassesHelpStrip />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

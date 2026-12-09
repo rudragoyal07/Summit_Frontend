@@ -3,6 +3,8 @@ import Image from "next/image";
 import SectionLabel from "@/components/ui/SectionLabel";
 import InvestorCard from "@/components/startup-expo/InvestorCard";
 import { investors, investorStats } from "@/data/startupExpo";
+import SplitText from "@/components/ui/SplitText";
+import Reveal from "@/components/ui/Reveal";
 
 export default function InvestorsSection() {
   return (
@@ -18,7 +20,7 @@ export default function InvestorsSection() {
             id="expo-investors-title"
             className="font-rubik text-[32px] font-medium leading-[normal] tracking-[-0.64px] text-white sm:text-[44px] sm:tracking-[-0.88px]"
           >
-            Meet the investors
+            <SplitText text="Meet the investors" />
           </h2>
           <p className="mt-[10px] max-w-[620px] font-rubik text-[16px] font-normal leading-[1.55] text-[rgba(255,255,255,0.65)]">
             Partners and angels from leading funds, scouting startups across all three days. Book a slot through Investor
@@ -40,9 +42,9 @@ export default function InvestorsSection() {
 
       <ul className="mt-[40px] grid grid-cols-1 gap-[24px] sm:grid-cols-2 md:grid-cols-3 lg:mt-[48px] lg:grid-cols-4">
         {investors.map((investor, i) => (
-          <li key={`${investor.role}-${i}`}>
+          <Reveal as="li" key={`${investor.role}-${i}`} delay={(i % 4) * 0.08 + Math.floor(i / 4) * 0.06}>
             <InvestorCard investor={investor} />
-          </li>
+          </Reveal>
         ))}
       </ul>
 

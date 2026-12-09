@@ -3,6 +3,7 @@ import Image from "next/image";
 import SectionLabel from "@/components/ui/SectionLabel";
 import StartupLogoTile from "@/components/startup-expo/StartupLogoTile";
 import { featuredStartups } from "@/data/startupExpo";
+import Reveal from "@/components/ui/Reveal";
 
 export default function FeaturedStartupsSection() {
   return (
@@ -13,10 +14,10 @@ export default function FeaturedStartupsSection() {
       </div>
       {/* Figma grid: x81, 1278 wide (1px inset on each side of the 1280 content box). */}
       <ul className="mt-[24px] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 min-[1440px]:mx-px">
-        {featuredStartups.map((startup) => (
-          <li key={startup.name}>
+        {featuredStartups.map((startup, i) => (
+          <Reveal as="li" key={startup.name} delay={(i % 6) * 0.05 + Math.floor(i / 6) * 0.08} y={16} blur={false}>
             <StartupLogoTile startup={startup} />
-          </li>
+          </Reveal>
         ))}
       </ul>
       <div className="mt-[28px] flex justify-center">

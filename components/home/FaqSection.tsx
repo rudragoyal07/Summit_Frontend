@@ -3,6 +3,8 @@
 import { useState } from "react";
 import FaqItem from "@/components/home/FaqItem";
 import { faqs } from "@/data/faqs";
+import SplitText from "@/components/ui/SplitText";
+import Reveal from "@/components/ui/Reveal";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -11,7 +13,7 @@ export default function FaqSection() {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[32px] px-[20px] py-[56px] sm:px-[40px] lg:flex-row lg:items-start lg:justify-between lg:gap-[40px] lg:px-[80px] lg:pt-[80px] min-[1440px]:pb-0">
         <div className="lg:w-[360px] lg:shrink-0">
           <h2 id="faqs-heading" className="font-satoshi text-[36px] font-bold leading-[normal] text-white sm:text-[44px] lg:text-[56px]">
-            FAQs
+            <SplitText text="FAQs" />
           </h2>
           <p className="mt-[16px] max-w-[360px] font-rubik text-[15px] font-normal leading-[1.55] text-[rgba(255,255,255,0.7)] sm:text-[16px] lg:mt-[60px]">
             Everything you need to know about E-Summit&apos;27. Can&apos;t find an answer? Reach out to the team.
@@ -25,6 +27,7 @@ export default function FaqSection() {
         </div>
         <div className="w-full border-t border-solid border-[rgba(255,255,255,0.12)] lg:max-w-[760px]">
           {faqs.map((faq, i) => (
+            <Reveal key={faq.question} delay={i * 0.06} y={18} blur={false}>
             <FaqItem
               key={faq.question}
               id={`faq-${i}`}
@@ -32,6 +35,7 @@ export default function FaqSection() {
               open={openIndex === i}
               onToggle={() => setOpenIndex((prev) => (prev === i ? null : i))}
             />
+            </Reveal>
           ))}
         </div>
       </div>

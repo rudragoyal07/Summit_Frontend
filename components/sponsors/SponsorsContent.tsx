@@ -4,6 +4,7 @@ import SponsorTierSection from "@/components/sponsors/SponsorTierSection";
 import SponsorsHero from "@/components/sponsors/SponsorsHero";
 import TitleSponsorBlock from "@/components/sponsors/TitleSponsorBlock";
 import { SPONSOR_TIERS, TITLE_SPONSORS } from "@/data/sponsors";
+import Reveal from "@/components/ui/Reveal";
 
 export default function SponsorsContent() {
   return (
@@ -12,8 +13,10 @@ export default function SponsorsContent() {
 
       <SponsorTierSection label="[ TITLE SPONSORS ]" className="mt-[56px] lg:mt-[88px]">
         <div className="grid w-full grid-cols-1 gap-[24px] lg:grid-cols-2">
-          {TITLE_SPONSORS.map((sponsor) => (
-            <TitleSponsorBlock key={sponsor.name} {...sponsor} />
+          {TITLE_SPONSORS.map((sponsor, i) => (
+            <Reveal key={sponsor.name} delay={i * 0.12} y={40}>
+              <TitleSponsorBlock {...sponsor} />
+            </Reveal>
           ))}
         </div>
       </SponsorTierSection>
@@ -27,9 +30,9 @@ export default function SponsorsContent() {
         />
       ))}
 
-      <div className="mt-[56px] lg:mt-[72px]">
+      <Reveal className="mt-[56px] lg:mt-[72px]">
         <BecomeSponsorBand />
-      </div>
+      </Reveal>
     </div>
   );
 }

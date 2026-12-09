@@ -6,6 +6,7 @@ import {
   animate,
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
@@ -14,6 +15,7 @@ import {
 } from "framer-motion";
 import ECellCard from "@/components/home/ECellCard";
 import { ecells } from "@/data/ecells";
+import SplitText from "@/components/ui/SplitText";
 
 /** Card width (296) + gap (24). */
 const STEP = 320;
@@ -56,6 +58,9 @@ function ArrowButton({ direction, onClick }: ArrowButtonProps) {
 
 export default function ECellNetworkSection() {
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  // Only drift while the section is on screen, so the loop costs nothing elsewhere on the page.
+  const onScreen = useInView(sectionRef, { margin: "200px 0px" });
   const x = useMotionValue(0);
   const paused = useRef(false);
   const nudging = useRef(false);
@@ -64,7 +69,7 @@ export default function ECellNetworkSection() {
   const [active, setActive] = useState(0);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion || paused.current || nudging.current) return;
+    if (reduceMotion || !onScreen || paused.current || nudging.current) return;
     x.set(wrap(x.get() - (SPEED * delta) / 1000));
   });
 
@@ -109,7 +114,7 @@ export default function ECellNetworkSection() {
   };
 
   return (
-    <section aria-labelledby="ecell-network-heading" className="relative w-full overflow-hidden pb-[56px] min-[1440px]:h-[680px] min-[1440px]:pb-0">
+    <section ref={sectionRef} aria-labelledby="ecell-network-heading" className="relative w-full overflow-hidden pb-[56px] min-[1440px]:h-[680px] min-[1440px]:pb-0">
       <div className="mx-auto w-full max-w-[1440px] px-[20px] pt-[56px] sm:px-[40px] lg:px-[80px] lg:pt-[80px]">
         <div className="flex flex-col gap-[24px] lg:flex-row lg:items-start lg:justify-between min-[1440px]:h-[152px]">
           <div>
@@ -117,7 +122,7 @@ export default function ECellNetworkSection() {
               id="ecell-network-heading"
               className="font-satoshi text-[34px] font-bold leading-[1.2] tracking-[-0.68px] sm:leading-[normal] text-white sm:text-[44px] sm:tracking-[-0.88px] lg:whitespace-nowrap lg:text-[56px] lg:tracking-[-1.12px]"
             >
-              United Network of <span className="whitespace-nowrap">E-Cells</span>
+              <SplitText text="United Network of E-Cells" />
             </h2>
             <p className="mt-[16px] max-w-[560px] font-rubik text-[15px] font-normal leading-[1.55] text-[rgba(255,255,255,0.7)] sm:text-[17px] lg:mt-[24px]">
               Celebrating the spirit of entrepreneurship together with leading E-Cells across the country.

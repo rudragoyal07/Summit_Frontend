@@ -9,6 +9,7 @@ import WorkshopCard from "@/components/home/WorkshopCard";
 import WorkshopsCarouselArrows from "@/components/home/WorkshopsCarouselArrows";
 import { HOME_WORKSHOPS, HOME_WORKSHOPS_INITIAL_INDEX } from "@/data/homeWorkshops";
 import { cn } from "@/lib/cn";
+import SplitText from "@/components/ui/SplitText";
 
 const TRACK_ID = "home-workshops-track";
 const PROGRESS_WIDTH = 200;
@@ -116,7 +117,7 @@ export default function WorkshopsSection() {
             id="workshops-title"
             className="whitespace-nowrap font-satoshi text-[40px] font-bold leading-[normal] text-white md:text-[48px] min-[1440px]:text-[56px]"
           >
-            Workshops
+            <SplitText text="Workshops" />
           </h2>
           <WorkshopsCarouselArrows
             controls={TRACK_ID}
