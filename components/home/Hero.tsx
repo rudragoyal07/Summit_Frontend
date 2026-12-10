@@ -1,4 +1,4 @@
-// Full-bleed home hero (Figma 410:2141): twilight-ruins artwork, "e-summit'27" title art, Cinzel tagline and live countdown.
+// Full-bleed home hero (Figma 410:2141): twilight-ruins artwork, "e-summit'27" title art, Cinzel tagline, live countdown, Login + Get Tickets.
 // Load: slow cinematic zoom-out, title and tagline focus in, countdown rises. Scroll: cinematic depth — the artwork lags behind
 // (parallax) with a slow push-in while night rises softly from below; the title, tagline and countdown drift apart and fade.
 "use client";
@@ -7,6 +7,9 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Countdown from "@/components/home/Countdown";
+import Button from "@/components/ui/Button";
+import CtaButton from "@/components/ui/CtaButton";
+import { ROUTES } from "@/lib/routes";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 
 /** Night rising from below: transparent at the top, the page colour at the bottom (moves up as you scroll). */
@@ -57,7 +60,7 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} aria-label="E-Summit'27" className="relative w-full min-[1440px]:h-[1005px]">
-      <div className="relative flex h-[600px] w-full flex-col items-center overflow-clip px-[20px] pt-[138px] sm:h-[780px] sm:pt-[193px] lg:h-[900px] lg:pt-[209px] min-[1440px]:h-full min-[1440px]:pt-[219.58px]">
+      <div className="relative flex h-[680px] w-full flex-col items-center overflow-clip px-[20px] pt-[138px] sm:h-[820px] sm:pt-[193px] lg:h-[900px] lg:pt-[209px] min-[1440px]:h-full min-[1440px]:pt-[219.58px]">
         {/* Scroll-linked artwork (parallax + push-in); the inner layer runs the one-off load zoom. */}
         <motion.div
           aria-hidden="true"
@@ -121,6 +124,13 @@ export default function Hero() {
           <motion.div className="will-change-transform" style={{ y: countdownY, opacity: countdownOpacity }}>
             <motion.div {...enter(0.7, { y: 28 })}>
               <Countdown className="relative mt-[36px] sm:mt-[42.8px]" />
+            </motion.div>
+            {/* Same pair as the mobile menu footer: equal widths, side by side at every size. */}
+            <motion.div className="mt-[24px] flex w-full items-center justify-center gap-[12px] sm:mt-[32px] sm:gap-[16px]" {...enter(0.85, { y: 20 })}>
+              <Button variant="outline" size="md" href={ROUTES.login} className="h-[48px] w-[140px] backdrop-blur-[8px] sm:w-[168px]">
+                Login
+              </Button>
+              <CtaButton href={ROUTES.passes} className="h-[48px] w-[140px] sm:w-[168px]" />
             </motion.div>
           </motion.div>
         </div>

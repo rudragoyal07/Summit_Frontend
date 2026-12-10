@@ -1,5 +1,7 @@
-// Home "Testimonials" (Figma 410:2336): quote cards in two aligned, centred rows on desktop (4 + 3), 2 per row on tablet, 1 on mobile.
+// Home "Testimonials" (Figma 410:2336): quote cards in two aligned, centred rows on desktop (4 + 3), 2 per row on tablet, a continuous auto-scrolling carousel on mobile.
 import TestimonialCard from "@/components/home/TestimonialCard";
+import Marquee from "@/components/ui/Marquee";
+import Reveal from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { testimonialColumns, type Testimonial } from "@/data/testimonials";
 
@@ -22,8 +24,18 @@ export default function TestimonialsSection() {
         >
           <SplitText text="Testimonials" />
         </h2>
+        {/* Mobile: full-bleed, never-pausing marquee (~2 cards on screen). Fixed card height keeps every card aligned. */}
+        <Reveal className="-mx-[20px] mt-[32px] sm:-mx-[40px] md:hidden motion-reduce:hidden" y={20} blur={false}>
+          <Marquee speed={40} pauseOnHover={false}>
+            {readingOrder.map((testimonial) => (
+              <div key={testimonial.quote} className="flex h-[320px] w-[46vw] min-[390px]:h-[300px] min-[430px]:h-[280px] sm:h-[240px] min-w-[168px] max-w-[260px] shrink-0 pr-[12px]">
+                <TestimonialCard testimonial={testimonial} compact className="h-full" />
+              </div>
+            ))}
+          </Marquee>
+        </Reveal>
         {/* Flex lines stretch, so every card in a row shares one top, one height and one author baseline; a short last row is centred. */}
-        <div className="mt-[32px] flex flex-wrap justify-center gap-[16px] sm:gap-[25px] lg:mt-[44px]">
+        <div className="mt-[32px] hidden flex-wrap justify-center gap-[16px] sm:gap-[25px] md:flex lg:mt-[44px] motion-reduce:flex">
           {readingOrder.map((testimonial, i) => (
             <TestimonialCard
               key={testimonial.quote}
