@@ -3,13 +3,18 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { type CSSProperties, useRef } from "react";
+import CitadelLights from "./CitadelLights";
+import HeroTraveler from "./HeroTraveler";
+import styles from "./HeroSky.module.css";
 import Countdown from "@/components/home/Countdown";
 import Button from "@/components/ui/Button";
 import CtaButton from "@/components/ui/CtaButton";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import { SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
 import { ROUTES } from "@/lib/routes";
+
+const SKY_STARS = [[11, 15], [19, 11], [47, 13], [58, 11], [74, 9], [93, 21]];
 
 const NIGHT_RISE =
   "linear-gradient(180deg, rgba(0, 7, 24, 0) 0%, rgba(0, 7, 24, 0.56) 44%, rgba(0, 7, 24, 0.94) 76%, #000718 100%)";
@@ -27,11 +32,14 @@ export default function Hero() {
   });
   const still = reduce === true;
 
-  const artY = useTransform(p, [0, 1], ["0%", still ? "0%" : "28%"]);
-  const artScale = useTransform(p, [0, 1], [1, still ? 1 : 1.09]);
+  const artY = useTransform(p, [0, 1], ["0%", still ? "0%" : "18%"]);
+  const artScale = useTransform(p, [0, .42, 1], still ? [1, 1, 1] : [1, 1.75, 2.12]);
+  const nearScale = useTransform(p, [0, .44], [1, still ? 1 : 1.5]);
+  const nearOpacity = useTransform(p, [.08, .42], [1, still ? 1 : 0]);
+  const skyScale = useTransform(p, [0, .6], [1, still ? 1 : 1.24]);
   const nightY = useTransform(p, [0, 1], ["100%", "10%"]);
   const titleY = useTransform(p, [0, 1], [0, still ? 0 : -170]);
-  const titleScale = useTransform(p, [0, 0.7], [1, still ? 1 : 0.93]);
+  const titleScale = useTransform(p, [0, 0.7], [1, still ? 1 : 1.36]);
   const taglineY = useTransform(p, [0, 1], [0, still ? 0 : -125]);
   const countdownY = useTransform(p, [0, 1], [0, still ? 0 : -70]);
   const titleOpacity = useTransform(p, [0.06, 0.54], [1, 0]);
@@ -48,12 +56,12 @@ export default function Hero() {
         };
 
   return (
-    <section id="hero" ref={sectionRef} aria-label="E-Summit'27" className="relative min-h-[100svh] w-full">
-      <div className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-clip px-[20px] pb-[72px] pt-[124px] sm:pt-[144px]">
+    <section id="hero" ref={sectionRef} aria-label="E-Summit'27" className={`${styles.shot} relative min-h-[100svh] w-full`}>
+      <div className={`${styles.stage} relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-clip px-[20px] pb-[72px] max-[900px]:pb-[min(200px,calc(16svh+16vw+12px))] pt-[124px] sm:pt-[144px]`}>
         {/* Bespoke architectural citadel backdrop with parallax depth */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 origin-center will-change-transform"
+          className="pointer-events-none absolute inset-0 origin-[50%_70%] will-change-transform"
           style={{ y: artY, scale: artScale }}
         >
           <motion.div
@@ -62,15 +70,20 @@ export default function Hero() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ scale: { duration: 2.2, ease: EASE_OUT_EXPO }, opacity: { duration: 1.0, ease: "easeOut" } }}
           >
-            <Image
-              src="/images/home/hero-citadel-horizon.jpg"
-              alt=""
-              fill
-              priority
-              quality={92}
-              sizes="100vw"
-              className="pointer-events-none select-none object-cover object-center"
-            />
+            {[styles.skyline, styles.horizonMist].map((layer) => (
+              <Image
+                key={layer}
+                src="/images/home/hero-citadel-horizon.jpg"
+                alt=""
+                fill
+                priority
+                quality={92}
+                sizes="100vw"
+                className={`pointer-events-none select-none object-cover object-center ${layer}`}
+              />
+            ))}
+            <div className={styles.afterglow} />
+            <CitadelLights />
           </motion.div>
         </motion.div>
 
@@ -94,6 +107,25 @@ export default function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] bg-gradient-to-b from-[rgba(0,7,24,0)] via-[#000718]/78 to-[#000718]"
         />
 
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 origin-bottom" style={{ scale: skyScale }}>
+          {SKY_STARS.map(([left, top], index) => (
+            <span
+              key={left}
+              className={styles.star}
+              style={{ left: `${left}%`, "--sky-y": `${top}%`, animationDelay: `-${index * 1.3}s` } as CSSProperties}
+            />
+          ))}
+          <span className={styles.moon} />
+          <div className={styles.cloud} />
+        </motion.div>
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 origin-[50%_65%]"
+          style={{ scale: nearScale, opacity: nearOpacity }}
+        >
+          <HeroTraveler />
+        </motion.div>
+
         {/* Monumental centered foreground */}
         <div className="relative z-10 flex w-full max-w-[761px] flex-col items-center">
           <div className="relative flex w-full flex-col items-center gap-[10px] sm:gap-[14px]">
@@ -106,15 +138,20 @@ export default function Hero() {
                 {...enter(0.14, { scale: 1.06, filter: "blur(14px)" })}
               >
                 <span className="sr-only">E-Summit&apos;27</span>
-                <Image
-                  src="/images/home/hero-title-esummit27.svg"
-                  alt=""
-                  width={781}
-                  height={201}
-                  priority
-                  unoptimized
-                  className="absolute inset-x-[-1.31%] inset-y-[-5.51%] block h-[111.02%] w-[102.62%] max-w-none"
-                />
+                <span aria-hidden="true" className={styles.signal}>
+                  <span className={styles.meteor}><span className={styles.tip} /></span>
+                  <span className={styles.wordmark}>
+                    <Image
+                      src="/images/home/hero-title-esummit27.svg"
+                      alt=""
+                      width={781}
+                      height={201}
+                      priority
+                      unoptimized
+                      className="block h-full w-full"
+                    />
+                  </span>
+                </span>
               </motion.h1>
             </motion.div>
 
@@ -164,6 +201,7 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
+      <div className={styles.mistFade} aria-hidden="true" />
     </section>
   );
 }
