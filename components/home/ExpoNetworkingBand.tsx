@@ -1,6 +1,6 @@
 // Home "Flagship Experiences" 2x2 visual grid:
 // - Startup Expo & General Championship redirect to their dedicated pages.
-// - Networking Lounge & Pitch in the Car are self-contained visual cards with zero redirect.
+// - Networking Lounge & Pitch on Wheels are self-contained visual cards with zero redirect.
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -52,7 +52,7 @@ const EXPERIENCES: ExperienceCardData[] = [
   },
   {
     id: "pitch-in-the-car",
-    title: "Pitch in the Car",
+    title: "Pitch on Wheels",
     description:
       "Skip the formal stage—step into a moving car across IIT Roorkee with active angels and VCs. You get one ride to pitch your startup, take candid feedback, and spark funding talks.",
     image: "/images/home/experiences/pitch-in-car.jpg",
