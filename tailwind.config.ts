@@ -1,4 +1,4 @@
-// Tailwind config: font families (CSS variables from lib/fonts.ts) and shared keyframes. Colors use exact arbitrary values.
+// Tailwind config: font families (CSS variables from lib/fonts.ts) and shared keyframes.
 import type { Config } from "tailwindcss";
 
 const sans = "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif";
@@ -9,7 +9,6 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      // Each family is ONE string so the var() fallback (used while a local font file is missing) stays intact.
       fontFamily: {
         satoshi: [`var(--font-satoshi, ${sans})`],
         rubik: [`var(--font-rubik, ${sans})`],

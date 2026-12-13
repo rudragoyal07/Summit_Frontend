@@ -1,4 +1,4 @@
-// Footer copy, address, contacts and social links (Figma "Wrapper" 410:2362).
+// Footer copy, address, contacts and social links.
 export interface SocialLink {
   label: string;
   href: string;
@@ -6,23 +6,26 @@ export interface SocialLink {
 }
 
 export const FOOTER_ABOUT =
-  "E-Summit IIT Roorkee is North India's largest entrepreneurial fest, organized by the Entrepreneurship Cell to inspire and empower future leaders.";
+  "E-Summit'27 IIT Roorkee — Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, uniting founders, investors, builders, and future leaders from 29–31 January 2027.";
 
-export const FOOTER_ADDRESS: string[] = ["E-Cell Office, SAC Building", "IIT Roorkee", "Roorkee, Uttarakhand - 247667"];
+export const FOOTER_ADDRESS: string[] = [
+  "E-Cell Office, SAC Building",
+  "IIT Roorkee, Roorkee",
+  "Uttarakhand - 247667",
+];
 
 export const FOOTER_CONTACTS = {
   email: "esummit@iitr.ac.in",
   phone: "+91 7222996098",
 } as const;
 
-// TODO(content): Figma has no profile URLs — replace "#" with the real E-Cell IITR profile links.
 export const FOOTER_SOCIALS: SocialLink[] = [
-  { label: "Facebook", href: "#", icon: "/icons/shared/icon-facebook.svg" },
-  { label: "Twitter", href: "#", icon: "/icons/shared/icon-twitter.svg" },
-  { label: "Instagram", href: "#", icon: "/icons/shared/icon-instagram.svg" },
-  { label: "LinkedIn", href: "#", icon: "/icons/shared/icon-linkedin.svg" },
-  { label: "YouTube", href: "#", icon: "/icons/shared/icon-youtube.svg" },
+  { label: "Instagram", href: "https://www.instagram.com/ecelliitr/", icon: "/icons/shared/icon-instagram.svg" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ecelliitr/", icon: "/icons/shared/icon-linkedin.svg" },
+  { label: "Twitter", href: "https://x.com/ecell_iitr", icon: "/icons/shared/icon-twitter.svg" },
+  { label: "YouTube", href: "https://www.youtube.com/@ecelliitr", icon: "/icons/shared/icon-youtube.svg" },
+  { label: "Facebook", href: "https://www.facebook.com/ecelliitr/", icon: "/icons/shared/icon-facebook.svg" },
 ];
 
-export const FOOTER_CREDIT = "Made with ❤️ by Design & Tech Team";
+export const FOOTER_CREDIT = "Crafted by E-Cell IIT Roorkee · Design & Tech";
 export const FOOTER_COPYRIGHT = "© 2027 E-Summit IIT Roorkee. All rights reserved.";

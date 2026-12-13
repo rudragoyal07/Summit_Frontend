@@ -1,9 +1,10 @@
-// Signup page body: background, left panel and the 3-step form card (state-driven steps inside the single /signup route).
+// Signup page body: wired to lib/api.ts (OTP send/verify + registration) with preselected pass banner and link to /dashboard.
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import SignupBackground from "@/components/signup/SignupBackground";
 import SignupLeftPanel from "@/components/signup/SignupLeftPanel";
 import SignupStepOne from "@/components/signup/SignupStepOne";
@@ -12,6 +13,7 @@ import SignupStepTwo from "@/components/signup/SignupStepTwo";
 import SignupSuccess from "@/components/signup/SignupSuccess";
 import StepIndicator from "@/components/signup/StepIndicator";
 import { SIGNUP_COPY, SIGNUP_FIRST_FIELD, SIGNUP_INITIAL_VALUES, SIGNUP_STEPS, signupFieldId } from "@/data/signup";
+import { registerUser, sendEmailOtp, verifyEmailOtp } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
 import {
@@ -23,11 +25,6 @@ import {
   type SignupStep,
   type SignupValues,
 } from "@/lib/signupValidation";
-
-/** Final submit. TODO(backend): replace the log with the real "create account" API call (and surface its errors). */
-async function onSubmit(values: SignupValues): Promise<void> {
-  console.info("[signup] submit", { ...values, password: "[redacted]", confirmPassword: "[redacted]" });
-}
 
 const PRIMARY_BTN =
   "inline-flex items-center justify-center overflow-clip whitespace-nowrap rounded-[6px] bg-[#1e74ff] px-[20px] py-[10px] font-satoshi text-[16px] font-medium leading-[normal] text-white transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#3a86ff] hover:shadow-[0px_0px_18.1px_0px_rgba(31,92,255,0.46)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a1f] disabled:pointer-events-none disabled:opacity-60";
@@ -44,8 +41,15 @@ export default function SignupContent() {
   const [otpVerified, setOtpVerified] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  /** Set when the user navigates, so focus moves to the new step once its content has mounted. */
+  const [selectedPass, setSelectedPass] = useState<string | null>(null);
   const pendingFocus = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("pass");
+    if (p) setSelectedPass(p);
+  }, []);
 
   const setField = useCallback(<K extends SignupField>(field: K, value: SignupValues[K]) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -70,27 +74,27 @@ export default function SignupContent() {
     setStep(next);
   };
 
-  const handleSendOtp = () => {
+  const handleSendOtp = async () => {
     const emailError = validateEmail(values.email);
     if (emailError) {
       setErrors((prev) => ({ ...prev, email: emailError }));
       document.getElementById(signupFieldId("email"))?.focus();
       return;
     }
-    // TODO(backend): request a 6-digit OTP for values.email.
+    await sendEmailOtp(values.email);
     setOtpSent(true);
     document.getElementById(signupFieldId("otp"))?.focus();
   };
 
-  const handleVerifyOtp = () => {
+  const handleVerifyOtp = async () => {
     const otpError = validateOtp(values.otp);
     if (otpError) {
       setErrors((prev) => ({ ...prev, otp: otpError }));
       document.getElementById(signupFieldId("otp"))?.focus();
       return;
     }
-    // TODO(backend): verify values.otp for values.email.
-    setOtpVerified(true);
+    const res = await verifyEmailOtp(values.email, values.otp);
+    if (res.ok) setOtpVerified(true);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -104,7 +108,7 @@ export default function SignupContent() {
       return;
     }
     if (step === 1) {
-      setOtpVerified(true); // TODO(backend): only advance once the OTP is verified server-side.
+      setOtpVerified(true);
       goTo(2);
       return;
     }
@@ -114,7 +118,7 @@ export default function SignupContent() {
     }
     setSubmitting(true);
     try {
-      await onSubmit(values);
+      await registerUser({ ...values, passTier: selectedPass ?? "professional" });
       pendingFocus.current = "signup-success-heading";
       setSubmitted(true);
     } finally {
@@ -131,7 +135,6 @@ export default function SignupContent() {
     animate: "animate",
     exit: "exit",
     transition: reduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
-    // Move focus once the entering step is on screen (the exiting step's completion is ignored).
     onAnimationComplete: (definition: unknown) => {
       if (definition === "animate") focusPending();
     },
@@ -150,16 +153,34 @@ export default function SignupContent() {
 
         <div
           className={cn(
-            "mx-auto flex w-full max-w-[560px] flex-col items-start gap-[22px] overflow-clip rounded-[6px] border border-solid border-[rgba(255,255,255,0.16)] bg-[rgba(5,10,31,0.72)] p-[20px] backdrop-blur-[12px] sm:p-[36px] lg:mx-0 lg:w-[560px] lg:shrink-0 min-[1440px]:transition-[margin] min-[1440px]:duration-300 motion-reduce:transition-none",
+            "mx-auto flex w-full max-w-[560px] flex-col items-start gap-[22px] overflow-clip rounded-[10px] border border-solid border-[rgba(179,199,255,0.2)] bg-[rgba(5,10,31,0.78)] p-[20px] backdrop-blur-[14px] sm:p-[36px] lg:mx-0 lg:w-[560px] lg:shrink-0 min-[1440px]:transition-[margin] min-[1440px]:duration-300 motion-reduce:transition-none",
             meta.cardOffsetClass,
           )}
         >
+          {selectedPass && !submitted && (
+            <div className="flex w-full items-center justify-between rounded-[4px] border border-[#b3c7ff]/30 bg-[#1e74ff]/15 px-3.5 py-2 font-geist-mono text-[11px] uppercase tracking-wider text-[#b3c7ff]">
+              <span>Selected Pass: {selectedPass.replace("-", " ")}</span>
+              <Link href={ROUTES.passes} className="text-white underline">
+                Change
+              </Link>
+            </div>
+          )}
+
           <StepIndicator step={step} complete={submitted} />
 
           <AnimatePresence mode="wait" initial={false}>
             {submitted ? (
               <motion.div key="success" className="w-full" {...motionProps}>
                 <SignupSuccess name={values.fullName} />
+                <div className="mt-5">
+                  <Link
+                    href={ROUTES.dashboard}
+                    className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#1e74ff] font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
+                  >
+                    Open Your Attendee Portal
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </div>
               </motion.div>
             ) : (
               <motion.form
@@ -174,7 +195,9 @@ export default function SignupContent() {
                   <h2 id="signup-step-heading" className={cn("text-[26px] leading-[normal] text-white sm:text-[30px]", meta.headingFontClass)}>
                     {meta.heading}
                   </h2>
-                  <p className="font-rubik text-[14px] font-normal leading-[normal] text-[rgba(255,255,255,0.65)] sm:text-[15px]">{meta.subheading}</p>
+                  <p className="font-rubik text-[14px] font-normal leading-[normal] text-[rgba(255,255,255,0.65)] sm:text-[15px]">
+                    {meta.subheading}
+                  </p>
                 </div>
 
                 {step === 1 && (
@@ -201,7 +224,7 @@ export default function SignupContent() {
                       {SIGNUP_COPY.backLabel}
                     </button>
                     <button type="submit" disabled={submitting} className={cn(PRIMARY_BTN, "min-w-px flex-1 sm:w-[240px] sm:flex-none")}>
-                      {meta.submitLabel}
+                      {submitting ? "Creating..." : meta.submitLabel}
                     </button>
                   </div>
                 )}

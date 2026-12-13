@@ -13,7 +13,7 @@ const CARD_POSITIONS = ["md:left-[150px] md:top-[346.55px]", "md:left-[906.8px] 
 export default function SpeakersSection() {
   const [leftSpeaker, rightSpeaker] = SIDE_SPEAKERS;
   return (
-    <section id="speakers" aria-labelledby="speakers-title" className="relative w-full overflow-x-clip min-[1440px]:h-[1465px]">
+    <section id="speakers" aria-labelledby="speakers-title" className="relative mt-[40px] w-full scroll-mt-[100px] overflow-x-clip lg:mt-[64px] min-[1440px]:h-[1465px]">
       <div className="relative mx-auto w-full max-w-[1440px] min-[1440px]:h-full">
         <h2
           id="speakers-title"

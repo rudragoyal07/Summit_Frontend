@@ -1,8 +1,8 @@
-// Site footer (Figma "Wrapper" 410:2362): 1344px glass gradient card, logos, about, address, explore, contacts, socials.
+// Site footer: cohesive midnight-cobalt architectural card true to E-Summit'27 brand system.
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { FOOTER_LINKS } from "@/lib/routes";
+import { FOOTER_LINKS, ROUTES } from "@/lib/routes";
 import {
   FOOTER_ABOUT,
   FOOTER_ADDRESS,
@@ -11,54 +11,77 @@ import {
   FOOTER_CREDIT,
   FOOTER_SOCIALS,
 } from "@/data/footer";
+import { ACCOMMODATION_NOTE, SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
 
 export interface FooterProps {
   className?: string;
 }
 
-const FOOTER_GRADIENT = "linear-gradient(100.87630667616884deg, rgba(0, 20, 102, 0.58) 4.04%, rgba(0, 12, 29, 0.58) 94.525%)";
+const FOOTER_GRADIENT =
+  "linear-gradient(125deg, rgba(0, 22, 108, 0.52) 0%, rgba(5, 11, 32, 0.9) 62%, rgba(0, 7, 24, 0.96) 100%)";
 const linkCls =
-  "rounded-[2px] leading-[24px] transition-colors duration-200 hover:text-[#b3c7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]";
+  "rounded-[2px] leading-[24px] text-white/75 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]";
 
 export default function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "relative z-10 flex w-full flex-col items-start gap-[40px] rounded-[16px] border border-solid border-[rgba(255,255,255,0.07)] p-[24px] text-white sm:p-[40px] lg:gap-[48px] lg:p-[60px] min-[1440px]:min-h-[619px]",
+        "relative z-10 overflow-hidden rounded-[6px] border border-white/[0.12] p-[24px] text-white sm:p-[40px] lg:p-[56px]",
         className,
       )}
       style={{ backgroundImage: FOOTER_GRADIENT }}
     >
-      <div className="flex w-full flex-col gap-[48px] border-b border-solid border-[rgba(255,255,255,0.22)] pb-[40px] lg:flex-row lg:items-center lg:gap-[224px] lg:pb-[48px]">
-        {/* About Content */}
-        <div className="flex min-w-px flex-1 flex-col items-start gap-[48px] lg:gap-[96px]">
-          <div className="flex w-full flex-col items-start gap-[32px] lg:gap-[48px]">
-            <div className="flex w-full items-center gap-[16px] sm:gap-[24px]">
-              <Image src="/images/shared/logo-esummit27-footer.svg" alt="E-Summit'27 — Reifying Future Citadels" width={173} height={41} className="h-auto w-[140px] sm:w-[173px]" />
-              <span className="h-[48px] w-px shrink-0 bg-white" aria-hidden="true" />
-              <Image src="/images/shared/logo-ecell-iitr.svg" alt="E-Cell IIT Roorkee" width={112} height={44} className="h-auto w-[92px] sm:w-[112px]" />
+      <div className="flex w-full flex-col gap-[44px] border-b border-white/[0.12] pb-[40px] lg:flex-row lg:items-start lg:justify-between lg:gap-[80px] lg:pb-[48px]">
+        {/* Brand & Address */}
+        <div className="flex max-w-[500px] flex-col items-start gap-[32px]">
+          <div className="flex flex-col items-start gap-[20px]">
+            <div className="flex items-center gap-[16px] sm:gap-[24px]">
+              <Image
+                src="/images/shared/logo-esummit27-footer.svg"
+                alt="E-Summit'27 — Reifying Future Citadels"
+                width={173}
+                height={41}
+                className="h-auto w-[140px] sm:w-[173px]"
+              />
+              <span className="h-[40px] w-px shrink-0 bg-white/25" aria-hidden="true" />
+              <Image
+                src="/images/shared/logo-ecell-iitr.svg"
+                alt="E-Cell IIT Roorkee"
+                width={112}
+                height={44}
+                className="h-auto w-[92px] sm:w-[112px]"
+              />
             </div>
-            <p className="w-full font-product-sans text-[15px] font-normal leading-[24px] sm:text-[16px]">{FOOTER_ABOUT}</p>
-          </div>
-          <address className="flex w-full flex-col items-start gap-[15px] not-italic">
-            <p className="font-public-sans text-[16px] font-medium leading-[24px]">ADDRESS</p>
-            <p className="font-product-sans text-[15px] font-normal leading-[1.6]">
-              {FOOTER_ADDRESS.map((line, i) => (
-                <span key={line} className="block">
-                  {line}
-                  {i < FOOTER_ADDRESS.length - 1 && <span className="sr-only">, </span>}
-                </span>
-              ))}
+            <p className="font-rubik text-[15px] font-normal leading-[1.65] text-white/70">{FOOTER_ABOUT}</p>
+            <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">
+              {SUMMIT_DATES_LABEL} · {SUMMIT_VENUE_LABEL}
             </p>
-          </address>
+          </div>
+
+          <div className="grid w-full grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+            <address className="flex flex-col items-start gap-[8px] not-italic">
+              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">ADDRESS</p>
+              <p className="font-rubik text-[14px] leading-[1.6] text-white/65">
+                {FOOTER_ADDRESS.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+            </address>
+            <div className="flex flex-col items-start gap-[8px]">
+              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">ON-CAMPUS STAY</p>
+              <p className="font-rubik text-[13.5px] leading-[1.6] text-white/65">{ACCOMMODATION_NOTE}</p>
+            </div>
+          </div>
         </div>
 
-        {/* Links, contacts, socials */}
-        <div className="flex min-w-px flex-1 flex-col items-start justify-center gap-[40px] lg:items-end lg:gap-[113px]">
-          <div className="flex w-full flex-wrap items-start justify-between gap-[32px] font-product-sans text-[16px] font-normal">
-            <nav aria-label="Footer" className="flex w-[105.178px] shrink-0 flex-col items-start gap-[24px] lg:gap-[32px]">
-              <p className="leading-[24px]">EXPLORE</p>
-              <ul className="flex w-full flex-col items-start gap-[12px]">
+        {/* Navigation, Contacts & Socials */}
+        <div className="flex flex-1 flex-col items-start justify-between gap-[36px] lg:items-end">
+          <div className="grid w-full max-w-[520px] grid-cols-2 gap-[32px] font-rubik text-[15px]">
+            <nav aria-label="Footer" className="flex flex-col items-start gap-[16px]">
+              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">NAVIGATION</p>
+              <ul className="grid grid-cols-1 gap-y-[10px]">
                 {FOOTER_LINKS.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className={linkCls}>
@@ -68,9 +91,10 @@ export default function Footer({ className }: FooterProps) {
                 ))}
               </ul>
             </nav>
-            <div className="flex shrink-0 flex-col items-start gap-[24px] lg:gap-[32px]">
-              <p className="leading-[24px]">CONTACTS</p>
-              <ul className="flex flex-col items-start gap-[12px] whitespace-nowrap">
+
+            <div className="flex flex-col items-start gap-[16px]">
+              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">CONTACT</p>
+              <ul className="flex flex-col items-start gap-[10px]">
                 <li>
                   <a href={`mailto:${FOOTER_CONTACTS.email}`} className={linkCls}>
                     {FOOTER_CONTACTS.email}
@@ -81,18 +105,31 @@ export default function Footer({ className }: FooterProps) {
                     {FOOTER_CONTACTS.phone}
                   </a>
                 </li>
+                <li className="pt-2">
+                  <Link href={ROUTES.dashboard} className="font-satoshi text-[14px] font-medium text-[#b3c7ff] hover:text-white">
+                    Attendee Portal →
+                  </Link>
+                </li>
+                <li>
+                  <Link href={ROUTES.passes} className="font-satoshi text-[14px] font-medium text-white/80 hover:text-white">
+                    Summit Passes →
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
-          <ul className="flex items-start gap-[16px]">
+
+          <ul className="flex items-center gap-[16px]">
             {FOOTER_SOCIALS.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="block rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
+                  className="flex size-10 items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.03] transition-colors duration-200 hover:border-[#b3c7ff]/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
                 >
-                  <Image src={s.icon} alt="" width={32} height={32} className="h-[32.429px] w-[32px]" />
+                  <Image src={s.icon} alt="" width={18} height={18} className="size-[18px]" />
                 </a>
               </li>
             ))}
@@ -100,7 +137,7 @@ export default function Footer({ className }: FooterProps) {
         </div>
       </div>
 
-      <div className="flex w-full max-w-[1144.998px] flex-col gap-[8px] font-product-sans text-[14px] font-normal leading-[24px] sm:flex-row sm:items-center sm:justify-between sm:text-[16px] lg:whitespace-nowrap">
+      <div className="mt-[24px] flex w-full flex-col gap-[8px] font-rubik text-[13px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
         <p>{FOOTER_CREDIT}</p>
         <p>{FOOTER_COPYRIGHT}</p>
       </div>

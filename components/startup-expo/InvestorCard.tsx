@@ -1,4 +1,4 @@
-// Figma "Expo / Investor card" (component 433:1394): photo (gradient placeholder by default), name, role and focus tags.
+// Clean InvestorCard: architectural framing, investment stage tag, thesis, and focus sectors.
 import Image from "next/image";
 import type { Investor } from "@/data/startupExpo";
 
@@ -7,28 +7,42 @@ export interface InvestorCardProps {
 }
 
 export default function InvestorCard({ investor }: InvestorCardProps) {
+  const monogram = investor.name
+    .split(" ")
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+
   return (
-    <article className="flex h-full w-full flex-col items-start gap-[16px] rounded-[6px] border border-solid border-[rgba(255,255,255,0.12)] bg-[#090f26] px-[12px] pb-[20px] pt-[12px] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:border-[rgba(178,199,255,0.35)] hover:shadow-[0px_12px_32px_0px_rgba(0,0,0,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[4px] bg-gradient-to-b from-[#597af2] to-[#0d1747]">
-        {investor.image && (
+    <article className="flex h-full w-full flex-col items-start gap-4 rounded-[6px] border border-white/[0.12] bg-[#070e26] p-4 transition-colors hover:border-[#b3c7ff]/40">
+      <div className="relative flex h-[160px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[radial-gradient(circle_at_50%_20%,rgba(30,116,255,0.28),rgba(5,11,32,0.98)_76%)]">
+        {investor.image ? (
           <Image
             src={investor.image}
             alt={`${investor.name}, ${investor.role}`}
             fill
-            sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 90vw"
+            sizes="(min-width: 1024px) 22vw, 90vw"
             className="object-cover"
           />
+        ) : (
+          <span className="font-cinzel text-[26px] font-semibold tracking-[0.1em] text-white/85">{monogram}</span>
         )}
+        <span className="absolute right-3 top-3 rounded-[3px] border border-white/15 bg-[#02081b]/80 px-2 py-0.5 font-geist-mono text-[10px] uppercase tracking-wider text-[#b3c7ff] backdrop-blur-md">
+          {investor.stage}
+        </span>
       </div>
-      <div className="flex w-full flex-col items-start gap-[4px] px-[8px] leading-[normal]">
-        <h3 className="font-rubik text-[20px] font-medium text-white">{investor.name}</h3>
-        <p className="font-rubik text-[14px] font-normal text-[rgba(255,255,255,0.7)]">{investor.role}</p>
+
+      <div className="flex w-full flex-col items-start gap-1 px-1">
+        <h3 className="font-satoshi text-[18px] font-bold text-white">{investor.name}</h3>
+        <p className="font-rubik text-[13px] text-[#b3c7ff]">{investor.role}</p>
+        <p className="mt-1.5 font-rubik text-[13px] leading-[1.55] text-white/65">{investor.thesis}</p>
       </div>
-      <ul className="flex w-full flex-wrap items-start gap-[6px] px-[8px]" aria-label="Focus areas">
+
+      <ul className="mt-auto flex w-full flex-wrap items-start gap-1.5 px-1 pt-2" aria-label="Focus areas">
         {investor.tags.map((tag) => (
           <li
             key={tag}
-            className="whitespace-nowrap rounded-[3px] bg-[rgba(255,255,255,0.06)] px-[8px] py-[4px] font-geist-mono text-[11px] font-normal leading-[normal] text-[#b3c7ff]"
+            className="whitespace-nowrap rounded-[3px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-geist-mono text-[10px] text-[#b3c7ff]"
           >
             {tag}
           </li>
