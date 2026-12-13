@@ -1,32 +1,50 @@
 // Startup Expo hero (Figma 396:873–396:875 + art 386:1989): title, intro, CTAs and the faded spire artwork.
 import Image from "next/image";
+import motion from "@/components/ui/SceneMotion.module.css";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import { ROUTES } from "@/lib/routes";
 import SplitText from "@/components/ui/SplitText";
 import Reveal from "@/components/ui/Reveal";
 
-/** Figma frame 386:1989 (734×517): artwork plus three #000718 edge fades. Inner positions are % of the frame. */
+/** Figma frame 386:1989 (734×517): artwork and lights share a soft edge mask. Inner positions are % of the frame. */
 function HeroArt() {
   return (
     <div className="relative aspect-[734/517] w-full [clip-path:inset(-20px_0_-20px_-40px)]" aria-hidden="true">
       {/* image 118992: x-10, 759×508 */}
-      <div className="absolute left-[-1.362%] top-0 h-[98.259%] w-[103.406%] overflow-hidden">
-        <Image
-          src="/images/startup-expo/hero-expo-spire.webp"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 52vw, 100vw"
-          className="object-cover object-top"
-        />
+      <div className={`${motion.expo} absolute left-[-1.362%] top-0 h-[98.259%] w-[103.406%] overflow-hidden`}>
+        <div className={`absolute inset-0 ${motion.flight}`}>
+          <Image
+            src="/images/startup-expo/hero-expo-spire.webp"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            className="object-cover object-top"
+          />
+          <svg className={motion.overlay} viewBox="0 0 730 505.92" preserveAspectRatio="xMidYMin slice">
+            <defs>
+              {/* Keep the traveling light behind the foreground spire. */}
+              <clipPath id="expo-flight-path">
+                <path d="M0 185H281L345 506H0Z M355 185H730V506H384Z" />
+              </clipPath>
+              <radialGradient id="expo-halo">
+                <stop stopColor="#fff9cd" />
+                <stop offset=".3" stopColor="#ffb56c" stopOpacity=".62" />
+                <stop offset="1" stopColor="#ff91a9" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <g clipPath="url(#expo-flight-path)" strokeWidth="2.4">
+              <path className={motion.trace} color="#ffd9ee" pathLength="100" d="M32 505 Q223 422 326 365 Q406 311 409 221" />
+              <path className={motion.trace} color="#ff99da" pathLength="100" d="M235 506 Q338 444 403 275" style={{ animationDelay: "-2.3s" }} />
+              <path className={motion.trace} color="#d9edff" pathLength="100" d="M313 506 Q396 414 427 325" style={{ animationDelay: "-1.1s" }} />
+            </g>
+            <circle className={motion.glint} cx="361" cy="146" r="32" fill="url(#expo-halo)" color="#ff9e85" />
+            <circle className={motion.glint} cx="469" cy="217" r="4" fill="#ffc1a8" color="#ff4f71" style={{ animationDelay: "-2s" }} />
+            <circle className={motion.glint} cx="513" cy="100" r="2" fill="#a5e4ff" color="#59acff" />
+          </svg>
+        </div>
       </div>
-      {/* Rectangle 6871: left fade (x-20, 199 wide) */}
-      <div className="absolute left-[-2.725%] top-0 h-full w-[27.112%] bg-gradient-to-r from-[#000718] to-[rgba(0,7,24,0)]" />
-      {/* Rectangle 6872: top fade (76 tall) */}
-      <div className="absolute left-0 top-0 h-[14.700%] w-full bg-gradient-to-b from-[#000718] to-[rgba(0,7,24,0)]" />
-      {/* Rectangle 6873: bottom fade (y415, 93 tall, x-20, 754 wide) */}
-      <div className="absolute left-[-2.725%] top-[80.271%] h-[17.988%] w-[102.725%] bg-gradient-to-t from-[#000718] to-[rgba(0,7,24,0)]" />
     </div>
   );
 }

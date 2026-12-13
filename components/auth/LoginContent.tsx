@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import LoginSky from "./LoginSky";
 import SignupBackground from "@/components/signup/SignupBackground";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { loginUser } from "@/lib/api";
@@ -37,7 +38,9 @@ export default function LoginContent() {
 
   return (
     <section aria-label="Sign in" className="relative flex min-h-[100svh] w-full items-center justify-center overflow-clip px-4 pb-16 pt-28">
-      <SignupBackground />
+      <SignupBackground>
+        <LoginSky />
+      </SignupBackground>
 
       <div className="relative z-10 grid w-full max-w-[1040px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
