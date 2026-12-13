@@ -38,4 +38,6 @@ export const SPEAKER_SPARKLES: { x: number; y: number; size: number }[] = [
   { x: 560, y: 60, size: 4 },
   { x: 900, y: 120, size: 6 },
   { x: 1087, y: 313, size: 6 },
+  { x: 94, y: 530, size: 4 },
+  { x: 1315, y: 615, size: 3 },
 ];

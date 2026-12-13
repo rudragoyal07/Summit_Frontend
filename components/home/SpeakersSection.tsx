@@ -56,9 +56,16 @@ export default function SpeakersSection() {
             <span
               key={i}
               aria-hidden="true"
-              className="absolute hidden animate-twinkle rounded-full bg-[#d9e6ff] shadow-[0_0_10px_2px_rgba(153,191,255,0.9)] motion-reduce:animate-none md:block"
-              style={{ left: s.x, top: s.y, width: s.size, height: s.size, "--twinkle-duration": `${3 + (i % 4)}s` } as CSSProperties}
-            />
+              className="pointer-events-none absolute hidden sparkle-rise md:block"
+              style={{
+                left: s.x, top: s.y, width: s.size, height: s.size,
+                animationDelay: `-${(i * 7) % 13}s`,
+                "--float-duration": `${11 + (i % 5)}s`,
+                "--twinkle-duration": `${3 + (i % 4)}s`,
+              } as CSSProperties}
+            >
+              <span className="block size-full rounded-full bg-[#d9e6ff] shadow-[0_0_10px_2px_rgba(153,191,255,0.9)] motion-safe:animate-twinkle" />
+            </span>
           ))}
         </div>
       </div>

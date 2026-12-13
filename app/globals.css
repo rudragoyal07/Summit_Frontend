@@ -35,3 +35,16 @@
     border: 1px solid rgba(255, 255, 255, 0.11);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle-rise {
+    animation: sparkle-rise calc(var(--float-duration, 12s) * 0.72) linear infinite;
+  }
+
+  @keyframes sparkle-rise {
+    0% { transform: translate(0, 48px); opacity: 0; }
+    12%, 88% { opacity: 1; }
+    50% { transform: translate(5px, 0); }
+    100% { transform: translate(-2px, -48px); opacity: 0; }
+  }
+}
