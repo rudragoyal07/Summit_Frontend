@@ -1,5 +1,6 @@
 // Startup Expo & Internship Fair page route.
 import type { Metadata } from "next";
+import scroll from "@/components/ui/ScrollScenes.module.css";
 import PageShell from "@/components/layout/PageShell";
 import StartupExpoContent from "@/components/startup-expo/StartupExpoContent";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function StartupExpoPage() {
   return (
-    <PageShell withHeaderOffset sparklesPage="startup-expo">
+    <PageShell withHeaderOffset sparklesPage="startup-expo" footerClassName={scroll.finale}>
       <StartupExpoContent />
     </PageShell>
   );

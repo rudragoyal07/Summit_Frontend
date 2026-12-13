@@ -1,0 +1,223 @@
+/* The counters remain in normal flow when motion is off or scroll timelines are unavailable. */
+.story :global(#scale) {
+  display: grid;
+  align-items: center;
+  min-height: 68svh;
+  isolation: isolate;
+  overflow: clip;
+}
+.story :global(#scale) > div {
+  position: relative;
+  isolation: isolate;
+}
+.story :global(#scale) > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12svh 0;
+  background: linear-gradient(#00071822, #000718bc 48%, #00071855),
+    url("/images/home/citadel-gate.webp") 47.2% 59% / cover;
+  mask-image: linear-gradient(transparent, black 29% 70%, transparent);
+  opacity: .6;
+  pointer-events: none;
+}
+.story :global(#scale) dl { text-shadow: 0 3px 30px #030a28; }
+.story :global(#scale) dt { color: #dbe5ff; }
+.concert { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Both full-screen shots follow the outer section while the lens stays pinned. */
+    .story :global(#scale), .concert {
+      display: block;
+      position: relative;
+      height: 155svh;
+      padding-block: 0;
+      overflow: clip;
+      view-timeline-name: --shot;
+      pointer-events: none;
+    }
+    .story :global(#scale) { margin-block: -9svh -25svh; }
+    .story :global(#scale) > div, .concert > div {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      max-width: none;
+      display: grid;
+      place-items: center;
+      overflow: clip;
+      mask-image: linear-gradient(transparent, black 16% 82%, transparent);
+    }
+    .story :global(#scale) > div::before {
+      inset: 0;
+      mask-image: none;
+      transform-origin: 47.2% 59%;
+      animation: through-gate linear both;
+      animation-timeline: --shot;
+    }
+    .story :global(#scale) > div > div {
+      width: min(100%, 1280px);
+      pointer-events: auto;
+      animation: approach linear both;
+      animation-timeline: --shot;
+    }
+    .story :global(#scale) > div::after {
+      content: "Reifying Future Citadels";
+      position: absolute;
+      width: 94%;
+      text-align: center;
+      font: 600 clamp(31px, 5.1vw, 120px)/1.15 var(--font-cinzel), serif;
+      color: #e4efff;
+      text-shadow: 0 0 24px #75adff;
+      animation: title-pass linear both;
+      animation-timeline: --shot;
+    }
+    /* The arc of the drone lights opens into the stage lights. */
+    .concert {
+      height: 138svh;
+      margin-block: -10svh -23svh;
+      z-index: -1;
+    }
+    .concert > div::before, .concert > div::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("/images/home/entertainment/drone-show.jpg") center 48% / cover;
+      animation: arc linear both;
+      animation-timeline: --shot;
+    }
+    .concert > div::after {
+      background-image: url("/images/home/entertainment/dj-night.jpg");
+      animation-name: lights;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .concert > div::after { background-position: 67% 48%; }
+    }
+
+    /* Each scene has its own vanishing point and lighting. */
+    .story > section:not(:global(#scale)) {
+      isolation: isolate;
+      view-timeline-name: --scene;
+    }
+    .story > section:not(:global(#scale))::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: var(--scene-art, radial-gradient(ellipse closest-side, #3365ad, transparent)) center / cover;
+      mask-image: linear-gradient(transparent, black 25% 75%, transparent);
+      animation: drift linear both;
+      animation-timeline: --scene;
+    }
+    .story :global(#events) {
+      --scene-art: url("/images/home/hero-citadel-horizon.jpg");
+    }
+    .story :global(#speakers) {
+      --scene-art: conic-gradient(from 155deg at 50% 0, transparent, #467cff 14deg, #98bfff 26deg, #427cff 38deg, transparent 52deg);
+    }
+    .story :global(#workshops) {
+      --scene-art: url("/images/home/citadel-side.webp");
+    }
+    .story :global(#experiences) {
+      --scene-art: url("/images/home/experiences/networking-lounge.jpg");
+    }
+    .story :global(#entertainment) {
+      --scene-art: radial-gradient(ellipse at 78% 20%, #4c68ff, transparent 62%), radial-gradient(ellipse at 22% 68%, #c15999, transparent 66%);
+    }
+    .story :global(#testimonials) { --scene-art: url("/images/home/hero-clouds.webp"); }
+    .story :global(#faqs) { --scene-art: url("/images/home/hero-citadel-horizon.jpg"); }
+
+    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n+1),
+    .story :global(#testimonials) figure:nth-child(odd) { --side: -5vw; }
+    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n),
+    .story :global(#testimonials) figure:nth-child(even) { --side: 5vw; }
+    .story :global(#speakers) > div:first-child > div {
+      animation: portraits linear both;
+      animation-timeline: view();
+      transform-origin: 50% 42%;
+    }
+    .story > section:first-child > div,
+    .story :global(#speakers) > div:last-child,
+    .story :global(#workshops) > div:last-child,
+    .story :global(#testimonials) > div > div:first-of-type {
+      animation: widescreen linear both;
+      animation-timeline: view();
+    }
+    .story :global(#experiences) > div > div:last-child > *,
+    .story :global(#entertainment) li > div:first-child {
+      animation: aperture linear both;
+      animation-timeline: view();
+    }
+    .story :is(:global(#events), :global(#experiences), :global(#entertainment)) img {
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+    .story :is(li, article, div):focus-within {
+      animation: none;
+    }
+    @media (min-width: 1024px) {
+      .story :global(#faqs) > div > div:first-child { position: sticky; top: 22svh; }
+    }
+    @media (max-height: 560px) and (max-width: 1023px) {
+      .story :global(#scale), .story :global(#scale) > div { height: auto; min-height: 100svh; }
+      .story :global(#scale) > div > div { animation: none; }
+      .story :global(#scale) > div::after { display: none; }
+    }
+  }
+}
+
+@keyframes through-gate {
+  0% { transform: scale(1); opacity: 0; }
+  30% { opacity: .44; }
+  44% { transform: scale(1.18); opacity: .87; }
+  61% { transform: scale(2.05); opacity: .72; }
+  84%, 100% { transform: scale(4.2); opacity: 0; }
+}
+@keyframes title-pass {
+  0%, 14% { scale: .62; opacity: 0; }
+  26%, 31% { opacity: 1; }
+  41%, 100% { scale: 1.45; opacity: 0; }
+}
+@keyframes approach {
+  0%, 32% { scale: .66; opacity: 0; }
+  43%, 62% { scale: 1; opacity: 1; }
+  83%, 100% { scale: 1.38; opacity: 0; }
+}
+@keyframes arc {
+  0%, 10% { scale: .85; opacity: 0; clip-path: inset(37% 12%); }
+  32% { opacity: .95; clip-path: inset(0); }
+  43% { scale: 1.14; opacity: 1; }
+  61%, 100% { scale: 2.35; opacity: 0; }
+}
+@keyframes lights {
+  0%, 43% { opacity: 0; scale: 1.55; translate: -8% 0; }
+  57% { opacity: .96; }
+  71% { opacity: .7; }
+  91%, 100% { opacity: 0; scale: 1; translate: 0 0; }
+}
+@keyframes drift {
+  from { transform: translateY(-9%) scale(1.23); opacity: .03; }
+  46% { opacity: .24; }
+  to { transform: translateY(9%) scale(1); opacity: .03; }
+}
+@keyframes portraits {
+  from { scale: .68; translate: 0 5svh; }
+  46% { scale: 1; translate: 0 0; }
+  to { scale: 1.12; translate: 0 -5svh; }
+}
+@keyframes widescreen {
+  from { clip-path: inset(14% 24%); scale: .85; }
+  33%, 70% { clip-path: inset(0); scale: 1; }
+  to { clip-path: inset(8% 10%); scale: 1.08; }
+}
+@keyframes aperture {
+  from { clip-path: inset(40% 7% round 6px); }
+  32%, 78% { clip-path: inset(-12px round 6px); }
+  to { clip-path: inset(22% 0 round 6px); }
+}
+@keyframes pan {
+  from { scale: 1.32; translate: 0 -9%; }
+  50% { scale: 1; translate: 0 0; }
+  to { scale: 1.2; translate: 0 7%; }
+}

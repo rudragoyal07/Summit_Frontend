@@ -1,5 +1,6 @@
 // Startup Expo hero (Figma 396:873–396:875 + art 386:1989): title, intro, CTAs and the faded spire artwork.
 import Image from "next/image";
+import styles from "./ExpoStory.module.css";
 import motion from "@/components/ui/SceneMotion.module.css";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
@@ -53,7 +54,7 @@ export default function ExpoHero() {
   return (
     <section aria-labelledby="expo-hero-title" className="relative flex flex-col lg:block">
       {/* Art: in flow below lg (under the text); absolute at lg+ (Figma x706 y98 → 6px above the content root). */}
-      <div className="order-last mt-[32px] w-full lg:absolute lg:right-0 lg:top-[-6px] lg:mt-0 lg:w-[51%] min-[1440px]:left-[706px] min-[1440px]:right-auto min-[1440px]:w-[734px]">
+      <div className={`${styles.art} order-last mt-[32px] w-full lg:absolute lg:right-0 lg:top-[-6px] lg:mt-0 lg:w-[51%] min-[1440px]:left-[706px] min-[1440px]:right-auto min-[1440px]:w-[734px]`}>
         <HeroArt />
       </div>
 
