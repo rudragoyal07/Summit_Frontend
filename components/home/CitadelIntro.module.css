@@ -1,0 +1,214 @@
+/* Keep the portal threshold, runner and light on the same vanishing point. */
+:global(body):has(.film) { --intro-duration: 5.6s; }
+/* Show the live skyline beneath the dissolving film before revealing its controls. */
+:global(body):has(.film) :global(header),
+:global(body):has(.film) [data-hero-copy] {
+  animation: reveal var(--intro-duration) ease-out both;
+}
+.intro {
+  --gate-x: 47.2%;
+  --gate-y: 59%;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: white;
+  background: transparent;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+.intro::backdrop { background: transparent; }
+/* Cover the first paint while the browser hydrates the dialog. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :global(html:not(:has(:target))) .intro:not([open]) {
+    display: block;
+    z-index: 100;
+    pointer-events: none;
+  }
+}
+.intro:not(:has(.film)) { background: #000718; }
+:global(html):has(.intro[open]) { overflow: hidden; }
+.film, .shade, .beam {
+  position: absolute;
+  inset: 0;
+}
+.film {
+  isolation: isolate;
+  overflow: hidden;
+  background: #02081a;
+  animation: dissolve var(--intro-duration) linear both;
+}
+.bridge {
+  position: absolute;
+  inset: -3% auto -3% 0;
+  height: 106%;
+  aspect-ratio: 3;
+  min-width: 147%;
+  background-size: 100% 100%;
+  animation: tracking var(--intro-duration) ease-out both;
+}
+.shade {
+  background: linear-gradient(100deg, transparent, #03091b55 36%, #01051ce8 85%),
+    linear-gradient(#01071b55, transparent 50%, #04071f94);
+}
+.beam {
+  background: radial-gradient(ellipse 48% 70% at 0 49%, #fff5c9cf, #ffc47057 36%, transparent 78%);
+  mix-blend-mode: screen;
+  animation: radiance var(--intro-duration) ease-in both;
+}
+.runner {
+  position: absolute;
+  top: 3%;
+  left: 36%;
+  height: 124%;
+  width: auto;
+  max-width: none;
+  overflow: visible;
+  /* Hold the waist in place while the shoulders lean slightly into the light. */
+  transform-origin: 36% 56%;
+  animation: lean var(--intro-duration) ease-in-out both;
+}
+.far { filter: brightness(.68); }
+.theme {
+  position: absolute;
+  top: 72%;
+  left: 23%;
+  translate: -50% -50%;
+  font-family: var(--font-cinzel), serif;
+  font-size: clamp(22px, 2.6vw, 70px);
+  white-space: nowrap;
+  color: #fff7df;
+  text-shadow: 0 2px 18px #030b28;
+  animation: title var(--intro-duration) ease-in-out both;
+}
+.theme span {
+  display: block;
+  text-align: center;
+  font-size: .48em;
+  letter-spacing: .48em;
+  margin-bottom: .45em;
+}
+.doorway {
+  position: absolute;
+  inset: 0;
+  background: var(--gate-x) var(--gate-y) / cover no-repeat;
+  transform-origin: var(--gate-x) var(--gate-y);
+  animation: doorway var(--intro-duration) ease-in both;
+}
+.closeUp {
+  position: absolute;
+  left: 85.5%;
+  top: 72%;
+  height: 113%;
+  aspect-ratio: 3 / 2;
+  background: center / contain no-repeat;
+  /* Keep the waist fixed while the shoulders shift toward the light. */
+  translate: -37% -59%;
+  transform-origin: 37% 59%;
+  filter: brightness(.92) drop-shadow(-3px 0 5px #ffcf8180);
+  animation: settle var(--intro-duration) ease-in-out both;
+}
+.flash {
+  position: absolute;
+  left: var(--gate-x);
+  top: var(--gate-y);
+  translate: -50% -50%;
+  width: 210vmax;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fffdf5 0 34%, #ffe5a8a6 49%, transparent 70%);
+  animation: open-gate var(--intro-duration) ease-in both;
+}
+.replay {
+  position: absolute;
+  z-index: 12;
+  left: max(5vw, 68px);
+  bottom: 5svh;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  color: #dbe8ffcf;
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+.replay span { font-size: 18px; }
+.replay:hover, .replay:focus-visible { color: white; text-shadow: 0 0 12px #aacaff; }
+@media (max-width: 900px) {
+  .replay { left: 22px; bottom: 68px; }
+}
+.skip {
+  position: absolute;
+  right: max(22px, 4vw);
+  bottom: max(24px, 5svh);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #030c21a6;
+  border: 1px solid #ffffff50;
+  font-size: 14px;
+  font-weight: 600;
+}
+.skip span { margin-left: 10px; }
+.skip:hover, .skip:focus-visible { background: #112e58; }
+@keyframes lean {
+  0% { transform: rotate(1.25deg); }
+  10% { transform: rotate(-1.5deg); }
+  21%, 100% { transform: rotate(.75deg); }
+}
+@keyframes tracking {
+  from { transform: translateX(-19%) scale(1.045); }
+  23%, 100% { transform: translateX(-19%) scale(1.07); }
+}
+@keyframes title {
+  0% { opacity: 0; letter-spacing: .025em; }
+  5%, 14% { opacity: 1; }
+  22%, 100% { opacity: 0; letter-spacing: .09em; }
+}
+@keyframes radiance {
+  from { opacity: .08; }
+  34%, 100% { opacity: 1; }
+}
+@keyframes doorway {
+  0%, 29% { opacity: 0; transform: scale(1); }
+  33% { opacity: 1; }
+  73%, 100% { transform: scale(1.47); opacity: 1; }
+}
+@keyframes settle {
+  0%, 29% { opacity: 0; transform: rotate(13deg); }
+  33% { opacity: 1; }
+  45% { transform: rotate(16deg); }
+  55% { transform: rotate(13.5deg); }
+  68%, 100% { transform: rotate(15deg); opacity: 1; }
+}
+@keyframes open-gate {
+  /* The first bloom hides the camera cut. The second fills the frame from the gate. */
+  0%, 13% { transform: translateX(-34vw) scale(.05); opacity: 0; }
+  20% { transform: translateX(-29vw) scale(.48); opacity: .84; }
+  29%, 34% { transform: scale(1.16); opacity: 1; }
+  43%, 50% { transform: scale(.05); opacity: 0; }
+  59% { transform: scale(.33); opacity: .8; }
+  70%, 100% { transform: scale(1.16); opacity: 1; }
+}
+@keyframes dissolve {
+  0% { opacity: 1; filter: brightness(.38); }
+  8% { filter: brightness(1); }
+  73% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+@keyframes reveal {
+  0%, 89% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .closeUp { height: min(94%, 136vw); top: 80%; left: 96%; }
+  .theme { top: 17%; left: 50%; font-size: 7vw; }
+  .runner { height: 104%; top: 22%; left: calc(36vw - 12vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro, .replay { display: none; }
+}

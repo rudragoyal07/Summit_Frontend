@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { type CSSProperties, useRef } from "react";
+import CitadelIntro from "./CitadelIntro";
 import CitadelLights from "./CitadelLights";
 import HeroTraveler from "./HeroTraveler";
 import styles from "./HeroSky.module.css";
@@ -126,6 +127,8 @@ export default function Hero() {
           <HeroTraveler />
         </motion.div>
 
+        <CitadelIntro />
+
         {/* Monumental centered foreground */}
         <div className="relative z-10 flex w-full max-w-[761px] flex-col items-center">
           <div className="relative flex w-full flex-col items-center gap-[10px] sm:gap-[14px]">
@@ -157,6 +160,7 @@ export default function Hero() {
 
             <motion.div
               className="flex w-full flex-col items-center gap-3 will-change-transform"
+              data-hero-copy=""
               style={{ y: taglineY, opacity: taglineOpacity }}
             >
               <motion.p
@@ -176,6 +180,7 @@ export default function Hero() {
 
           <motion.div
             className="flex w-full flex-col items-center will-change-transform"
+            data-hero-copy=""
             style={{ y: countdownY, opacity: countdownOpacity }}
           >
             <motion.div {...enter(0.6, { y: 22 })}>
