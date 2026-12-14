@@ -1,4 +1,3 @@
-// Clean architectural header: seamless over hero, refines into a matte-glass bar on scroll with spring active underline & subtle scroll progress hairline.
 "use client";
 
 import Image from "next/image";
@@ -18,6 +17,7 @@ export default function Header() {
   const reduce = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState<string>(ROUTES.events);
   const [loggedIn, setLoggedIn] = useState(false);
   const isAuthPage = pathname.startsWith("/signup") || pathname.startsWith("/login");
 
@@ -25,11 +25,33 @@ export default function Header() {
   const progressScale = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const sections = pathname === "/" ? [ROUTES.workshops, ROUTES.speakers].map(href => ({
+      href,
+      element: document.getElementById(href.slice(2)),
+    })) : [];
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (pathname === "/") {
+        const marker = window.innerHeight * .35;
+        let active: string = ROUTES.events;
+        for (const { element, href } of sections) {
+          if (!element) continue;
+          const { top, bottom } = element.getBoundingClientRect();
+          if (top > marker) continue;
+          active = bottom > marker ? href : "";
+          break;
+        }
+        setSection(active);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setLoggedIn(Boolean(getStoredSession()));
@@ -38,10 +60,10 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 w-full transition-[background-color,border-color,padding] duration-300",
+        "fixed inset-x-0 top-0 z-50 w-full transition-[border-color,padding] duration-300 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[#000718]/[.86] before:backdrop-blur-xl before:transition-opacity before:duration-300",
         scrolled
-          ? "border-b border-white/[0.08] bg-[#000718]/86 py-3 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent py-5 xl:py-6",
+          ? "border-b border-white/[0.08] py-3 before:opacity-100"
+          : "border-b border-transparent py-5 before:opacity-0 xl:py-6",
       )}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-[20px] sm:px-[32px] xl:px-[48px]">
@@ -64,25 +86,25 @@ export default function Header() {
         </Link>
 
         {!isAuthPage && (
-          <nav aria-label="Primary" className="hidden shrink-0 items-center gap-[4px] xl:flex">
+          <nav aria-label="Primary" className="hidden shrink-0 items-center gap-1 rounded-[6px] border border-white/[0.12] bg-[#171f4b]/85 px-2 py-1.5 backdrop-blur-md min-[1120px]:flex">
             {NAV_LINKS.map((link) => {
-              const active = isNavActive(link.href, pathname);
+              const active = isNavActive(link.href, pathname, section);
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  aria-current={active ? "page" : undefined}
+                  aria-current={active ? (pathname === "/" ? "location" : "page") : undefined}
                   className={cn(
-                    "relative shrink-0 whitespace-nowrap px-[15px] py-[8px] font-satoshi text-[15px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]",
-                    active ? "text-white" : "text-white/70 hover:text-white",
+                    "relative isolate shrink-0 whitespace-nowrap rounded-[4px] px-4 py-2.5 font-satoshi text-[16px] font-medium leading-[1.25] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]",
+                    active ? "text-white" : "text-white/85 hover:bg-white/[0.07] hover:text-white",
                   )}
                 >
                   {link.label}
                   {active && (
                     <motion.span
-                      layoutId="nav-active-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-[15px] bottom-0 h-[1.5px] bg-[#b3c7ff]"
+                      layoutId="nav-active-tab"
+                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-[4px] bg-white/10"
                     />
                   )}
                 </Link>
@@ -91,7 +113,7 @@ export default function Header() {
           </nav>
         )}
 
-        <div className="hidden shrink-0 items-center gap-[12px] xl:flex">
+        <div className="hidden shrink-0 items-center gap-[12px] min-[1120px]:flex">
           <Button variant="outline" size="sm" href={loggedIn ? ROUTES.dashboard : ROUTES.login} className="h-[42px] px-5 text-[14px]">
             {loggedIn ? "Portal" : "Login"}
           </Button>
@@ -104,7 +126,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((o) => !o)}
-          className="relative z-[60] flex size-[42px] items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.04] backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] xl:hidden"
+          className="relative z-[60] flex size-[42px] items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.04] backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] min-[1120px]:hidden"
         >
           <span className="relative block h-[14px] w-[20px]" aria-hidden="true">
             <span
@@ -138,7 +160,7 @@ export default function Header() {
         />
       )}
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
+      <MobileMenu section={section} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
     </header>
   );
 }

@@ -7,21 +7,6 @@
       animation-timeline: view();
       animation-range: entry 0% cover 42%;
     }
-    .chapters h2:not(:global(#speakers-title)) { position: relative; }
-    @media (max-width: 1439px) { .chapters :global(#speakers-title) { position: relative; } }
-    .chapters h2::before {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: 0;
-      height: 1px;
-      width: min(36vw, 320px);
-      background: linear-gradient(90deg, #ffffff, #87adff, transparent);
-      box-shadow: 0 0 12px #518bff;
-      transform-origin: left;
-      animation: streak linear both;
-      animation-timeline: view();
-    }
     .chapters section > ul > li,
     .chapters :is(:global(#events), :global(#entertainment)) li,
     .chapters :global(#testimonials) figure,
@@ -40,11 +25,6 @@
 @keyframes heading {
   from { translate: 8vw 22px; scale: .83; opacity: .3; }
   to { translate: 0 0; scale: 1; opacity: 1; }
-}
-@keyframes streak {
-  0%, 8% { scale: 0 1; opacity: 0; }
-  35% { scale: 1 1; opacity: 1; }
-  68%, 100% { scale: .18 1; opacity: .5; }
 }
 @keyframes row {
   from { translate: var(--side, 0px) 4svh; scale: .82; }

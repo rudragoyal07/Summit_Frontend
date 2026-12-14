@@ -1,4 +1,4 @@
-// Full-screen editorial mobile drawer below xl breakpoint.
+// Full-screen editorial mobile drawer on compact screens.
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,9 +15,10 @@ export interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
   pathname: string;
+  section: string;
 }
 
-export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+export default function MobileMenu({ open, onClose, pathname, section }: MobileMenuProps) {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -32,19 +33,20 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
       {open && (
         <motion.div
           id="mobile-menu"
+          data-lenis-prevent=""
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#000718]/[0.98] px-6 pb-8 pt-24 backdrop-blur-2xl xl:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#000718]/[0.98] px-6 pb-8 pt-24 backdrop-blur-2xl min-[1120px]:hidden"
         >
           <div className="flex flex-col">
             <p className="mb-4 font-geist-mono text-[11px] uppercase tracking-[0.2em] text-[#b3c7ff]">
               {SUMMIT_DATES_LABEL} · {SUMMIT_VENUE_LABEL}
             </p>
-            <div className="divide-y divide-white/10 border-y border-white/10">
+            <div className="rounded-md border border-white/[.12] bg-[#171f4b]/85 p-1.5">
               {NAV_LINKS.map((link, i) => {
-                const active = isNavActive(link.href, pathname);
+                const active = isNavActive(link.href, pathname, section);
                 return (
                   <motion.div
                     key={link.href}
@@ -54,10 +56,11 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
                   >
                     <Link
                       href={link.href}
+                      aria-current={active ? (pathname === "/" ? "location" : "page") : undefined}
                       onClick={onClose}
                       className={cn(
-                        "flex items-center justify-between py-4 font-satoshi text-[22px] font-medium transition-colors",
-                        active ? "text-[#b3c7ff]" : "text-white/85 hover:text-white",
+                        "flex items-center justify-between rounded px-4 py-3 font-satoshi text-[19px] font-medium transition-colors",
+                        active ? "bg-white/10 text-white" : "text-white/85 hover:text-white",
                       )}
                     >
                       <span>{link.label}</span>
@@ -69,7 +72,7 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
               <Link
                 href={ROUTES.dashboard}
                 onClick={onClose}
-                className="flex items-center justify-between py-4 font-satoshi text-[18px] font-medium text-[#b3c7ff]"
+                className="flex items-center justify-between px-4 py-3 font-satoshi text-[18px] font-medium text-[#b3c7ff]"
               >
                 <span>Attendee Portal</span>
                 <ArrowUpRight className="size-4" />

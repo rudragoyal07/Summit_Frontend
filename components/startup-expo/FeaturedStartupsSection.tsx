@@ -21,10 +21,7 @@ export default function FeaturedStartupsSection() {
 
   return (
     <section aria-labelledby="expo-startups-title" className="px-[24px] sm:px-[32px] lg:px-[48px] xl:px-[80px]">
-      <div className="flex items-center gap-[16px]">
-        <SectionLabel>[ EXHIBITING STARTUPS COHORT ]</SectionLabel>
-        <span aria-hidden="true" className="h-px min-w-px flex-1 bg-white/[0.12]" />
-      </div>
+      <SectionLabel>[ EXHIBITING STARTUPS COHORT ]</SectionLabel>
 
       <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>

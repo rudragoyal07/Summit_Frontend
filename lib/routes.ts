@@ -24,17 +24,16 @@ export interface NavLink {
 
 /** Header navigation — focused, uncluttered summit destinations. */
 export const NAV_LINKS: NavLink[] = [
-  { label: "Competitions", href: ROUTES.events },
+  { label: "Events", href: ROUTES.events },
   { label: "Speakers", href: ROUTES.speakers },
   { label: "Workshops", href: ROUTES.workshops },
-  { label: "Startup Expo", href: ROUTES.startupExpo },
-  { label: "General Championship", href: ROUTES.generalChampionship },
   { label: "Sponsors", href: ROUTES.sponsors },
+  { label: "Startup Expo", href: ROUTES.startupExpo },
 ];
 
 /** Footer "EXPLORE" column. */
 export const FOOTER_LINKS: NavLink[] = [
-  { label: "Competitions", href: ROUTES.events },
+  { label: "Events", href: ROUTES.events },
   { label: "Speakers", href: ROUTES.speakers },
   { label: "Workshops", href: ROUTES.workshops },
   { label: "Startup Expo", href: ROUTES.startupExpo },
@@ -45,7 +44,9 @@ export const FOOTER_LINKS: NavLink[] = [
 ];
 
 /** Whether a nav item is active for the current path. */
-export function isNavActive(href: string, pathname: string): boolean {
+export function isNavActive(href: string, pathname: string, section: string): boolean {
+  if (pathname === "/") return href === section;
+  if (href === ROUTES.events) return pathname.startsWith("/events/");
   if (href.startsWith("/#")) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);

@@ -7,10 +7,7 @@ import { expoZones } from "@/data/startupExpo";
 export default function ExpoZonesSection() {
   return (
     <section aria-labelledby="expo-zones-heading" className="px-[24px] sm:px-[32px] lg:px-[48px] xl:px-[80px]">
-      <div className="flex items-center gap-4">
-        <SectionLabel>[ INNOVATION FLOOR ARCHITECTURE ]</SectionLabel>
-        <span aria-hidden="true" className="h-px flex-1 bg-white/[0.12]" />
-      </div>
+      <SectionLabel>[ INNOVATION FLOOR ARCHITECTURE ]</SectionLabel>
 
       <h2 id="expo-zones-heading" className="mt-4 font-satoshi text-[32px] font-bold text-white sm:text-[44px]">
         <SplitText text="Four Exhibition Zones" />

@@ -59,10 +59,7 @@ export default function SponsorsContent() {
 
       {/* Title Sponsors */}
       <section className="mt-14">
-        <div className="flex items-center gap-4">
-          <SectionLabel>[ TITLE &amp; CO-TITLE PARTNERS ]</SectionLabel>
-          <span aria-hidden="true" className="h-px flex-1 bg-white/[0.12]" />
-        </div>
+        <SectionLabel>[ TITLE &amp; CO-TITLE PARTNERS ]</SectionLabel>
 
         <div className="mt-6 grid w-full grid-cols-1 gap-6 lg:grid-cols-2">
           {TITLE_SPONSORS.map((sponsor, i) => (
@@ -118,10 +115,7 @@ export default function SponsorsContent() {
       {/* Tier Sections */}
       {SPONSOR_TIERS.map((tierSec) => (
         <section key={tierSec.id} className="mt-14">
-          <div className="flex items-center gap-4">
-            <SectionLabel>{tierSec.label}</SectionLabel>
-            <span aria-hidden="true" className="h-px flex-1 bg-white/[0.12]" />
-          </div>
+          <SectionLabel>{tierSec.label}</SectionLabel>
           <p className="mt-2 font-rubik text-[14.5px] text-white/60">{tierSec.subtitle}</p>
 
           <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

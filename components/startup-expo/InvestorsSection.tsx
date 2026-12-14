@@ -25,10 +25,7 @@ export default function InvestorsSection() {
 
   return (
     <section aria-labelledby="expo-investors-title" className="px-[24px] sm:px-[32px] lg:px-[48px] xl:px-[80px]">
-      <div className="flex items-center gap-[16px]">
-        <SectionLabel>[ INVESTORS ON THE FLOOR ]</SectionLabel>
-        <span aria-hidden="true" className="h-px min-w-px flex-1 bg-white/[0.12]" />
-      </div>
+      <SectionLabel>[ INVESTORS ON THE FLOOR ]</SectionLabel>
 
       <div className="mt-[20px] flex flex-col gap-[24px] lg:flex-row lg:items-end lg:justify-between lg:gap-[32px]">
         <div className="min-w-0">

@@ -200,7 +200,7 @@ export default function Hero() {
                 href={ROUTES.events}
                 className="h-[48px] min-w-[164px] bg-[#000718]/35 backdrop-blur-[10px]"
               >
-                Competitions
+                Events
               </Button>
             </motion.div>
           </motion.div>

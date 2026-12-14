@@ -58,13 +58,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 68%;
     }
-    .expo section > div:first-child > span[aria-hidden] {
-      transform-origin: left center;
-      background: linear-gradient(90deg, #b7cfff, #528cff, transparent);
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 48%;
-    }
     /* Carry the architectural backdrop into the investor directory. */
     .investors {
       --backdrop: url("/images/home/experiences/networking-lounge.jpg");
@@ -113,7 +106,6 @@
   from { transform: perspective(1200px) rotateX(12deg) scale(.86); }
   to { transform: perspective(1200px) rotateX(0deg) scale(1); }
 }
-@keyframes draw { from { scale: 0 1; } to { scale: 1; } }
 @keyframes lounge {
   0% { scale: .92; opacity: 0; clip-path: inset(28% 6%); }
   38% { opacity: .92; clip-path: inset(0); }
