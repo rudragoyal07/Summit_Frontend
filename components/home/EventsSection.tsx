@@ -1,53 +1,73 @@
-// Home "Competitions" section: shows 6 competitions upfront with an inline Show More toggle (zero hub redirect).
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
 import EventCard from "@/components/home/EventCard";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { EVENTS } from "@/data/events";
-import { cn } from "@/lib/cn";
 
-const INITIAL_COUNT = 6;
+// Keep the six featured slots in the reference order, using the current catalog.
+const featured = ["startup-pitch-arena", "ideastorm", "bid-and-build", "case-quest", "b-plan-competition", "product-teardown"];
+const catalog = [
+  ...featured.flatMap(slug => EVENTS.filter(event => event.slug === slug)),
+  ...EVENTS.filter(event => !featured.includes(event.slug)),
+];
+
+function SectionFrame() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-7 inset-y-8 mx-auto hidden max-w-[1384px] border-2 border-[#eeeeff]/25 lg:block">
+      {["left-0 top-0", "right-0 top-0", "left-0 bottom-0", "right-0 bottom-0"].map(position => (
+        <svg key={position} viewBox="0 0 52 52" className={`absolute -m-[27px] size-[52px] text-[#eeeeff]/50 ${position}`}>
+          <path d="M0 26h19m14 0h19M26 0v19m0 14v19" fill="none" stroke="currentColor" strokeWidth="3" />
+        </svg>
+      ))}
+    </div>
+  );
+}
 
 export default function EventsSection() {
+  const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
   const reduce = useReducedMotion();
-  const visibleEvents = expanded ? EVENTS : EVENTS.slice(0, INITIAL_COUNT);
-  const remaining = Math.max(0, EVENTS.length - INITIAL_COUNT);
+  const term = query.trim().toLowerCase();
+  const results = catalog.filter(event => event.title.toLowerCase().includes(term));
+  const visible = expanded || term ? results : results.slice(0, featured.length);
 
   return (
-    <section id="events" aria-labelledby="events-heading" className="relative w-full scroll-mt-[96px] py-[72px] lg:py-[112px]">
-      <div className="mx-auto w-full max-w-[1440px] px-[20px] sm:px-[40px] lg:px-[80px]">
-        <div className="max-w-[540px]">
-          <h2
-            id="events-heading"
-            className="font-satoshi text-[36px] font-bold leading-[1.1] text-white sm:text-[48px] lg:text-[56px]"
-          >
-            <SplitText text="Competitions" />
+    <section id="events" aria-labelledby="events-heading" className="relative w-full scroll-mt-[96px] py-16 lg:pb-16 lg:pt-20">
+      <SectionFrame />
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16 xl:px-20">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="events-heading" className="font-satoshi text-[36px] font-bold leading-[1.1] text-white sm:text-[48px] lg:text-[56px]">
+            <SplitText text="Events" />
           </h2>
-          <p className="mt-3 font-rubik text-[15.5px] leading-[1.6] text-white/60">
-            National arenas competing for ₹15L+ in prizes, grants, and investor attention at IIT Roorkee.
-          </p>
+          <label className="flex items-center gap-3 rounded border border-white/[.16] bg-white/[.06] px-3 py-3.5 text-[#b3c7ff] backdrop-blur-md transition-colors focus-within:border-[#b3c7ff] sm:w-[320px] lg:w-[380px]">
+            <Search className="size-[18px]" aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search events"
+              aria-controls="event-results"
+              placeholder="Search events"
+              autoComplete="off"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent font-satoshi text-base leading-5 text-white outline-none placeholder:text-white/50"
+            />
+          </label>
         </div>
 
-        <ul className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul id="event-results" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           <AnimatePresence initial={false} mode="popLayout">
-            {visibleEvents.map((event, i) => (
+            {visible.map((event, i) => (
               <motion.li
                 key={event.slug}
                 layout={!reduce}
                 initial={reduce ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -12, transition: { duration: 0.2 } }}
-                transition={{
-                  duration: 0.55,
-                  delay: reduce ? 0 : i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.06 : i * 0.04,
-                  ease: EASE_OUT_EXPO,
-                }}
-                className="h-full"
+                transition={{ duration: 0.55, delay: reduce || term ? 0 : (i % 3) * 0.06, ease: EASE_OUT_EXPO }}
               >
                 <EventCard event={event} />
               </motion.li>
@@ -55,22 +75,23 @@ export default function EventsSection() {
           </AnimatePresence>
         </ul>
 
-        {remaining > 0 && (
-          <div className="mt-12 flex justify-center">
+        {term ? (
+          <p role="status" className={results.length ? "sr-only" : "py-14 text-center text-[#b3c7ff]"}>
+            {results.length ? `${results.length} matching events` : "No matching events. Try another name."}
+          </p>
+        ) : catalog.length > featured.length && (
+          <div className="mt-10 flex justify-center">
             <motion.button
               type="button"
-              onClick={() => setExpanded((prev) => !prev)}
               whileHover={reduce ? undefined : { y: -2 }}
-              whileTap={reduce ? undefined : { scale: 0.98 }}
-              className="group inline-flex h-[48px] items-center gap-2.5 rounded-[4px] border border-white/20 bg-white/[0.03] px-7 font-satoshi text-[15px] font-semibold text-white transition-colors duration-300 hover:border-[#b3c7ff]/55 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
+              whileTap={reduce ? undefined : { scale: .98 }}
+              aria-expanded={expanded}
+              aria-controls="event-results"
+              onClick={() => setExpanded(prev => !prev)}
+              className="group inline-flex items-center gap-2 border-b border-[#b2c7ff]/40 py-1.5 font-rubik text-[15px] font-medium text-[#b3c7ff] transition-colors hover:text-white focus-visible:outline-[#b3c7ff]"
             >
-              <span>{expanded ? "Show Fewer Competitions" : `Show More Competitions (+${remaining})`}</span>
-              <ChevronDown
-                className={cn(
-                  "size-4 text-[#b3c7ff] transition-transform duration-300",
-                  expanded && "rotate-180",
-                )}
-              />
+              {expanded ? "Show fewer events" : "View all events"}
+              <ArrowRight aria-hidden="true" className={`size-4 transition-transform ${expanded ? "-rotate-90" : "group-hover:translate-x-1"}`} />
             </motion.button>
           </div>
         )}

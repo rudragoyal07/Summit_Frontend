@@ -1,57 +1,36 @@
-// Clean, uncluttered competition card: subtle artwork header, title, concise brief, quiet prize + details footer.
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 import type { Event } from "@/data/events";
 
-export interface EventCardProps {
-  event: Event;
-}
-
-export default function EventCard({ event }: EventCardProps) {
+export default function EventCard({ event }: { event: Event }) {
   return (
     <Link
       href={ROUTES.event(event.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#070e26] transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#b3c7ff]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#0a1122] transition-[border-color,box-shadow,transform] duration-500 hover:border-[#b3c7ff]/40 hover:shadow-[0_8px_32px_#1f5cff30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] motion-safe:hover:-translate-y-1.5"
     >
-      {/* Clean unobstructed artwork */}
-      <div className="relative h-[176px] w-full shrink-0 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{ backgroundImage: `linear-gradient(145deg, ${event.accentFrom} 12%, ${event.accentTo} 92%)` }}
-        />
+      <div className="relative aspect-[408/230] overflow-hidden bg-[linear-gradient(157deg,#0d1f66_14%,#598cff_86%)]">
         <Image
+          data-event-cover=""
           src={event.image}
           alt=""
-          width={408}
-          height={470}
-          sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
-          className="pointer-events-none absolute left-0 top-[-96px] h-[420px] w-full max-w-none object-cover opacity-75 mix-blend-luminosity transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#070e26] via-[#070e26]/20 to-transparent"
+          width={900}
+          height={694}
+          sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
+          className="pointer-events-none absolute -top-[48%] h-[204%] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
         />
       </div>
-
-      {/* Calm, readable body */}
-      <div className="flex flex-1 flex-col justify-between gap-6 p-6">
-        <div>
-          <h3 className="font-satoshi text-[22px] font-bold leading-snug text-white transition-colors duration-300 group-hover:text-[#b3c7ff]">
-            {event.title}
-          </h3>
-          <p className="mt-2 line-clamp-2 font-rubik text-[14.5px] leading-[1.6] text-white/60">{event.tagline}</p>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-white/[0.08] pt-4 text-[13.5px]">
-          <span className="font-satoshi font-medium text-[#b3c7ff]/85">{event.prizePool}</span>
-          <span className="inline-flex items-center gap-1 font-satoshi font-semibold text-white/80 transition-colors group-hover:text-white">
-            Details
-            <ArrowUpRight className="size-4 text-[#b3c7ff] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <div className="flex flex-1 flex-col justify-between gap-4 p-4 xl:px-6 xl:pb-6 xl:pt-5">
+        <h3 className="font-satoshi text-[21px] font-medium leading-tight text-white transition-colors group-hover:text-[#c5d6ff] xl:text-[22px]">
+          {event.title}
+        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 whitespace-nowrap font-satoshi text-[13px] text-[#b2c7ff]/90 xl:gap-2.5 xl:text-[14px]">
+            <Image src="/images/home/event-registered-avatars.svg" alt="" unoptimized width={62} height={26} className="w-10 xl:w-[62px]" />
+            {event.registered} registered
+          </span>
+          <span className="rounded-md bg-[#1e74ff] px-3 py-2.5 font-satoshi text-sm font-medium leading-5 text-white transition-colors group-hover:bg-[#3986ff] xl:px-5">
+            Register
           </span>
         </div>
       </div>

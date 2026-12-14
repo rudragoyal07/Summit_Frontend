@@ -149,7 +149,8 @@
       animation: aperture linear both;
       animation-timeline: view();
     }
-    .story :is(:global(#events), :global(#experiences), :global(#entertainment)) img {
+    .story :global(#events) img[data-event-cover],
+    .story :is(:global(#experiences), :global(#entertainment)) img {
       animation: pan linear both;
       animation-timeline: view();
     }
