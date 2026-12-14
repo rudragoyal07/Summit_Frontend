@@ -46,10 +46,10 @@ export default function SponsorsContent() {
       {/* Reach Figures Hairline Strip */}
       <Reveal className="mt-12">
         <div className="grid grid-cols-2 border-y border-white/[0.12] lg:grid-cols-4 lg:divide-x lg:divide-white/[0.12]">
-          {SPONSOR_IMPACT_STATS.map((stat) => (
+          {SPONSOR_IMPACT_STATS.map((stat, i) => (
             <div key={stat.label} className="px-4 py-7 first:pl-0 sm:px-7">
-              <p className="font-satoshi text-[36px] font-bold leading-none text-white sm:text-[44px]">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              <p className="font-satoshi text-[clamp(25px,8.4vw,36px)] font-bold leading-none text-white sm:text-[44px]">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} delay={i * .12} />
               </p>
               <p className="mt-2 font-geist-mono text-[11px] uppercase tracking-[0.14em] text-[#b3c7ff]">{stat.label}</p>
             </div>

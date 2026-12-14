@@ -39,10 +39,10 @@ export default function SummitScaleBento() {
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.85, delay: reduce ? 0 : i * 0.08, ease: EASE_OUT_EXPO }}
                 whileHover={reduce ? undefined : { y: -4 }}
-                className="group relative flex flex-col items-center justify-center px-4 text-center lg:border-r lg:border-white/[0.08] lg:last:border-r-0"
+                className="group relative flex flex-col items-center justify-center px-1 text-center sm:px-2 lg:border-r lg:border-white/[0.08] lg:last:border-r-0"
               >
-                <dd className="bg-gradient-to-b from-white via-white to-[#b3c7ff]/90 bg-clip-text font-satoshi text-[38px] font-bold leading-none tracking-[-0.03em] text-transparent sm:text-[48px] xl:text-[56px]">
-                  <AnimatedCounter value={m.value} prefix={m.prefix} suffix={m.suffix} duration={1.7 + i * 0.1} />
+                <dd className="font-satoshi text-[clamp(26px,8vw,38px)] font-bold leading-none tracking-[-0.03em] text-white sm:text-[clamp(34px,5.25vw,48px)] lg:text-[clamp(36px,3.65vw,56px)]">
+                  <AnimatedCounter value={m.value} prefix={m.prefix} suffix={m.suffix} duration={1.65} delay={i * 0.12} />
                 </dd>
                 <motion.span
                   aria-hidden="true"

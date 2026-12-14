@@ -4,6 +4,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Button from "@/components/ui/Button";
 import CtaButton from "@/components/ui/CtaButton";
 import Reveal, { EASE_OUT_EXPO } from "@/components/ui/Reveal";
@@ -67,7 +68,9 @@ export default function GeneralChampionshipContent() {
           <dl className="mt-14 grid grid-cols-2 gap-y-8 border-y border-white/[0.1] py-10 sm:grid-cols-4">
             {GC_METRICS.map((m, i) => (
               <Reveal key={m.label} delay={i * 0.06}>
-                <dd className="font-satoshi text-[34px] font-bold leading-none text-white sm:text-[42px]">{m.value}</dd>
+                <dd className="font-satoshi text-[clamp(24px,8vw,34px)] font-bold leading-none text-white sm:text-[clamp(28px,4.4vw,42px)]">
+                  <AnimatedCounter value={m.value} delay={i * .12} />
+                </dd>
                 <dt className="mt-2 font-geist-mono text-[11px] uppercase tracking-[0.16em] text-[#b3c7ff]/80">
                   {m.label}
                 </dt>

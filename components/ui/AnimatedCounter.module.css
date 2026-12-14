@@ -1,0 +1,34 @@
+.metric {
+  display: inline-grid;
+  position: relative;
+  vertical-align: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: white;
+}
+
+/* The final value reserves space and stays constant for assistive technology. */
+.size, .face { grid-area: 1 / 1; }
+.size { opacity: 0; }
+.face {
+  text-align: center;
+  text-shadow: 0 0 .45em #8db6ff42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .metric[data-visible] .face {
+    background: linear-gradient(112deg, #eff5ff 30%, #98c6ff 41%, #fff 49%, #fff 52%, #a4caff 61%, #eff5ff 70%);
+    background-size: 340% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: highlight 6s var(--shine-delay) ease-in-out infinite;
+  }
+}
+@keyframes highlight {
+  0% { background-position: 100% 50%; }
+  0%, 29%, 100% { scale: 1; text-shadow: 0 0 .45em #8db6ff42; }
+  13% { scale: 1.065; text-shadow: 0 0 .32em #6ca8ffba, 0 0 .8em #3877ff85; }
+  29%, 100% { background-position: 0 50%; }
+}
+@media (forced-colors: active) {
+  .metric[data-visible] .face { color: CanvasText; animation: none; }
+}
