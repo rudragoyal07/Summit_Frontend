@@ -1,156 +1,168 @@
-// Home "Workshops" section: continuous horizontal scrolling strip supporting locked teaser cards and live unlocked workshop cards.
+// Home "Workshops" section (Figma 410:2298): heading, snap-scrolling card carousel (drag/swipe/keys), progress bar.
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Lock } from "lucide-react";
-import Marquee from "@/components/ui/Marquee";
-import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
+import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import WorkshopCard from "@/components/home/WorkshopCard";
+import { WORKSHOPS } from "@/data/workshops";
+import { cn } from "@/lib/cn";
 import SplitText from "@/components/ui/SplitText";
-import { WORKSHOPS, type Workshop } from "@/data/workshops";
 
-function LockedWorkshopCard({ workshop }: { workshop: Workshop }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.article
-      aria-label={`${workshop.track} workshop — revealing soon`}
-      whileHover={reduce ? undefined : { y: -6 }}
-      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-      className="group relative flex h-[320px] w-[280px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-[6px] border border-white/[0.09] bg-[#060d24] p-7 text-center transition-colors duration-300 hover:border-[#b3c7ff]/35 sm:h-[340px] sm:w-[310px]"
-    >
-      {/* Subtle blurred cover silhouette */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Image
-          src={workshop.image}
-          alt=""
-          fill
-          sizes="310px"
-          className="scale-110 object-cover opacity-[0.14] blur-[16px] transition-transform duration-700 group-hover:scale-125"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060d24]/75 via-[#060d24]/65 to-[#04091b]" />
-      </div>
-
-      {/* Minimal lock teaser */}
-      <div className="relative z-[1] flex flex-col items-center">
-        <div className="flex size-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#b3c7ff] transition-all duration-300 group-hover:scale-105 group-hover:border-[#b3c7ff]/55 group-hover:bg-[#1e74ff]/15">
-          <Lock className="size-5 stroke-[1.6]" aria-hidden="true" />
-        </div>
-        <p className="mt-5 font-satoshi text-[13px] font-medium tracking-[0.04em] text-[#b3c7ff]/80">
-          {workshop.track}
-        </p>
-        <p className="mt-1.5 font-satoshi text-[20px] font-bold text-white">Revealing Soon</p>
-        <p className="mt-2 max-w-[210px] font-rubik text-[13.5px] leading-[1.55] text-white/50">
-          Session details unlock shortly.
-        </p>
-      </div>
-    </motion.article>
-  );
-}
-
-function UnlockedWorkshopCard({ workshop }: { workshop: Workshop }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.article
-      whileHover={reduce ? undefined : { y: -6 }}
-      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-      className="group relative flex h-[320px] w-[280px] shrink-0 flex-col justify-between overflow-hidden rounded-[6px] border border-[#b3c7ff]/25 bg-[#070e26] transition-colors duration-300 hover:border-[#b3c7ff]/55 sm:h-[340px] sm:w-[310px]"
-    >
-      <div className="relative h-[126px] w-full shrink-0 overflow-hidden">
-        <Image
-          src={workshop.image}
-          alt={workshop.title}
-          fill
-          sizes="310px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#070e26] via-[#070e26]/35 to-transparent"
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col justify-between p-6 pt-3">
-        <div>
-          <p className="font-satoshi text-[12px] font-medium text-[#b3c7ff]">{workshop.track}</p>
-          <h3 className="mt-1 line-clamp-1 font-satoshi text-[19px] font-bold leading-snug text-white">
-            {workshop.title}
-          </h3>
-          <p className="mt-2 line-clamp-2 font-rubik text-[13.5px] leading-[1.55] text-white/65">
-            {workshop.description}
-          </p>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-white/[0.08] pt-3.5 text-[13px]">
-          <span className="font-rubik text-white/45">{workshop.duration}</span>
-          <Link
-            href={workshop.registerHref}
-            className="inline-flex items-center gap-1 font-satoshi font-semibold text-white transition-colors hover:text-[#b3c7ff]"
-          >
-            Reserve Seat
-            <ArrowUpRight className="size-3.5 text-[#b3c7ff] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
+const INITIAL_INDEX = Math.max(0, WORKSHOPS.findIndex(w => w.id === "fundraising-101"));
+const PROGRESS_WIDTH = 200;
+const THUMB_WIDTH = PROGRESS_WIDTH / WORKSHOPS.length;
 
 export default function WorkshopsSection() {
-  const unlockedCount = WORKSHOPS.filter((w) => w.isUnlocked).length;
-  const totalCount = WORKSHOPS.length;
+  const reduce = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(INITIAL_INDEX);
+  const thumbOffset = useMotionValue(INITIAL_INDEX * THUMB_WIDTH);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef({ startX: 0, startScroll: 0, moved: 0, pointerId: -1 });
 
-  const statusLine =
-    unlockedCount === 0
-      ? "Hands-on industry workshops unlocking over the coming days."
-      : unlockedCount < totalCount
-        ? `${unlockedCount} of ${totalCount} workshops live — remaining sessions unlocking soon.`
-        : `${totalCount} hands-on sessions across AI, product, fundraising & strategy.`;
+  /** Distance between two neighbouring cards (card width + gap). */
+  const step = useCallback(() => {
+    const track = trackRef.current;
+    const cards = track?.children;
+    if (!track || !cards || cards.length < 2) return track?.clientWidth ?? 1;
+    return (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+  }, []);
+
+  const goTo = useCallback(
+    (index: number, smooth = true) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(WORKSHOPS.length - 1, index));
+      track.scrollTo({ left: clamped * step(), behavior: smooth && !reduce ? "smooth" : "auto" });
+    },
+    [reduce, step],
+  );
+
+  const sync = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    thumbOffset.set(max > 0 ? (track.scrollLeft / max) * (PROGRESS_WIDTH - THUMB_WIDTH) : 0);
+    setActive(Math.max(0, Math.min(WORKSHOPS.length - 1, Math.round(track.scrollLeft / step()))));
+  }, [step, thumbOffset]);
+
+  const activeRef = useRef(active);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  // Open on fundraising and keep the selected workshop centered across resizes.
+  const initialised = useRef(false);
+  useEffect(() => {
+    if (!initialised.current) {
+      initialised.current = true;
+      goTo(INITIAL_INDEX, false);
+      sync();
+    }
+    const onResize = () => goTo(activeRef.current, false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [goTo, sync]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goTo(active + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goTo(active - 1);
+    }
+  };
+
+  // Mouse drag (touch & trackpad use native scrolling + snap).
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !trackRef.current) return;
+    drag.current = { startX: e.clientX, startScroll: trackRef.current.scrollLeft, moved: 0, pointerId: e.pointerId };
+    setDragging(true);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dragging || !trackRef.current) return;
+    const dx = e.clientX - drag.current.startX;
+    drag.current.moved = Math.max(drag.current.moved, Math.abs(dx));
+    if (drag.current.moved > 4 && !trackRef.current.hasPointerCapture(e.pointerId)) trackRef.current.setPointerCapture(e.pointerId);
+    trackRef.current.scrollLeft = drag.current.startScroll - dx;
+  };
+  const endDrag = () => {
+    if (!dragging || !trackRef.current) return;
+    setDragging(false);
+    const track = trackRef.current;
+    const dx = track.scrollLeft - drag.current.startScroll;
+    const base = Math.round(drag.current.startScroll / step());
+    // A short flick is enough to move one card.
+    const target = Math.abs(dx) > 60 ? base + Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / step())) : base;
+    requestAnimationFrame(() => goTo(target));
+  };
+  const onClickCapture = (e: MouseEvent<HTMLDivElement>) => {
+    if (e.detail && drag.current.moved > 4) {
+      e.preventDefault();
+      e.stopPropagation();
+      drag.current.moved = 0;
+    }
+  };
 
   return (
-    <section
-      id="workshops"
-      aria-labelledby="workshops-title"
-      className="relative w-full scroll-mt-[96px] overflow-hidden py-[72px] lg:py-[112px]"
-    >
-      <div className="mx-auto w-full max-w-[1440px] px-[20px] sm:px-[40px] lg:px-[80px]">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2
-              id="workshops-title"
-              className="font-satoshi text-[36px] font-bold leading-[1.1] text-white sm:text-[48px] lg:text-[56px]"
-            >
-              <SplitText text="Workshops" />
-            </h2>
-            <p className="mt-3 max-w-[540px] font-rubik text-[15.5px] leading-[1.6] text-white/60">
-              {statusLine}
-            </p>
-          </div>
-
-          <p className="font-satoshi text-[14px] font-medium text-[#b3c7ff]/80">
-            {unlockedCount} / {totalCount} Unlocked
-          </p>
-        </div>
+    <section id="workshops" aria-labelledby="workshops-title" className="relative w-full scroll-mt-[96px] overflow-x-clip pb-16 lg:pb-[112px]">
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 pt-[48px] md:px-10 md:pt-[64px] lg:px-[80px] min-[1440px]:pt-[80px]">
+        <h2
+          id="workshops-title"
+          className="whitespace-nowrap font-satoshi text-[clamp(26px,8.6vw,36px)] font-bold leading-[normal] text-white md:text-[48px] min-[1440px]:text-[56px]"
+        >
+          <SplitText text="Workshops" />
+        </h2>
       </div>
 
-      {/* Continuous horizontal scrolling strip with soft edge fades */}
-      <div className="relative mt-12 w-full">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#000718] to-transparent sm:w-28"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#000718] to-transparent sm:w-28"
-        />
+      <div
+        id="home-workshops-track"
+        ref={trackRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Workshops"
+        tabIndex={0}
+        onScroll={sync}
+        onKeyDown={onKeyDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={e => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) endDrag(); }}
+        onClickCapture={onClickCapture}
+        className={cn(
+          "relative mt-6 flex items-stretch pt-2 gap-[16px] overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3c7ff] md:gap-6 md:px-[max(8%,calc(50%-600px))] lg:mt-14 [&::-webkit-scrollbar]:hidden",
+          dragging ? "cursor-grabbing select-none" : "cursor-grab snap-x snap-mandatory",
+        )}
+      >
+        {WORKSHOPS.map((workshop, i) => (
+          <div
+            key={workshop.id}
+            role="group"
+            onFocus={() => { if (active !== i) goTo(i); }}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${WORKSHOPS.length}: ${workshop.title}`}
+            className={cn(
+              "w-full shrink-0 snap-center transition-opacity duration-300",
+              i === active ? "opacity-100" : "opacity-50",
+            )}
+          >
+            <WorkshopCard workshop={workshop} />
+          </div>
+        ))}
+      </div>
 
-        <Marquee speed={56} pauseOnHover className="py-3">
-          {WORKSHOPS.map((w) => (
-            <div key={w.id} className="shrink-0 pr-5 sm:pr-6">
-              {w.isUnlocked ? <UnlockedWorkshopCard workshop={w} /> : <LockedWorkshopCard workshop={w} />}
-            </div>
-          ))}
-        </Marquee>
+      <div
+        aria-hidden="true"
+        className="relative mx-auto mt-[32px] h-[3px] overflow-clip bg-[rgba(255,255,255,0.12)] md:mt-[48px]"
+        style={{ width: PROGRESS_WIDTH }}
+      >
+        <motion.div
+          className="absolute top-0 h-[3px] bg-[#b3c7ff]"
+          style={{ width: THUMB_WIDTH, x: thumbOffset }}
+        />
       </div>
     </section>
   );

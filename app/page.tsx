@@ -1,4 +1,4 @@
-// Home page: hero, partners, animated numbers, competitions, speakers, locked workshops, flagship experiences, entertainment nights, testimonials & FAQs.
+// Home page: hero, partners, animated numbers, events, speakers, workshops, flagship experiences, entertainment nights, testimonials & FAQs.
 import PageShell from "@/components/layout/PageShell";
 import scroll from "@/components/ui/ScrollScenes.module.css";
 import styles from "@/components/home/Story.module.css";

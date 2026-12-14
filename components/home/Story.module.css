@@ -119,6 +119,10 @@
     .story :global(#workshops) {
       --scene-art: url("/images/home/citadel-side.webp");
     }
+    /* Let the moving skyline fade beyond the section without masking the carousel. */
+    .story > section:global(#workshops)::before {
+      mask-image: linear-gradient(transparent 6%, #0002 13%, #000b 24%, #000 32% 68%, #000b 76%, #0002 87%, transparent 94%);
+    }
     .story :global(#experiences) {
       --scene-art: url("/images/home/experiences/networking-lounge.jpg");
     }
@@ -139,7 +143,7 @@
     }
     .story > section:first-child > div,
     .story :global(#speakers) > div:last-child,
-    .story :global(#workshops) > div:last-child,
+    .story :global(#home-workshops-track),
     .story :global(#testimonials) > div > div:first-of-type {
       animation: widescreen linear both;
       animation-timeline: view();
