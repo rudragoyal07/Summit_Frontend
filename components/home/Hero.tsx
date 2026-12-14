@@ -47,14 +47,12 @@ export default function Hero() {
   const taglineOpacity = useTransform(p, [0.09, 0.5], [1, 0]);
   const countdownOpacity = useTransform(p, [0.13, 0.46], [1, 0]);
 
-  const enter = (delay: number, from: Record<string, number | string>) =>
-    still
-      ? {}
-      : {
-          initial: { opacity: 0, ...from },
-          animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } },
-          transition: { duration: 1.35, ease: EASE_OUT_EXPO, delay },
-        };
+  // Match the server on the first render, then show the final frame immediately for reduced motion.
+  const enter = (delay: number, from: Record<string, number | string>) => ({
+    initial: { opacity: 0, ...from },
+    animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } },
+    transition: still ? { duration: 0 } : { duration: 1.35, ease: EASE_OUT_EXPO, delay },
+  });
 
   return (
     <section id="hero" ref={sectionRef} aria-label="E-Summit'27" className={`${styles.shot} relative min-h-[100svh] w-full`}>
@@ -67,9 +65,9 @@ export default function Hero() {
         >
           <motion.div
             className="absolute inset-0"
-            initial={still ? false : { scale: 1.08, opacity: 0 }}
+            initial={{ scale: 1.08, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ scale: { duration: 2.2, ease: EASE_OUT_EXPO }, opacity: { duration: 1.0, ease: "easeOut" } }}
+            transition={still ? { duration: 0 } : { scale: { duration: 2.2, ease: EASE_OUT_EXPO }, opacity: { duration: 1.0, ease: "easeOut" } }}
           >
             {[styles.skyline, styles.horizonMist].map((layer) => (
               <Image

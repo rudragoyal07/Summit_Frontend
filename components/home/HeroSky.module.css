@@ -258,8 +258,16 @@
   inset: -5.51% -1.31%;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .stage:has([data-intro-active]) {
+    --arrival: 1.55s cubic-bezier(.19,.72,.25,1) 4.92s both;
+  }
+  /* Pull back from the ledge with the title. Keep the boot and rock together. */
+  .stage:has([data-intro-active]) .foreground {
+    transform-origin: right bottom;
+    animation: ledge-arrival var(--arrival);
+  }
   .stage:has([data-intro-active]) .wordmark {
-    animation: wordmark-arrival 1.55s cubic-bezier(.19,.72,.25,1) 4.92s both;
+    animation: wordmark-arrival var(--arrival);
   }
   .stage:has([data-intro-active]) .wordmark::after {
     content: "";
@@ -270,6 +278,11 @@
     mask: url("/images/home/hero-title-esummit27.svg") center / 100% 100% no-repeat;
     animation: wordmark-light 1.4s ease-in-out 5.07s both;
   }
+}
+@keyframes ledge-arrival {
+  from { transform: translateY(62%) scale(1.9); opacity: 0; }
+  26% { opacity: .96; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
 }
 @keyframes wordmark-arrival {
   0% {

@@ -226,3 +226,27 @@
   50% { scale: 1; translate: 0 0; }
   to { scale: 1.2; translate: 0 7%; }
 }
+
+/* A separate low bank drifts even when the scroll-driven sky is at rest. */
+.story :global(#testimonials) {
+  position: relative;
+  isolation: isolate;
+}
+.story :global(#testimonials)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto -10% -64px;
+  height: clamp(190px, 24vw, 370px);
+  background: url("/images/home/hero-clouds.webp") center bottom / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent 5%, #000 52%, #000 76%, transparent 100%);
+  opacity: .42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story :global(#testimonials)::after { animation: cloud-bank 23s ease-in-out infinite alternate; }
+}
+@keyframes cloud-bank {
+  from { transform: translate3d(-6%, 4%, 0); }
+  to { transform: translate3d(6%, -4%, 0); }
+}
