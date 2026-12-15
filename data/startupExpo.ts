@@ -6,14 +6,6 @@ export interface ExpoStat {
   label: string;
 }
 
-export interface ExpoZone {
-  code: string;
-  name: string;
-  description: string;
-  stalls: string;
-  highlight: string;
-}
-
 export interface NetworkingEvent {
   number: string;
   audience: string;
@@ -26,29 +18,6 @@ export interface NetworkingEvent {
   href: string;
 }
 
-export interface Investor {
-  name: string;
-  role: string;
-  thesis: string;
-  tags: string[];
-  stage: "Pre-Seed" | "Seed" | "Series A";
-  image?: string;
-}
-
-export interface FeaturedStartup {
-  name: string;
-  sector: "AI & DeepTech" | "SaaS & Cloud" | "FinTech" | "Consumer & D2C" | "Climate & EV";
-  stage: string;
-  oneLiner: string;
-  hiring?: boolean;
-  logo?: string;
-}
-
-export interface InvestorStat {
-  value: string;
-  label: string;
-}
-
 export const expoStats: ExpoStat[] = [
   { value: 120, suffix: "+", label: "Startups Exhibiting" },
   { value: 50, suffix: "+", label: "Investors & Micro-VCs" },
@@ -56,48 +25,9 @@ export const expoStats: ExpoStat[] = [
   { value: 15000, suffix: "+", label: "Summit Footfall" },
 ];
 
-export const expoZones: ExpoZone[] = [
-  {
-    code: "ZONE 01",
-    name: "AI, Agents & DeepTech",
-    description: "Foundation-model apps, developer tools, robotics, and frontier engineering labs live-demoing hardware and software.",
-    stalls: "30+ Stalls",
-    highlight: "Live Hardware & AI Demos",
-  },
-  {
-    code: "ZONE 02",
-    name: "SaaS, Cloud & Enterprise",
-    description: "B2B software ventures scaling globally from India—product demos, enterprise workflows, and tech hiring.",
-    stalls: "25+ Stalls",
-    highlight: "B2B Product Floor",
-  },
-  {
-    code: "ZONE 03",
-    name: "FinTech & Digital Infra",
-    description: "Next-gen payments, credit infra, wealth-tech, and compliance automation built for Bharat and global markets.",
-    stalls: "20+ Stalls",
-    highlight: "Fintech Sandbox",
-  },
-  {
-    code: "ZONE 04",
-    name: "Consumer, D2C & Climate",
-    description: "Breakout consumer brands, EV mobility, clean-energy hardware, and interactive product sampling zones.",
-    stalls: "45+ Stalls",
-    highlight: "Experiential Showcase",
-  },
-];
-
 export const internshipFairStats = [
-  { value: "60+", label: "Hiring Startups" },
-  { value: "250+", label: "Internship & FT Roles" },
-  { value: "On-Spot", label: "Founder Interviews" },
-];
-
-export const internshipTracks = [
-  { role: "Software & AI Engineering", demand: "Full-Stack · ML · Agents · Infra" },
-  { role: "Product & UI/UX Design", demand: "APM · Product Design · Growth" },
-  { role: "Founder's Office & Strategy", demand: "Chief of Staff · Ops · BizDev" },
-  { role: "Marketing, Content & Brand", demand: "Growth · D2C · Community" },
+  { value: 50, label: "Internship and job selections" },
+  { value: 15, label: "Recruiting partners" },
 ];
 
 export const networkingEvents: NetworkingEvent[] = [
@@ -175,34 +105,113 @@ export const networkingEvents: NetworkingEvent[] = [
   },
 ];
 
-export const investorStats: InvestorStat[] = [
-  { value: "50+", label: "Active VCs & Angels" },
-  { value: "₹500 Cr+", label: "Deployable Capital" },
-  { value: "Pre-Seed → A", label: "Cheque Stages" },
+// Startup Expo brochure, pages 10 and 12. These are past participants, not a 2027 line-up.
+export const previousInvestors = [
+  {
+    name: "Titan Capital",
+    logo: "titan",
+    focus: "Seed investing",
+    href: "https://titancapital.vc/ourteam",
+  },
+  {
+    name: "Eximius Ventures",
+    logo: "eximius",
+    focus: "Pre-seed venture capital",
+    href: "https://eximiusvc.com/",
+  },
+  {
+    name: "Inflection Point Ventures",
+    logo: "inflection-point",
+    focus: "Angel investing platform",
+    href: "https://ipventures.in/",
+  },
+  {
+    name: "IAN Group",
+    logo: "ian",
+    focus: "Indian Angel Network",
+    href: "https://iangroup.vc/",
+  },
+  {
+    name: "Imperier Holdings",
+    logo: "imperier",
+    focus: "Early-stage investing",
+    href: "https://in.linkedin.com/company/imperier-holdings",
+  },
+  {
+    name: "Invention Engine",
+    logo: "invention-engine",
+    focus: "AI and deep tech",
+    href: "https://www.inventionengine.in/",
+  },
+  {
+    name: "PedalStart",
+    logo: "pedalstart",
+    focus: "Startup accelerator",
+    href: "https://www.pedalstart.com/startupsprint",
+  },
+  {
+    name: "Punjab Angels Network",
+    logo: "punjab-angels",
+    focus: "Angel investor network",
+    href: "https://punjabangelsnetwork.com/",
+  },
+  {
+    name: "Convanto",
+    logo: "convanto",
+    focus: "Fundraising advisory",
+    href: "https://www.convanto.com/about",
+  },
+  {
+    name: "Finway",
+    logo: "finway",
+    focus: "Lending and financial services",
+    href: "https://finway.in/company-overview.htm",
+  },
+  {
+    name: "Marwari Catalysts",
+    logo: "marwari-catalysts",
+    focus: "Accelerator and venture studio",
+    href: "https://www.marwaricatalysts.com/",
+  },
+  {
+    name: "Indian Healthcare Angels",
+    logo: "healthcare-angels",
+    focus: "An initiative of BIORx Venture Advisors",
+    href: "https://biorx.in/indian-healthcare-angels-iha/",
+  },
 ];
 
-export const investors: Investor[] = [
-  { name: "Partner · Early-Stage VC", role: "Institutional Seed Fund", thesis: "Backing technical founders in B2B SaaS & FinTech infra", tags: ["FINTECH", "SAAS", "SEED"], stage: "Seed" },
-  { name: "Principal · Consumer Fund", role: "Consumer & D2C Venture", thesis: "High-retention brands & Bharat consumer internet", tags: ["CONSUMER", "D2C", "PRE-SEED"], stage: "Pre-Seed" },
-  { name: "Founder & Super-Angel", role: "AI & DevTools Syndicate", thesis: "First cheque into agentic AI & developer platforms", tags: ["AI", "DEVTOOLS", "PRE-SEED"], stage: "Pre-Seed" },
-  { name: "Partner · Frontier Capital", role: "DeepTech & Climate VC", thesis: "Hardware, robotics, EV & industrial decarbonization", tags: ["CLIMATE", "DEEPTECH", "SERIES A"], stage: "Series A" },
-  { name: "VP · HealthTech Ventures", role: "Bio & Health Fund", thesis: "Clinical AI, diagnostics & preventive health systems", tags: ["HEALTH", "BIOTECH", "SEED"], stage: "Seed" },
-  { name: "IITR Alumni Angel Lead", role: "Campus Founders Syndicate", thesis: "Day-zero cheques for IIT Roorkee & student builders", tags: ["CAMPUS", "SAAS", "PRE-SEED"], stage: "Pre-Seed" },
-  { name: "Partner · Scale Ventures", role: "B2B & Marketplace VC", thesis: "Supply-chain digitization & vertical marketplaces", tags: ["B2B", "MARKETPLACE", "SERIES A"], stage: "Series A" },
-  { name: "Principal · Mobility Fund", role: "EV & Energy Venture", thesis: "Battery tech, autonomous systems & smart mobility", tags: ["MOBILITY", "EV", "SEED"], stage: "Seed" },
+export const featuredStartups = [
+  { name: "Mindsy", logo: "mindsy" },
+  { name: "parkoBot", logo: "parkobot" },
+  { name: "Knovia.ai", logo: "knovia" },
+  { name: "StockBox", logo: "stockbox" },
+  { name: "Soil Concept", logo: "soil-concept" },
+  { name: "Agri Joy", logo: "agri-joy" },
+  { name: "NapTapGo", logo: "naptapgo" },
+  { name: "DigiStay", logo: "digistay" },
+  { name: "Xelift", logo: "xelift" },
+  { name: "Mummy Ne Banaya", logo: "mummy-ne-banaya" },
+  { name: "Visa Prep", logo: "visa-prep" },
+  { name: "Tif Fit", logo: "tif-fit" },
+  { name: "Vikasya", logo: "vikasya" },
+  { name: "The Moronss", logo: "the-moronss" },
+  { name: "HRC Fox", logo: "hrc-fox" },
 ];
 
-export const featuredStartups: FeaturedStartup[] = [
-  { name: "NeuralForge AI", sector: "AI & DeepTech", stage: "Seed", oneLiner: "Autonomous code-verification & agent telemetry for enterprise engineering teams.", hiring: true },
-  { name: "FinGrid Labs", sector: "FinTech", stage: "Pre-Seed", oneLiner: "Real-time treasury & automated reconciliation rails for B2B exporters.", hiring: true },
-  { name: "VoltCraft Mobility", sector: "Climate & EV", stage: "Seed", oneLiner: "Modular swappable battery intelligence for urban light electric fleets.", hiring: false },
-  { name: "StackPulse Cloud", sector: "SaaS & Cloud", stage: "Series A", oneLiner: "Zero-config observability and cost optimization for GPU inference clusters.", hiring: true },
-  { name: "Kinetix Robotics", sector: "AI & DeepTech", stage: "Seed", oneLiner: "Vision-guided warehouse automation bots engineered out of Roorkee.", hiring: true },
-  { name: "AuraBotanics", sector: "Consumer & D2C", stage: "Pre-Seed", oneLiner: "Clinical-grade functional nutrition tailored for high-output students & athletes.", hiring: false },
-  { name: "LedgerFlow", sector: "FinTech", stage: "Seed", oneLiner: "Embedded credit underwriting APIs for MSME supply-chain distributors.", hiring: true },
-  { name: "CarbonWeave", sector: "Climate & EV", stage: "Pre-Seed", oneLiner: "Industrial heat-recovery & carbon accounting telemetry for factories.", hiring: false },
-  { name: "PromptDock", sector: "SaaS & Cloud", stage: "Pre-Seed", oneLiner: "Collaborative evaluation & prompt versioning workspace for AI product squads.", hiring: true },
-  { name: "NivaCare AI", sector: "AI & DeepTech", stage: "Seed", oneLiner: "Multilingual clinical co-pilot streamlining diagnostics for Tier-2 hospitals.", hiring: true },
-  { name: "TerraBrew", sector: "Consumer & D2C", stage: "Pre-Seed", oneLiner: "Single-origin Himalayan craft coffee & cold-brew hardware ecosystem.", hiring: false },
-  { name: "ShipMatrix", sector: "SaaS & Cloud", stage: "Seed", oneLiner: "Predictive freight routing & live customs intelligence for D2C logistics.", hiring: true },
+export type Investor = (typeof previousInvestors)[number];
+export type FeaturedStartup = (typeof featuredStartups)[number];
+
+// Excerpts from the two E-Summit '26 founder accounts on page 8.
+export const founderQuotes = [
+  {
+    name: "Sukriti Dhingra",
+    role: "Founder & CEO, Mindsy",
+    quote: "From pitching Mindsy in back-to-back meetings, to deep conversations with fellow founders, investors, and student innovators, the energy on campus was electric.",
+  },
+  {
+    name: "Shishir Mohan",
+    role: "Co-founder, Knovia.ai",
+    quote: "Standing at IIT Roorkee, surrounded by brilliant founders, innovators, and students, it felt good to see this idea resonate with people who believe in solving real problems.",
+  },
 ];

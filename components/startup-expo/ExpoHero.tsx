@@ -58,26 +58,29 @@ export default function ExpoHero() {
         <HeroArt />
       </div>
 
-      <div className="relative px-[24px] pt-[40px] sm:px-[32px] lg:px-[48px] lg:pt-[116px] xl:px-[80px]">
+      <div className="relative px-[24px] pt-[40px] sm:px-[32px] lg:px-[48px] lg:pt-[84px] xl:px-[80px]">
+        <p className="mb-3 font-geist-mono text-xs uppercase tracking-[0.13em] text-[#b3c7ff] sm:text-sm">
+          29&ndash;31 January 2027 &middot; IIT Roorkee
+        </p>
         <h1
           id="expo-hero-title"
-          className="whitespace-nowrap font-satoshi text-[52px] font-bold leading-[normal] text-white sm:text-[72px] lg:text-[88px]"
+          className="whitespace-nowrap font-satoshi text-[clamp(40px,12vw,52px)] font-bold leading-[normal] text-white sm:text-[72px] lg:text-[clamp(64px,6.1vw,88px)]"
         >
           <SplitText text="Startup Expo" onMount delay={0.15} />
         </h1>
         <Reveal delay={0.45}>
         <p className="mt-[8px] max-w-[620px] font-rubik text-[16px] font-normal leading-[1.55] text-[rgba(255,255,255,0.75)] sm:text-[18px] lg:mt-px lg:max-w-[500px] xl:max-w-[560px] min-[1440px]:max-w-[620px]">
-          Three days where India&apos;s most promising startups meet the investors, founders and talent who can take them
-          further. Walk the floor, pitch, hire, and get hired.
+          For three days, founders turn IIT Roorkee into a live showcase of their work. Try the products,
+          pitch to investors or meet the team behind your next internship.
         </p>
         </Reveal>
-        <Reveal delay={0.6} className="mt-[32px] flex flex-wrap items-start gap-[12px]">
-          <Button variant="primary" size="sm" href={ROUTES.signup} className="h-[46px] w-[198px]">
-            Apply for Stall
+        <Reveal delay={0.6} className="mt-[32px] grid gap-3 min-[375px]:grid-cols-2 sm:flex sm:items-start">
+          <Button variant="primary" size="sm" href={ROUTES.signup} className="h-[46px] w-full sm:w-[198px]">
+            Apply for a stall
           </Button>
           <Link
             href={ROUTES.passes}
-            className="inline-flex h-[46px] shrink-0 items-center overflow-clip whitespace-nowrap rounded-[4px] border border-solid border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.04)] px-[24px] py-[13px] font-rubik text-[15px] font-medium leading-[normal] text-white transition-[background-color,border-color,transform] duration-200 hover:border-[rgba(255,255,255,0.6)] hover:bg-[rgba(255,255,255,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000718] active:scale-[0.98]"
+            className="inline-flex h-[46px] shrink-0 items-center justify-center overflow-clip whitespace-nowrap rounded-[4px] border border-solid border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.04)] px-3 py-[13px] font-rubik text-sm sm:px-[24px] sm:text-[15px] font-medium leading-[normal] text-white transition-[background-color,border-color,transform] duration-200 hover:border-[rgba(255,255,255,0.6)] hover:bg-[rgba(255,255,255,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000718] active:scale-[0.98]"
           >
             Get a visitor pass
           </Link>

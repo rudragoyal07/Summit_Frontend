@@ -1,3 +1,31 @@
+.container {
+  padding-inline: 24px;
+}
+.heading {
+  margin-top: 14px;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.intro {
+  @apply font-rubik;
+  margin-top: 14px;
+  max-width: 46rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #c0cbe1;
+}
+@media (min-width: 640px) {
+  .container { padding-inline: 32px; }
+}
+@media (min-width: 1024px) {
+  .container { padding-inline: 48px; }
+}
+@media (min-width: 1280px) {
+  .container { padding-inline: 80px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .launch { view-timeline-name: --flight; }
@@ -47,12 +75,13 @@
       animation: orbit linear both;
       animation-timeline: --expo-scene;
     }
-    .zones { --backdrop: url("/images/home/hero-citadel-horizon.jpg"); }
-    .zones section > div:last-child > div {
+    .recap { --backdrop: url("/images/home/hero-citadel-horizon.jpg"); }
+    .moments > figure {
       animation: panels linear both;
       animation-timeline: view();
     }
-    .zones section > div:last-child > div:nth-child(even) { --offset: 15%; }
+    .moments > figure:nth-child(2) { --offset: 0%; }
+    .moments > figure:last-child { --offset: 15%; }
     .expo :global(#internship-fair) > div, .expo section[aria-labelledby="expo-apply-title"] {
       animation: surface linear both;
       animation-timeline: view();
@@ -61,7 +90,7 @@
     /* Carry the architectural backdrop into the investor directory. */
     .investors {
       --backdrop: url("/images/home/experiences/networking-lounge.jpg");
-      padding-top: 29svh;
+      padding-top: 6svh;
     }
     .expo .investors::before {
       inset: -4svh 0 auto;
@@ -71,8 +100,6 @@
       animation-range: entry 0% cover 77%;
     }
     .startups { --backdrop: url("/images/home/citadel-side.webp"); }
-    .expo section > ul > li { --side: -4vw; }
-    .expo section > ul > li:nth-child(even) { --side: 4vw; }
     .expo section:focus-within, .expo :global(#internship-fair):focus-within > div { animation: none; }
   }
 }
@@ -108,7 +135,7 @@
 }
 @keyframes lounge {
   0% { scale: .92; opacity: 0; clip-path: inset(28% 6%); }
-  38% { opacity: .92; clip-path: inset(0); }
-  63% { opacity: .48; }
+  38% { opacity: .38; clip-path: inset(0); }
+  63% { opacity: .22; }
   100% { scale: 1.55; opacity: .15; }
 }

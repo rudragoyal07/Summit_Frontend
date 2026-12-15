@@ -1,10 +1,9 @@
-// Startup Expo page body: streamlined flow (Hero, Stats, Zones, Internship Fair, Investors, Startups, Apply).
 import styles from "./ExpoStory.module.css";
 import scroll from "@/components/ui/ScrollScenes.module.css";
 import ApplyBand from "@/components/startup-expo/ApplyBand";
 import ExpoHero from "@/components/startup-expo/ExpoHero";
 import ExpoStats from "@/components/startup-expo/ExpoStats";
-import ExpoZonesSection from "@/components/startup-expo/ExpoZonesSection";
+import ExpoRecap from "@/components/startup-expo/ExpoRecap";
 import FeaturedStartupsSection from "@/components/startup-expo/FeaturedStartupsSection";
 import InternshipFairSection from "@/components/startup-expo/InternshipFairSection";
 import InvestorsSection from "@/components/startup-expo/InvestorsSection";
@@ -21,19 +20,19 @@ export default function StartupExpoContent() {
           </div>
         </div>
       </div>
-      <div className={`${styles.zones} mt-[80px] lg:mt-[120px]`}>
-        <ExpoZonesSection />
+      <div className={`${styles.recap} mt-20 lg:mt-28`}>
+        <ExpoRecap />
       </div>
-      <div className="mt-[80px] lg:mt-[120px]">
-        <InternshipFairSection />
-      </div>
-      <div className={`${styles.investors} mt-[80px] lg:mt-[120px]`}>
+      <div className={`${styles.investors} mt-20 lg:mt-28`}>
         <InvestorsSection />
       </div>
-      <div className={`${styles.startups} mt-[80px] lg:mt-[120px]`}>
+      <div className={`${styles.startups} mt-20 lg:mt-28`}>
         <FeaturedStartupsSection />
       </div>
-      <Reveal className="mt-[80px] lg:mt-[120px]">
+      <div className="mt-20 lg:mt-28">
+        <InternshipFairSection />
+      </div>
+      <Reveal className="mt-12 lg:mt-16">
         <ApplyBand />
       </Reveal>
     </div>

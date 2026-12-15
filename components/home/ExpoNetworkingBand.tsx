@@ -26,7 +26,7 @@ const EXPERIENCES: ExperienceCardData[] = [
     id: "startup-expo",
     title: "Startup Expo",
     description:
-      "Over 120 startups showcasing live products across four exhibition zones, alongside investor discovery and our on-campus Internship Fair.",
+      "Explore live demos from 120+ startups, one-to-one investor pitches and the on-campus Internship & Job Fair.",
     image: "/images/startup-expo/hero-expo-spire.webp",
     imagePosition: "object-right",
     href: ROUTES.startupExpo,
