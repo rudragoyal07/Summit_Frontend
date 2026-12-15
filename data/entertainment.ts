@@ -34,7 +34,7 @@ export const PAST_ENTERTAINMENT: EntertainmentAct[] = [
   {
     id: "dj-night",
     name: "DJ Night",
-    category: "Music & Pronite",
+    category: "Music & DJ Nights",
     caption: "Open-air midnight electronic set lighting up the campus grounds.",
     image: "/images/home/entertainment/dj-night.jpg",
   },

@@ -84,9 +84,11 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
           <span>{event.detailsNote}</span>
         </p>
         <a
-          href={event.unstopUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          // No link set in data/eventLinks.ts → rendered without href, so it doesn't navigate anywhere.
+          href={event.unstopUrl || undefined}
+          target={event.unstopUrl ? "_blank" : undefined}
+          rel={event.unstopUrl ? "noopener noreferrer" : undefined}
+          aria-disabled={event.unstopUrl ? undefined : true}
           className="group flex shrink-0 items-center gap-[6px] rounded-[2px] font-rubik text-[15px] font-medium leading-[normal] text-[#b3c7ff] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
         >
           {event.detailsLinkLabel}
@@ -97,7 +99,7 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
             height={14}
             className="size-[14px] transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
           />
-          <span className="sr-only">(opens in a new tab)</span>
+          {event.unstopUrl && <span className="sr-only">(opens in a new tab)</span>}
         </a>
       </div>
     </div>

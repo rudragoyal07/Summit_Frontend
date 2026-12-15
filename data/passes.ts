@@ -29,8 +29,8 @@ export function passSignupHref(id: PassId): string {
 const FEATURE_LABELS = [
   "Access to all keynote & speaker sessions",
   "Full entry to Startup Expo & Internship Fair",
-  "On-campus accommodation support at IIT Roorkee",
   "E-Summit'27 welcome kit & official merch",
+  "On-campus accommodation support at IIT Roorkee",
   "Hands-on workshops (2 of choice)",
   "Unlimited access to all workshops",
   "Networking Lounge & investor meetups",
@@ -53,7 +53,7 @@ export const PASSES: Pass[] = [
     ctaLabel: "Get Standard Pass",
     featured: false,
     tierTone: "cobalt",
-    features: featuresUpTo(4),
+    features: featuresUpTo(3),
   },
   {
     id: "professional",

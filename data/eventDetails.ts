@@ -1,6 +1,7 @@
 // Rich per-event details keyed by slug, aligned with E-Summit'27 (29–31 Jan 2027, IIT Roorkee).
 // Banners come from data/eventMedia.ts.
 import { getEventMedia } from "@/data/eventMedia";
+import { getEventUnstopUrl } from "@/data/eventLinks";
 
 export const ED_ICONS = "/icons/event-details";
 
@@ -62,8 +63,6 @@ export interface EventDetails {
   };
 }
 
-const UNSTOP_URL = "https://unstop.com/";
-
 const FINALE_DATES = "29 – 31 Jan 2027";
 
 function buildEvent(config: {
@@ -105,7 +104,7 @@ function buildEvent(config: {
     judgingCriteria: [],
     detailsNote: "Complete problem statement, rulebook, and submission guidelines are hosted on Unstop.",
     detailsLinkLabel: "View official rulebook",
-    unstopUrl: UNSTOP_URL,
+    unstopUrl: getEventUnstopUrl(config.slug),
     register: {
       daysLeft: `REGISTRATIONS CLOSE ${config.deadline}`,
       heading: "Ready to build & compete?",
@@ -440,7 +439,7 @@ export const EVENTS: Record<string, EventDetails> = {
     judgingCriteria: [],
     detailsNote: "Full details for this competition will be announced soon.",
     detailsLinkLabel: "Visit Unstop",
-    unstopUrl: UNSTOP_URL,
+    unstopUrl: getEventUnstopUrl("coming-soon"),
     register: {
       daysLeft: "COMING SOON",
       heading: "Coming Soon",
