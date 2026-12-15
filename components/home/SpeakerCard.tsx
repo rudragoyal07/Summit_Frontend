@@ -45,10 +45,10 @@ export default function SpeakerCard({ speaker, delay = 0, className }: SpeakerCa
           className="relative h-[514.46px] w-[365.838px] overflow-clip rounded-[6.859px] border-[2.286px] border-solid border-[rgba(153,184,255,0.7)] bg-[#0d1740]"
         >
           <div className="absolute left-[-2.29px] top-[-2.29px] h-[514.46px] w-[365.838px] bg-gradient-to-b from-[#4d73f2] to-[#0a1238]" />
-          <div className="absolute left-[-2.29px] top-[306.39px] h-[205.784px] w-[365.838px] bg-gradient-to-b from-[rgba(5,13,41,0)] to-[rgba(5,13,41,0.95)]" />
           <div className="absolute left-[-6.64px] top-[-8.73px] h-[523.19px] w-[392.393px]">
-            <Image src={speaker.photo} alt="" fill sizes="393px" className="pointer-events-none object-cover" />
+            <Image src={speaker.photo} alt="" fill sizes="(max-width: 767px) 500px, 1200px" className={cn("pointer-events-none object-cover", speaker.photoClassName)} />
           </div>
+          <div className="absolute left-[-2.29px] top-[306.39px] h-[205.784px] w-[365.838px] bg-gradient-to-b from-[rgba(5,13,41,0)] to-[rgba(5,13,41,0.95)]" />
           <Image
             src="/icons/home/speaker-star-badge.svg"
             alt=""

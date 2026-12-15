@@ -11,19 +11,32 @@ export interface SideSpeaker {
   name: string;
   role: string;
   photo: string;
+  photoClassName?: string;
   /** Left card is mirrored (rotated 174° + flipped in Figma), right card is rotated 6°. */
   mirrored: boolean;
 }
 
 export const KEYNOTE_SPEAKER: KeynoteSpeaker = {
   name: "Aman Gupta",
-  role: "Founder & CEO, Company",
+  role: "Founder & CEO, BOAT",
   image: "/images/home/speaker-keynote-banner.webp",
 };
 
 export const SIDE_SPEAKERS: SideSpeaker[] = [
-  { name: "MOhit YAdav", role: "Minimalist", photo: "/images/home/speaker-card-mohit-yadav.webp", mirrored: true },
-  { name: "MOhit YAdav", role: "Minimalist", photo: "/images/home/speaker-card-mohit-yadav.webp", mirrored: false },
+  {
+    name: "Flying Beast",
+    role: "Gaurav Taneja",
+    photo: "/images/home/speaker-card-gaurav-taneja.webp",
+    photoClassName: "-scale-x-100 translate-y-[8px]",
+    mirrored: true,
+  },
+  {
+    name: "Raj Shamani",
+    role: "Host, Figuring Out",
+    photo: "/images/home/speaker-card-raj-shamani.jpg",
+    photoClassName: "origin-[50%_23%] scale-[1.86]",
+    mirrored: false,
+  },
 ];
 
 /** Decorative sparkles inside the speakers area (Figma 410:2251–410:2260), area-relative px. */
