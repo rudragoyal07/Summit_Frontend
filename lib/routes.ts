@@ -9,6 +9,7 @@ export const ROUTES = {
   generalChampionship: "/general-championship",
   sponsors: "/sponsors",
   passes: "/passes",
+  terms: "/terms-and-conditions",
   signup: "/signup",
   login: "/login",
   dashboard: "/dashboard",

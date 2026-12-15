@@ -137,8 +137,11 @@ export default function Footer({ className }: FooterProps) {
         </div>
       </div>
 
-      <div className="mt-[24px] flex w-full flex-col gap-[8px] font-rubik text-[13px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-[24px] flex w-full flex-col gap-[8px] font-rubik text-[13px] text-white/55 md:flex-row md:items-center md:justify-between">
         <p>{FOOTER_CREDIT}</p>
+        <Link href={ROUTES.terms} className={linkCls}>
+          Terms &amp; Conditions
+        </Link>
         <p>{FOOTER_COPYRIGHT}</p>
       </div>
     </footer>
