@@ -13,7 +13,7 @@ const CARD_POSITIONS = ["md:left-[150px] md:top-[346.55px]", "md:left-[906.8px] 
 export default function SpeakersSection() {
   const [leftSpeaker, rightSpeaker] = SIDE_SPEAKERS;
   return (
-    <section id="speakers" aria-labelledby="speakers-title" className="relative w-full overflow-x-clip min-[1440px]:h-[1465px]">
+    <section id="speakers" aria-labelledby="speakers-title" className="relative mt-[40px] w-full scroll-mt-[100px] overflow-x-clip lg:mt-[64px] min-[1440px]:h-[1465px]">
       <div className="relative mx-auto w-full max-w-[1440px] min-[1440px]:h-full">
         <h2
           id="speakers-title"
@@ -56,9 +56,16 @@ export default function SpeakersSection() {
             <span
               key={i}
               aria-hidden="true"
-              className="absolute hidden animate-twinkle rounded-full bg-[#d9e6ff] shadow-[0_0_10px_2px_rgba(153,191,255,0.9)] motion-reduce:animate-none md:block"
-              style={{ left: s.x, top: s.y, width: s.size, height: s.size, "--twinkle-duration": `${3 + (i % 4)}s` } as CSSProperties}
-            />
+              className="pointer-events-none absolute hidden sparkle-rise md:block"
+              style={{
+                left: s.x, top: s.y, width: s.size, height: s.size,
+                animationDelay: `-${(i * 7) % 13}s`,
+                "--float-duration": `${11 + (i % 5)}s`,
+                "--twinkle-duration": `${3 + (i % 4)}s`,
+              } as CSSProperties}
+            >
+              <span className="block size-full rounded-full bg-[#d9e6ff] shadow-[0_0_10px_2px_rgba(153,191,255,0.9)] motion-safe:animate-twinkle" />
+            </span>
           ))}
         </div>
       </div>

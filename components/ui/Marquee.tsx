@@ -11,10 +11,12 @@ export interface MarqueeProps {
   direction?: "left" | "right";
   /** Pause while hovered (and while an item has keyboard focus). Default true. */
   pauseOnHover?: boolean;
+  /** Allow hover on the repeated copy when the items contain no focusable controls. */
+  allowDuplicateHover?: boolean;
   className?: string;
 }
 
-export default function Marquee({ children, speed = 30, direction = "left", pauseOnHover = true, className }: MarqueeProps) {
+export default function Marquee({ children, speed = 30, direction = "left", pauseOnHover = true, allowDuplicateHover = false, className }: MarqueeProps) {
   const style = { "--marquee-duration": `${speed}s` } as CSSProperties;
   return (
     <div className={cn("group/marquee relative flex w-full overflow-hidden", className)}>
@@ -27,7 +29,7 @@ export default function Marquee({ children, speed = 30, direction = "left", paus
         )}
       >
         <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center" aria-hidden="true" inert>
+        <div className="flex shrink-0 items-center" aria-hidden="true" inert={!allowDuplicateHover}>
           {children}
         </div>
       </div>

@@ -1,21 +1,20 @@
-// Figma "Sponsor / Logo tile" used in the Startup grid (396:1112): bordered tile with a logo or the startup name.
 import Image from "next/image";
 import type { FeaturedStartup } from "@/data/startupExpo";
 
-export interface StartupLogoTileProps {
-  startup: FeaturedStartup;
-}
-
-export default function StartupLogoTile({ startup }: StartupLogoTileProps) {
+export default function StartupLogoTile({ startup }: { startup: FeaturedStartup }) {
   return (
-    <div className="relative flex h-[96px] items-center justify-center border border-solid border-[rgba(255,255,255,0.1)] bg-[#000718] px-[12px] transition-[background-color,border-color] duration-300 hover:z-[1] hover:border-[rgba(178,199,255,0.35)] hover:bg-[#090f26] motion-reduce:transition-none sm:h-[120px]">
-      {startup.logo ? (
-        <Image src={startup.logo} alt={startup.name} width={140} height={56} className="h-auto max-h-[56px] w-auto max-w-[70%] object-contain" />
-      ) : (
-        <p className="whitespace-nowrap font-rubik text-[16px] font-medium leading-[normal] text-[rgba(255,255,255,0.75)] sm:text-[18px]">
-          {startup.name}
-        </p>
-      )}
-    </div>
+    <li className="group snap-start overflow-hidden rounded-lg border border-white/15 bg-[#08132d] transition-colors hover:border-[#a6c2ff]">
+      <div className="flex h-28 items-center justify-center bg-[#f7f9ff] sm:h-36">
+        <Image
+          src={`/images/startup-expo/2026/${startup.logo}.png`}
+          alt=""
+          width={160}
+          height={80}
+          unoptimized
+          className="h-[62%] w-[72%] max-w-[160px] object-contain mix-blend-multiply motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+        />
+      </div>
+      <h3 className="px-2 py-3 text-center font-semibold text-white sm:text-lg">{startup.name}</h3>
+    </li>
   );
 }

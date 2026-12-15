@@ -1,0 +1,37 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The type resolves first. Separate translate/scale keep Framer hover transforms intact. */
+    .chapters h2 {
+      transform-origin: left center;
+      animation: heading linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    .chapters section > ul > li,
+    .chapters :is(:global(#events), :global(#entertainment)) li,
+    .chapters :global(#testimonials) figure,
+    .chapters :global(#faqs) > div > div:last-child > div {
+      animation: row linear both;
+      animation-timeline: view();
+    }
+    .finale {
+      animation: credits linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 78%;
+    }
+    .finale:focus-within { animation: none; }
+  }
+}
+@keyframes heading {
+  from { translate: 8vw 22px; scale: .83; opacity: .3; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes row {
+  from { translate: var(--side, 0px) 4svh; scale: .82; }
+  28%, 74% { translate: 0 0; scale: 1; }
+  to { translate: 0 -3svh; scale: .93; }
+}
+@keyframes credits {
+  from { scale: .86; translate: 0 6svh; }
+  to { scale: 1; translate: 0 0; }
+}

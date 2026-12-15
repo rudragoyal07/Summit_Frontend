@@ -1,4 +1,5 @@
-// Passes page content: the three pass tiers, the Startup Expo exhibitor pass and the help strip (copy exactly as Figma 389:632).
+// Passes page content: 3 delegate tiers, Startup Expo Exhibitor Pass, and On-Campus Accommodation highlight.
+// NOTE: Group passes / group discounts are intentionally excluded per E-Summit'27 policy.
 import { ROUTES } from "@/lib/routes";
 
 export type PassId = "standard" | "professional" | "premium" | "startup-expo";
@@ -16,29 +17,27 @@ export interface Pass {
   price: string;
   originalPrice: string;
   ctaLabel: string;
-  /** Highlighted "most popular" look: gradient bg, periwinkle border, blue glow, solid primary CTA, planet art. */
   featured: boolean;
+  tierTone: "cobalt" | "flagship" | "gold";
   features: PassFeature[];
 }
 
-/** Signup link carrying the chosen pass so the signup flow can preselect it later. */
 export function passSignupHref(id: PassId): string {
   return `${ROUTES.signup}?pass=${id}`;
 }
 
 const FEATURE_LABELS = [
-  "Access to all keynote sessions",
-  "Entry to the Startup Expo",
-  "Networking zones",
-  "E-Summit'27 kit & merch",
-  "Workshop access (2 of choice)",
-  "Access to all workshops",
-  "Investor & founder meetups",
-  "Reserved front-row seating",
-  "Dinner with speakers",
+  "Access to all keynote & speaker sessions",
+  "Full entry to Startup Expo & Internship Fair",
+  "E-Summit'27 welcome kit & official merch",
+  "On-campus accommodation support at IIT Roorkee",
+  "Hands-on workshops (2 of choice)",
+  "Unlimited access to all workshops",
+  "Networking Lounge & investor meetups",
+  "Reserved front-row keynote seating",
+  "Exclusive Founders & Speakers Gala Dinner",
 ] as const;
 
-/** First `count` features are included, the rest are shown greyed out. */
 function featuresUpTo(count: number): PassFeature[] {
   return FEATURE_LABELS.map((label, i) => ({ label, included: i < count }));
 }
@@ -46,55 +45,69 @@ function featuresUpTo(count: number): PassFeature[] {
 export const PASSES: Pass[] = [
   {
     id: "standard",
-    badge: "STARTER",
+    badge: "EXPLORER",
     name: "Standard",
-    tagline: "For students & first-timers",
+    tagline: "For students & first-time builders",
     price: "₹999",
     originalPrice: "₹1,299",
-    ctaLabel: "Buy Standard pass",
+    ctaLabel: "Get Standard Pass",
     featured: false,
-    features: featuresUpTo(4),
+    tierTone: "cobalt",
+    features: featuresUpTo(3),
   },
   {
     id: "professional",
     badge: "MOST POPULAR",
     name: "Professional",
-    tagline: "For builders & aspiring founders",
+    tagline: "For ambitious builders & aspiring founders",
     price: "₹1,999",
     originalPrice: "₹2,499",
-    ctaLabel: "Buy Professional Pass",
+    ctaLabel: "Get Professional Pass",
     featured: true,
+    tierTone: "flagship",
     features: featuresUpTo(7),
   },
   {
     id: "premium",
-    badge: "ALL ACCESS",
+    badge: "CITADEL ALL-ACCESS",
     name: "Premium",
-    tagline: "For founders & professionals",
+    tagline: "For founders, operators & professionals",
     price: "₹3,499",
     originalPrice: "₹4,499",
-    ctaLabel: "Buy Premium pass",
+    ctaLabel: "Get Premium Pass",
     featured: false,
+    tierTone: "gold",
     features: featuresUpTo(9),
   },
 ];
 
 export const EXPO_PASS = {
   id: "startup-expo" as const,
-  label: "[ FOR STARTUPS ]",
+  label: "[ FOR EXHIBITING STARTUPS ]",
   title: "Startup Expo – Exhibitor Pass",
   description:
-    "Get a stall at the Startup Expo and put your product in front of thousands of students, investors and founders across all three days.",
-  includes: ["Expo stall for 3 days", "2 team passes", "Investor connect", "Listing on website"],
+    "Claim a dedicated showcase stall at IIT Roorkee's Startup Expo and put your product directly in front of 15,000+ attendees, 50+ active investors, and top engineering talent across 29–31 January 2027.",
+  includes: [
+    "3-day branded Expo stall",
+    "2 Founder All-Access passes",
+    "Investor Speed-Dating priority",
+    "Internship Fair hiring booth access",
+  ],
   price: "₹4,999",
   priceUnit: "/ startup",
-  ctaLabel: "Apply for a stall",
-  note: "Limited stalls · subject to approval",
+  ctaLabel: "Apply for Exhibitor Stall",
+  note: "Curated cohort · Subject to shortlisting",
 };
 
-export const PASSES_HELP = {
-  title: "Coming as a group of 5 or more?",
-  text: "Write to us for group discounts on any pass.",
-  linkLabel: "Contact the team",
-  href: "mailto:esummit@iitr.ac.in",
+export const ACCOMMODATION_HIGHLIGHT = {
+  label: "[ ON-CAMPUS STAY · PROVIDED BY E-SUMMIT'27 ]",
+  title: "Seamless On-Campus Accommodation at IIT Roorkee",
+  description:
+    "Travelling from outside Roorkee? Comfortable on-campus accommodation inside IIT Roorkee is arranged and provided directly by the E-Summit'27 hospitality team for all three days (29–31 Jan 2027).",
+  highlights: [
+    "Dedicated IIT Roorkee campus stay",
+    "24/7 Hospitality & Check-in Desk",
+    "Walking distance to Convocation Hall & Expo",
+    "Safe, verified attendee lodging",
+  ],
 };

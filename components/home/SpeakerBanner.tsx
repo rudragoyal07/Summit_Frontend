@@ -38,6 +38,13 @@ export default function SpeakerBanner({ speaker, className }: SpeakerBannerProps
           sizes="520px"
           className="pointer-events-none select-none object-contain"
         />
+        {/* Match the artwork's coordinates so the editable caption scales with the card. */}
+        <svg aria-hidden="true" viewBox="0 0 1040 1720" className="pointer-events-none absolute inset-0 size-full">
+          <rect x="324" y="1226" width="392" height="38" fill="white" />
+          <text x="520" y="1250" textAnchor="middle" className="font-satoshi font-bold" fontSize="30" fill="#0a2054">
+            {speaker.role}
+          </text>
+        </svg>
       </motion.div>
     </motion.div>
   );

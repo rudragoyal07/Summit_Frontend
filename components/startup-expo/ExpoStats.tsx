@@ -1,50 +1,8 @@
 "use client";
 // Startup Expo stats row (Figma 396:880): four bordered stat cells with a one-time count-up on scroll-in.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import { cn } from "@/lib/cn";
-import { expoStats, type ExpoStat } from "@/data/startupExpo";
-
-const format = (n: number): string => Math.round(n).toLocaleString("en-US");
-
-function CountUp({ value, suffix }: Pick<ExpoStat, "value" | "suffix">) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
-  // Server/first render shows the final Figma value, so no-JS and reduced-motion users see the real number.
-  const [display, setDisplay] = useState<number>(value);
-
-  // Reset to 0 before first paint (client only) so the count-up starts from zero without a flash.
-  useLayoutEffect(() => {
-    if (!reduce) setDisplay(0);
-  }, [reduce]);
-
-  useEffect(() => {
-    if (!inView || reduce) {
-      if (reduce) setDisplay(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(v),
-    });
-    return () => controls.stop();
-  }, [inView, reduce, value]);
-
-  return (
-    <span ref={ref}>
-      <span className="sr-only">
-        {format(value)}
-        {suffix}
-      </span>
-      <span aria-hidden="true">
-        {format(display)}
-        {suffix}
-      </span>
-    </span>
-  );
-}
+import { expoStats } from "@/data/startupExpo";
 
 // Per-cell borders/padding: 2×2 grid below lg, single row (Figma) at lg+.
 const cellClasses = [
@@ -69,8 +27,8 @@ export default function ExpoStats() {
             <dt className="order-2 font-geist-mono text-[12px] font-normal leading-[normal] text-[rgba(178,199,255,0.85)] sm:text-[13px]">
               {stat.label}
             </dt>
-            <dd className="order-1 whitespace-nowrap font-rubik text-[36px] font-medium leading-[normal] tracking-[-0.72px] text-white sm:text-[44px] xl:text-[56px] xl:tracking-[-1.12px]">
-              <CountUp value={stat.value} suffix={stat.suffix} />
+            <dd className="order-1 whitespace-nowrap font-rubik text-[clamp(24px,8vw,36px)] font-medium leading-[normal] tracking-[-0.72px] text-white sm:text-[44px] lg:text-[clamp(38px,3.85vw,56px)] xl:tracking-[-1.12px]">
+              <AnimatedCounter value={stat.value} suffix={stat.suffix} delay={i * .12} />
             </dd>
           </div>
         ))}

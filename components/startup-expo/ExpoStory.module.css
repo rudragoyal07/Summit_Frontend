@@ -1,0 +1,141 @@
+.container {
+  padding-inline: 24px;
+}
+.heading {
+  margin-top: 14px;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.intro {
+  @apply font-rubik;
+  margin-top: 14px;
+  max-width: 46rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #c0cbe1;
+}
+@media (min-width: 640px) {
+  .container { padding-inline: 32px; }
+}
+@media (min-width: 1024px) {
+  .container { padding-inline: 48px; }
+}
+@media (min-width: 1280px) {
+  .container { padding-inline: 80px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .launch { view-timeline-name: --flight; }
+    .art {
+      pointer-events: none;
+      animation: flyby linear both;
+      animation-timeline: --flight;
+      animation-range: exit 0% exit 100%;
+    }
+    .stats {
+      position: relative;
+      text-shadow: 0 2px 16px #000718;
+      animation: metrics linear both;
+      animation-timeline: view();
+    }
+    /* On large screens, push into the spire as the counters enter the foreground. */
+    @media (min-width: 1024px) and (min-height: 710px) {
+      .launch { min-height: 142svh; margin-bottom: -14svh; }
+      .stage { position: sticky; top: 0; min-height: 100svh; }
+      .art {
+        animation-name: launch;
+        animation-range: contain 0% exit 35%;
+      }
+      .stage h1 {
+        transform-origin: left;
+        animation: pull-away linear both;
+        animation-timeline: --flight;
+        animation-range: contain 0% exit 15%;
+      }
+    }
+
+    .expo > div:not(.launch) {
+      position: relative;
+      isolation: isolate;
+      view-timeline-name: --expo-scene;
+    }
+    .expo > div:not(.launch)::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -80px 0;
+      background: var(--backdrop, radial-gradient(ellipse closest-side, #275bc4, transparent)) center / cover;
+      mask-image: linear-gradient(transparent, black 28% 72%, transparent),
+        linear-gradient(90deg, transparent, black 18% 82%, transparent);
+      mask-composite: intersect;
+      pointer-events: none;
+      animation: orbit linear both;
+      animation-timeline: --expo-scene;
+    }
+    .recap { --backdrop: url("/images/home/hero-citadel-horizon.jpg"); }
+    .moments > figure {
+      animation: panels linear both;
+      animation-timeline: view();
+    }
+    .moments > figure:nth-child(2) { --offset: 0%; }
+    .moments > figure:last-child { --offset: 15%; }
+    .expo :global(#internship-fair) > div, .expo section[aria-labelledby="expo-apply-title"] {
+      animation: surface linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 68%;
+    }
+    /* Carry the architectural backdrop into the investor directory. */
+    .investors {
+      --backdrop: url("/images/home/experiences/networking-lounge.jpg");
+      padding-top: 6svh;
+    }
+    .expo .investors::before {
+      inset: -4svh 0 auto;
+      height: 88svh;
+      transform-origin: 75% 50%;
+      animation-name: lounge;
+      animation-range: entry 0% cover 77%;
+    }
+    .startups { --backdrop: url("/images/home/citadel-side.webp"); }
+    .expo section:focus-within, .expo :global(#internship-fair):focus-within > div { animation: none; }
+  }
+}
+@keyframes launch {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  64% { transform: translate(-27%, 22%) scale(1.88); opacity: .55; }
+  100% { transform: translate(-52%, 29%) scale(2.55); opacity: .08; }
+}
+@keyframes pull-away {
+  to { scale: .86; translate: 0 -3svh; }
+}
+@keyframes flyby {
+  to { scale: 1.6; translate: -10% 8%; opacity: .08; }
+}
+@keyframes metrics {
+  from { scale: .87; translate: 0 3svh; }
+  38%, 70% { scale: 1; translate: 0 0; }
+  to { scale: 1.06; translate: 0 -3svh; }
+}
+@keyframes orbit {
+  from { transform: translate(-12%, 6%) scale(1.2); opacity: .04; }
+  50% { opacity: .33; }
+  to { transform: translate(12%, -6%) scale(1); opacity: .08; }
+}
+@keyframes panels {
+  0% { translate: var(--offset, -15%) 2svh; scale: .91; }
+  29%, 75% { translate: 0 0; scale: 1; }
+  100% { translate: 0 -2svh; scale: .95; }
+}
+@keyframes surface {
+  from { transform: perspective(1200px) rotateX(12deg) scale(.86); }
+  to { transform: perspective(1200px) rotateX(0deg) scale(1); }
+}
+@keyframes lounge {
+  0% { scale: .92; opacity: 0; clip-path: inset(28% 6%); }
+  38% { opacity: .38; clip-path: inset(0); }
+  63% { opacity: .22; }
+  100% { scale: 1.55; opacity: .15; }
+}

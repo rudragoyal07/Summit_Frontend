@@ -1,79 +1,92 @@
-// Full-screen glass navigation sheet for < xl screens (nav links, Login, Get Tickets).
+// Full-screen editorial mobile drawer on compact screens.
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
 import Button from "@/components/ui/Button";
 import CtaButton from "@/components/ui/CtaButton";
 import { cn } from "@/lib/cn";
 import { isNavActive, NAV_LINKS, ROUTES } from "@/lib/routes";
+import { SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
 
 export interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
   pathname: string;
+  section: string;
 }
 
-export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
-  const reduce = useReducedMotion();
-
+export default function MobileMenu({ open, onClose, pathname, section }: MobileMenuProps) {
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
           id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          initial={reduce ? { opacity: 1 } : { opacity: 0 }}
+          data-lenis-prevent=""
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          onClickCapture={(e) => {
-            // Any link tap (incl. same-page hash links) closes the sheet.
-            if ((e.target as HTMLElement).closest("a")) onClose();
-          }}
-          className="fixed inset-0 z-[55] flex flex-col bg-[rgba(0,7,24,0.82)] px-[20px] pb-[32px] pt-[96px] backdrop-blur-[16px] sm:px-[32px] xl:hidden"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#000718]/[0.98] px-6 pb-8 pt-24 backdrop-blur-2xl min-[1120px]:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col gap-[4px]">
-            {NAV_LINKS.map((link, i) => (
-              <motion.div
-                key={link.label}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduce ? 0 : 0.05 * i + 0.05, duration: 0.3, ease: "easeOut" }}
+          <div className="flex flex-col">
+            <p className="mb-4 font-geist-mono text-[11px] uppercase tracking-[0.2em] text-[#b3c7ff]">
+              {SUMMIT_DATES_LABEL} · {SUMMIT_VENUE_LABEL}
+            </p>
+            <div className="rounded-md border border-white/[.12] bg-[#171f4b]/85 p-1.5">
+              {NAV_LINKS.map((link, i) => {
+                const active = isNavActive(link.href, pathname, section);
+                return (
+                  <motion.div
+                    key={link.href}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.03 * i, duration: 0.28 }}
+                  >
+                    <Link
+                      href={link.href}
+                      aria-current={active ? (pathname === "/" ? "location" : "page") : undefined}
+                      onClick={onClose}
+                      className={cn(
+                        "flex items-center justify-between rounded px-4 py-3 font-satoshi text-[19px] font-medium transition-colors",
+                        active ? "bg-white/10 text-white" : "text-white/85 hover:text-white",
+                      )}
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="size-4 text-white/40" />
+                    </Link>
+                  </motion.div>
+                );
+              })}
+              <Link
+                href={ROUTES.dashboard}
+                onClick={onClose}
+                className="flex items-center justify-between px-4 py-3 font-satoshi text-[18px] font-medium text-[#b3c7ff]"
               >
-                <Link
-                  href={link.href}
-                  aria-current={isNavActive(link.href, pathname) ? "page" : undefined}
-                  className={cn(
-                    "block rounded-[6px] border border-solid border-transparent px-[16px] py-[14px] font-satoshi text-[24px] font-medium leading-[normal] text-[rgba(255,255,255,0.85)] transition-colors hover:bg-[rgba(255,255,255,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]",
-                    isNavActive(link.href, pathname) && "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.1)] text-white",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </motion.div>
-            ))}
-          </nav>
-          <div className="mt-auto flex flex-col gap-[12px] border-t border-solid border-[rgba(255,255,255,0.12)] pt-[24px] sm:flex-row">
-            <Button variant="outline" size="md" href={ROUTES.login} className="w-full sm:flex-1">
+                <span>Attendee Portal</span>
+                <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-6">
+            <Button variant="outline" size="md" href={ROUTES.login} onClick={onClose} className="h-[48px] w-full">
               Login
             </Button>
-            <CtaButton href={ROUTES.passes} className="w-full sm:flex-1" />
+            <div onClick={onClose} className="w-full">
+              <CtaButton href={ROUTES.passes} className="h-[48px] w-full" />
+            </div>
           </div>
         </motion.div>
       )}

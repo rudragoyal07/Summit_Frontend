@@ -1,25 +1,23 @@
-// Home "Workshops" section (Figma 410:2298): grid decor, heading + arrows, snap-scrolling card carousel (drag/swipe/keys), progress bar.
+// Home "Workshops" section (Figma 410:2298): heading, snap-scrolling card carousel (drag/swipe/keys), progress bar.
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
-import { useReducedMotion } from "framer-motion";
-import ConstructionGridDecor from "@/components/home/ConstructionGridDecor";
+import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import WorkshopCard from "@/components/home/WorkshopCard";
-import WorkshopsCarouselArrows from "@/components/home/WorkshopsCarouselArrows";
-import { HOME_WORKSHOPS, HOME_WORKSHOPS_INITIAL_INDEX } from "@/data/homeWorkshops";
+import { WORKSHOPS } from "@/data/workshops";
 import { cn } from "@/lib/cn";
 import SplitText from "@/components/ui/SplitText";
 
-const TRACK_ID = "home-workshops-track";
+const INITIAL_INDEX = Math.max(0, WORKSHOPS.findIndex(w => w.id === "fundraising-101"));
 const PROGRESS_WIDTH = 200;
-const THUMB_WIDTH = PROGRESS_WIDTH / HOME_WORKSHOPS.length;
+const THUMB_WIDTH = PROGRESS_WIDTH / WORKSHOPS.length;
 
 export default function WorkshopsSection() {
   const reduce = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(HOME_WORKSHOPS_INITIAL_INDEX);
-  const [progress, setProgress] = useState(HOME_WORKSHOPS_INITIAL_INDEX / Math.max(HOME_WORKSHOPS.length - 1, 1));
+  const [active, setActive] = useState(INITIAL_INDEX);
+  const thumbOffset = useMotionValue(INITIAL_INDEX * THUMB_WIDTH);
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ startX: 0, startScroll: 0, moved: 0, pointerId: -1 });
 
@@ -35,7 +33,7 @@ export default function WorkshopsSection() {
     (index: number, smooth = true) => {
       const track = trackRef.current;
       if (!track) return;
-      const clamped = Math.max(0, Math.min(HOME_WORKSHOPS.length - 1, index));
+      const clamped = Math.max(0, Math.min(WORKSHOPS.length - 1, index));
       track.scrollTo({ left: clamped * step(), behavior: smooth && !reduce ? "smooth" : "auto" });
     },
     [reduce, step],
@@ -45,21 +43,21 @@ export default function WorkshopsSection() {
     const track = trackRef.current;
     if (!track) return;
     const max = track.scrollWidth - track.clientWidth;
-    setProgress(max > 0 ? track.scrollLeft / max : 0);
-    setActive(Math.round(track.scrollLeft / step()));
-  }, [step]);
+    thumbOffset.set(max > 0 ? (track.scrollLeft / max) * (PROGRESS_WIDTH - THUMB_WIDTH) : 0);
+    setActive(Math.max(0, Math.min(WORKSHOPS.length - 1, Math.round(track.scrollLeft / step()))));
+  }, [step, thumbOffset]);
 
   const activeRef = useRef(active);
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
 
-  // Start with the 2nd card centred, as in Figma (once); keep the active card centred on resize.
+  // Open on fundraising and keep the selected workshop centered across resizes.
   const initialised = useRef(false);
   useEffect(() => {
     if (!initialised.current) {
       initialised.current = true;
-      goTo(HOME_WORKSHOPS_INITIAL_INDEX, false);
+      goTo(INITIAL_INDEX, false);
       sync();
     }
     const onResize = () => goTo(activeRef.current, false);
@@ -101,7 +99,7 @@ export default function WorkshopsSection() {
     requestAnimationFrame(() => goTo(target));
   };
   const onClickCapture = (e: MouseEvent<HTMLDivElement>) => {
-    if (drag.current.moved > 4) {
+    if (e.detail && drag.current.moved > 4) {
       e.preventDefault();
       e.stopPropagation();
       drag.current.moved = 0;
@@ -109,29 +107,18 @@ export default function WorkshopsSection() {
   };
 
   return (
-    <section aria-labelledby="workshops-title" className="relative w-full overflow-hidden pb-[64px] min-[1440px]:h-[800px] min-[1440px]:pb-0">
-      <div className="relative mx-auto w-full max-w-[1440px]">
-        <ConstructionGridDecor className="absolute left-0 top-0 h-auto w-[300px] md:w-[428px]" />
-        <div className="relative flex items-start justify-between gap-4 px-5 pt-[48px] md:px-10 md:pt-[64px] min-[1440px]:px-[80px] min-[1440px]:pt-[80px]">
-          <h2
-            id="workshops-title"
-            className="whitespace-nowrap font-satoshi text-[40px] font-bold leading-[normal] text-white md:text-[48px] min-[1440px]:text-[56px]"
-          >
-            <SplitText text="Workshops" />
-          </h2>
-          <WorkshopsCarouselArrows
-            controls={TRACK_ID}
-            onPrev={() => goTo(active - 1)}
-            onNext={() => goTo(active + 1)}
-            canPrev={active > 0}
-            canNext={active < HOME_WORKSHOPS.length - 1}
-            className="mt-[6px] md:mt-[12px] min-[1440px]:mt-[24px]"
-          />
-        </div>
+    <section id="workshops" aria-labelledby="workshops-title" className="relative w-full scroll-mt-[96px] overflow-x-clip pb-16 lg:pb-[112px]">
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 pt-[48px] md:px-10 md:pt-[64px] lg:px-[80px] min-[1440px]:pt-[80px]">
+        <h2
+          id="workshops-title"
+          className="whitespace-nowrap font-satoshi text-[clamp(26px,8.6vw,36px)] font-bold leading-[normal] text-white md:text-[48px] min-[1440px]:text-[56px]"
+        >
+          <SplitText text="Workshops" />
+        </h2>
       </div>
 
       <div
-        id={TRACK_ID}
+        id="home-workshops-track"
         ref={trackRef}
         role="region"
         aria-roledescription="carousel"
@@ -143,24 +130,26 @@ export default function WorkshopsSection() {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onPointerLeave={e => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) endDrag(); }}
         onClickCapture={onClickCapture}
         className={cn(
-          "relative mt-8 flex items-stretch gap-[16px] overflow-x-auto overscroll-x-contain px-8 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3c7ff] md:gap-[24px] md:px-[64px] min-[1440px]:mt-[64px] min-[1440px]:px-[calc(50%-600px)] [&::-webkit-scrollbar]:hidden",
+          "relative mt-6 flex items-stretch pt-2 gap-[16px] overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3c7ff] md:gap-6 md:px-[max(8%,calc(50%-600px))] lg:mt-14 [&::-webkit-scrollbar]:hidden",
           dragging ? "cursor-grabbing select-none" : "cursor-grab snap-x snap-mandatory",
         )}
       >
-        {HOME_WORKSHOPS.map((workshop, i) => (
+        {WORKSHOPS.map((workshop, i) => (
           <div
             key={workshop.id}
             role="group"
+            onFocus={() => { if (active !== i) goTo(i); }}
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${HOME_WORKSHOPS.length}: ${workshop.title}`}
+            aria-label={`${i + 1} of ${WORKSHOPS.length}: ${workshop.title}`}
             className={cn(
-              "w-[calc(100vw-64px)] shrink-0 snap-center transition-opacity duration-300 md:w-[calc(100vw-128px)] min-[1440px]:w-[1200px]",
+              "w-full shrink-0 snap-center transition-opacity duration-300",
               i === active ? "opacity-100" : "opacity-50",
             )}
           >
-            <WorkshopCard workshop={workshop} className="h-full" />
+            <WorkshopCard workshop={workshop} />
           </div>
         ))}
       </div>
@@ -170,9 +159,9 @@ export default function WorkshopsSection() {
         className="relative mx-auto mt-[32px] h-[3px] overflow-clip bg-[rgba(255,255,255,0.12)] md:mt-[48px]"
         style={{ width: PROGRESS_WIDTH }}
       >
-        <div
+        <motion.div
           className="absolute top-0 h-[3px] bg-[#b3c7ff]"
-          style={{ width: THUMB_WIDTH, left: progress * (PROGRESS_WIDTH - THUMB_WIDTH) }}
+          style={{ width: THUMB_WIDTH, x: thumbOffset }}
         />
       </div>
     </section>

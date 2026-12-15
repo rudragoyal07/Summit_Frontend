@@ -1,91 +1,46 @@
-// Home event card (Figma "Event / Card"): image header, title, registered count + Register; pointer-driven 3D tilt.
-"use client";
-
 import Image from "next/image";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import type { PointerEvent } from "react";
-import { useState } from "react";
-import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import type { Event } from "@/data/events";
 
-const MAX_TILT = 10;
-const SPRING = { stiffness: 220, damping: 20, mass: 0.6 };
-
-export interface EventCardProps {
-  event: Event;
-}
-
-export default function EventCard({ event }: EventCardProps) {
-  const reduceMotion = useReducedMotion();
-  const [active, setActive] = useState(false);
-
-  // Pointer position within the card, -0.5 … 0.5 on each axis.
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [MAX_TILT, -MAX_TILT]), SPRING);
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-MAX_TILT, MAX_TILT]), SPRING);
-  const scale = useSpring(1, SPRING);
-
-  const handleMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion || e.pointerType !== "mouse") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - rect.left) / rect.width - 0.5);
-    py.set((e.clientY - rect.top) / rect.height - 0.5);
-    if (!active) {
-      setActive(true);
-      scale.set(1.02);
-    }
-  };
-
-  const handleLeave = () => {
-    px.set(0);
-    py.set(0);
-    scale.set(1);
-    setActive(false);
-  };
-
+export default function EventCard({ event }: { event: Event }) {
+  const comingSoon = event.status === "Live Soon";
   return (
-    <div className="[perspective:1000px]" onPointerMove={handleMove} onPointerLeave={handleLeave}>
-      <motion.article
-        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
-        className={cn(
-          "relative flex w-full flex-col overflow-clip rounded-[12px] border border-solid border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.04)] transition-[box-shadow,border-color] duration-300 will-change-transform",
-          active && "border-[rgba(179,199,255,0.28)] shadow-[0px_0px_28px_0px_rgba(31,92,255,0.38)]",
-        )}
-      >
-        <div className="relative h-[230px] w-full shrink-0 overflow-clip">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{ backgroundImage: "linear-gradient(157.08164399107255deg, rgb(13, 31, 102) 14.286%, rgb(89, 140, 255) 85.714%)" }}
-          />
-          <Image
-            src={event.image}
-            alt=""
-            width={408}
-            height={470}
-            sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
-            className="pointer-events-none absolute left-0 top-[-110px] h-[470px] w-full max-w-none rounded-[8px] object-cover"
-          />
-        </div>
-        <div className="flex w-full flex-col gap-[16px] px-[24px] pb-[24px] pt-[20px]">
-          <h3 className="w-full font-satoshi text-[22px] font-medium leading-[normal] text-white">{event.title}</h3>
-          <div className="flex w-full items-center justify-between gap-[12px]">
-            <div className="flex min-w-0 items-center gap-[10px]">
-              <Image src="/images/home/event-registered-avatars.svg" alt="" width={62} height={26} unoptimized className="h-[26px] w-[62px] shrink-0" />
-              <p className="whitespace-nowrap font-satoshi text-[14px] font-normal leading-[normal] text-[rgba(178,199,255,0.9)]">
+    <Link
+      href={ROUTES.event(event.slug)}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#0a1122] transition-[border-color,box-shadow,transform] duration-500 hover:border-[#b3c7ff]/40 hover:shadow-[0_8px_32px_#1f5cff30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] motion-safe:hover:-translate-y-1.5"
+    >
+      <div className="relative aspect-[408/230] overflow-hidden bg-[linear-gradient(157deg,#0d1f66_14%,#598cff_86%)]">
+        <Image
+          data-event-cover=""
+          src={event.image}
+          alt=""
+          width={900}
+          height={694}
+          sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-4 p-4 xl:px-6 xl:pb-6 xl:pt-5">
+        <h3 className="font-satoshi text-[21px] font-medium leading-tight text-white transition-colors group-hover:text-[#c5d6ff] xl:text-[22px]">
+          {event.title}
+        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 whitespace-nowrap font-satoshi text-[13px] text-[#b2c7ff]/90 xl:gap-2.5 xl:text-[14px]">
+            {comingSoon ? (
+              "Details revealing soon"
+            ) : (
+              <>
+                <Image src="/images/home/event-registered-avatars.svg" alt="" unoptimized width={62} height={26} className="w-10 xl:w-[62px]" />
                 {event.registered} registered
-              </p>
-            </div>
-            <Button variant="primary" size="sm" href={ROUTES.event(event.slug)}>
-              Register
-              <span className="sr-only"> for {event.title}</span>
-            </Button>
-          </div>
+              </>
+            )}
+          </span>
+          <span className="rounded-md bg-[#1e74ff] px-3 py-2.5 font-satoshi text-sm font-medium leading-5 text-white transition-colors group-hover:bg-[#3986ff] xl:px-5">
+            {comingSoon ? "Coming Soon" : "Register"}
+          </span>
         </div>
-      </motion.article>
-    </div>
+      </div>
+    </Link>
   );
 }

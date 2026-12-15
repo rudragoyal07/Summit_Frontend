@@ -36,7 +36,7 @@ export default function BackgroundSparkles({ page = "home", className }: Backgro
             animationDelay: `${-rand(i + 11) * 5}s`,
           } as CSSProperties;
           return (
-            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className="absolute motion-safe:animate-float">
+            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className={cn("absolute", d.kind === "dot" ? "sparkle-rise" : "motion-safe:animate-float")}>
               {d.kind === "dot" ? (
                 <span
                   style={twinkleStyle}

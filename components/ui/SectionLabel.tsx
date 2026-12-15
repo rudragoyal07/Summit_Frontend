@@ -1,4 +1,4 @@
-// Geist Mono bracket label, e.g. "[ FORTIFIED BY OUR PARTNERS ]" (Figma 373:363).
+// Understated editorial section eyebrow — clean tracked typography without mechanical brackets.
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -7,15 +7,22 @@ export interface SectionLabelProps {
   className?: string;
 }
 
+function cleanBrackets(node: ReactNode): ReactNode {
+  if (typeof node === "string") {
+    return node.replace(/^\[\s*/, "").replace(/\s*\]$/, "");
+  }
+  return node;
+}
+
 export default function SectionLabel({ children, className }: SectionLabelProps) {
   return (
     <p
       className={cn(
-        "font-geist-mono text-[12px] font-medium leading-[normal] tracking-[0.96px] text-[rgba(178,199,255,0.75)] whitespace-nowrap",
+        "whitespace-nowrap font-satoshi text-[12px] font-medium uppercase leading-[normal] tracking-[0.18em] text-[#b3c7ff]/75",
         className,
       )}
     >
-      {children}
+      {cleanBrackets(children)}
     </p>
   );
 }

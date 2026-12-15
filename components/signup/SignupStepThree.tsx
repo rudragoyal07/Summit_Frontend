@@ -2,10 +2,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import Input from "@/components/ui/Input";
 import { SIGNUP_COPY, SIGNUP_FIELDS, signupFieldId } from "@/data/signup";
 import { cn } from "@/lib/cn";
+import { ROUTES } from "@/lib/routes";
 import type { SignupStepFieldsProps } from "@/lib/signupValidation";
 
 interface EyeToggleProps {
@@ -100,11 +102,21 @@ export default function SignupStepThree({ values, errors, setField }: SignupStep
               )}
             </span>
           </span>
-          <label htmlFor={termsId} className="cursor-pointer font-rubik text-[14px] leading-[normal]">
-            <span className="font-normal text-[rgba(255,255,255,0.7)]">{SIGNUP_COPY.termsLead}</span>{" "}
-            {/* TODO(content): link to the Terms & Privacy Policy page once it exists. */}
-            <span className="font-medium text-[#b3c7ff]">{SIGNUP_COPY.termsLink}</span>
-          </label>
+          <div className="font-rubik text-[14px] leading-normal">
+            <label htmlFor={termsId} className="cursor-pointer text-white/70">
+              {SIGNUP_COPY.termsLead}
+              <span className="sr-only"> {SIGNUP_COPY.termsLink}</span>
+            </label>{" "}
+            <Link
+              href={ROUTES.terms}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm font-medium text-[#b3c7ff] underline underline-offset-4 hover:text-white focus-visible:outline-[#b3c7ff]"
+            >
+              {SIGNUP_COPY.termsLink}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </div>
         </div>
         <p id={termsErrorId} aria-live="polite" className={cn("font-rubik text-[13px] leading-[normal] text-[#ff8a8a]", !errors.acceptTerms && "sr-only")}>
           {errors.acceptTerms ?? ""}

@@ -1,3 +1,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #000718;
+    color: #ffffff;
+  }
+
+  ::selection {
+    background-color: rgba(30, 116, 255, 0.42);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000718;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(179, 199, 255, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(179, 199, 255, 0.45);
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    background: linear-gradient(180deg, rgba(10, 18, 48, 0.72) 0%, rgba(5, 10, 29, 0.88) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle-rise {
+    animation: sparkle-rise calc(var(--float-duration, 12s) * 0.72) linear infinite;
+  }
+
+  @keyframes sparkle-rise {
+    0% { transform: translate(0, 48px); opacity: 0; }
+    12%, 88% { opacity: 1; }
+    50% { transform: translate(5px, 0); }
+    100% { transform: translate(-2px, -48px); opacity: 0; }
+  }
+}

@@ -1,9 +1,7 @@
-// Content for the Startup Expo page (Figma 396:825): hero stats, networking sessions, investors, featured startups.
+// Content for Startup Expo, Internship & Talent Fair, and Networking Lounge (29–31 Jan 2027).
 
 export interface ExpoStat {
-  /** Numeric part animated by the count-up (final value matches Figma). */
   value: number;
-  /** Text after the number, e.g. "+". */
   suffix: string;
   label: string;
 }
@@ -11,120 +9,209 @@ export interface ExpoStat {
 export interface NetworkingEvent {
   number: string;
   audience: string;
+  category: "Founders & VCs" | "Mentorship" | "Talent & Community";
   title: string;
   description: string;
-  day: string;
-  time: string;
+  format: string;
   venue: string;
+  passAccess: string;
   href: string;
 }
 
-export interface Investor {
-  name: string;
-  role: string;
-  tags: string[];
-  /** Optional headshot; falls back to the Figma gradient placeholder. */
-  image?: string;
-}
-
-export interface FeaturedStartup {
-  name: string;
-  /** Optional logo; falls back to the name text tile. */
-  logo?: string;
-}
-
-export interface InvestorStat {
-  value: string;
-  label: string;
-}
-
 export const expoStats: ExpoStat[] = [
-  { value: 120, suffix: "+", label: "Startups exhibiting" },
-  { value: 50, suffix: "+", label: "Investors & VCs" },
-  { value: 300, suffix: "+", label: "Founders attending" },
-  { value: 10000, suffix: "+", label: "Visitors over 3 days" },
+  { value: 120, suffix: "+", label: "Startups Exhibiting" },
+  { value: 50, suffix: "+", label: "Investors & Micro-VCs" },
+  { value: 300, suffix: "+", label: "Founders on Campus" },
+  { value: 15000, suffix: "+", label: "Summit Footfall" },
+];
+
+export const internshipFairStats = [
+  { value: 50, label: "Internship and job selections" },
+  { value: 15, label: "Recruiting partners" },
 ];
 
 export const networkingEvents: NetworkingEvent[] = [
   {
     number: "01",
     audience: "FOUNDERS × INVESTORS",
+    category: "Founders & VCs",
     title: "Investor Speed-Dating",
-    description: "Ten-minute one-on-ones between shortlisted startups and investors. Pre-booked slots, no cold pitching.",
-    day: "Day 1",
-    time: "4:00 – 6:00 PM",
-    venue: "Investor Lounge",
-    href: "/signup",
+    description:
+      "Curated ten-minute 1-on-1 pitch tables matching shortlisted startups with thesis-aligned VCs and angel syndicates. Zero cold emails, maximum signal.",
+    format: "Pre-Matched 1-on-1 Tables",
+    venue: "Investor Lounge · IITR",
+    passAccess: "Exhibitor & Premium",
+    href: "/#experiences",
   },
   {
     number: "02",
     audience: "FOUNDERS ONLY",
+    category: "Founders & VCs",
     title: "Founders' Mixer",
-    description: "An evening for founders to swap war stories, hiring tips and intros, with no stage and no slides.",
-    day: "Day 1",
-    time: "7:00 – 9:00 PM",
+    description:
+      "An off-the-record evening for builders to swap honest war stories, hiring referrals, and GTM breakthroughs—no stage, no slides, just real conversations.",
+    format: "Invite-Curated Roundtable",
     venue: "Convocation Lawns",
-    href: "/signup",
+    passAccess: "Professional & Premium",
+    href: "/#experiences",
   },
   {
     number: "03",
-    audience: "ALL ATTENDEES",
-    title: "Demo Day",
-    description: "Expo startups get three minutes on stage to demo live in front of investors and the crowd.",
-    day: "Day 2",
-    time: "2:00 – 5:00 PM",
-    venue: "Main Auditorium",
-    href: "/signup",
+    audience: "STARTUPS × MENTORS",
+    category: "Mentorship",
+    title: "Operator Office Hours",
+    description:
+      "Book focused 20-minute deep-dive slots with Unicorn PMs, growth leaders, and startup lawyers to unblock product, fundraising, or hiring bottlenecks.",
+    format: "1-on-1 Clinic Slots",
+    venue: "Citadel Mentor Bay",
+    passAccess: "Professional & Premium",
+    href: "/#experiences",
   },
   {
     number: "04",
-    audience: "STARTUPS × MENTORS",
-    title: "Office Hours",
-    description: "Book 20-minute slots with operators and mentors on product, growth, fundraising or hiring.",
-    day: "Day 2",
-    time: "10:00 AM – 1:00 PM",
-    venue: "Mentor Bay",
-    href: "/signup",
+    audience: "CXOs × ECOSYSTEM LEADERS",
+    category: "Founders & VCs",
+    title: "CXO & VC Roundtables",
+    description:
+      "Closed-door thematic roundtables on Indian DeepTech, AI distribution, and Seed-to-Series A survival with visiting partners and executives.",
+    format: "Closed-Door Forum",
+    venue: "Senate Hall Lounge",
+    passAccess: "Premium & Invitees",
+    href: "/#experiences",
   },
   {
     number: "05",
     audience: "STUDENTS × STARTUPS",
-    title: "Talent Connect",
-    description: "Meet startups hiring interns and full-timers. Bring your CV; some teams interview on the spot.",
-    day: "Day 3",
-    time: "11:00 AM – 2:00 PM",
-    venue: "Expo Hall",
-    href: "/signup",
+    category: "Talent & Community",
+    title: "Internship & Talent Connect",
+    description:
+      "Meet founders actively hiring interns and full-time builders across engineering, product, design, and Founder's Office roles—with on-spot interviews.",
+    format: "Direct Hiring Floor",
+    venue: "Startup Expo Arena",
+    passAccess: "All Summit Passes",
+    href: "/startup-expo#internship-fair",
   },
   {
     number: "06",
-    audience: "ALL ATTENDEES",
-    title: "Closing Night Networking",
-    description: "Wrap up E-Summit'27 with the speakers, investors and every founder from the floor.",
-    day: "Day 3",
-    time: "7:00 – 10:00 PM",
+    audience: "ALL PASS HOLDERS",
+    category: "Talent & Community",
+    title: "IITR Alumni & Closing Night Gala",
+    description:
+      "Celebrate three days of E-Summit'27 with visiting IIT Roorkee founder alumni, keynote speakers, VCs, and builders from across India.",
+    format: "Summit Finale Networking",
     venue: "Main Arena",
-    href: "/signup",
+    passAccess: "Professional & Premium",
+    href: "/#experiences",
   },
 ];
 
-export const investorStats: InvestorStat[] = [
-  { value: "50+", label: "Investors" },
-  { value: "₹500 Cr+", label: "Combined AUM" },
-  { value: "Pre-seed → A", label: "Stages" },
+// Startup Expo brochure, pages 10 and 12. These are past participants, not a 2027 line-up.
+export const previousInvestors = [
+  {
+    name: "Titan Capital",
+    logo: "titan",
+    focus: "Seed investing",
+    href: "https://titancapital.vc/ourteam",
+  },
+  {
+    name: "Eximius Ventures",
+    logo: "eximius",
+    focus: "Pre-seed venture capital",
+    href: "https://eximiusvc.com/",
+  },
+  {
+    name: "Inflection Point Ventures",
+    logo: "inflection-point",
+    focus: "Angel investing platform",
+    href: "https://ipventures.in/",
+  },
+  {
+    name: "IAN Group",
+    logo: "ian",
+    focus: "Indian Angel Network",
+    href: "https://iangroup.vc/",
+  },
+  {
+    name: "Imperier Holdings",
+    logo: "imperier",
+    focus: "Early-stage investing",
+    href: "https://in.linkedin.com/company/imperier-holdings",
+  },
+  {
+    name: "Invention Engine",
+    logo: "invention-engine",
+    focus: "AI and deep tech",
+    href: "https://www.inventionengine.in/",
+  },
+  {
+    name: "PedalStart",
+    logo: "pedalstart",
+    focus: "Startup accelerator",
+    href: "https://www.pedalstart.com/startupsprint",
+  },
+  {
+    name: "Punjab Angels Network",
+    logo: "punjab-angels",
+    focus: "Angel investor network",
+    href: "https://punjabangelsnetwork.com/",
+  },
+  {
+    name: "Convanto",
+    logo: "convanto",
+    focus: "Fundraising advisory",
+    href: "https://www.convanto.com/about",
+  },
+  {
+    name: "Finway",
+    logo: "finway",
+    focus: "Lending and financial services",
+    href: "https://finway.in/company-overview.htm",
+  },
+  {
+    name: "Marwari Catalysts",
+    logo: "marwari-catalysts",
+    focus: "Accelerator and venture studio",
+    href: "https://www.marwaricatalysts.com/",
+  },
+  {
+    name: "Indian Healthcare Angels",
+    logo: "healthcare-angels",
+    focus: "An initiative of BIORx Venture Advisors",
+    href: "https://biorx.in/indian-healthcare-angels-iha/",
+  },
 ];
 
-export const investors: Investor[] = [
-  { name: "Investor Name", role: "Partner · Fund One", tags: ["FINTECH", "SAAS", "SEED"] },
-  { name: "Investor Name", role: "Principal · Fund Two", tags: ["CONSUMER", "D2C", "PRE-SEED"] },
-  { name: "Investor Name", role: "Angel Investor", tags: ["AI", "DEVTOOLS", "PRE-SEED"] },
-  { name: "Investor Name", role: "Partner · Fund Three", tags: ["CLIMATE", "DEEPTECH", "SERIES A"] },
-  { name: "Investor Name", role: "VP · Fund Four", tags: ["HEALTH", "BIOTECH", "SEED"] },
-  { name: "Investor Name", role: "Founder & Angel", tags: ["EDTECH", "SAAS", "PRE-SEED"] },
-  { name: "Investor Name", role: "Partner · Fund Five", tags: ["B2B", "MARKETPLACE", "SERIES A"] },
-  { name: "Investor Name", role: "Associate · Fund Six", tags: ["MOBILITY", "EV", "SEED"] },
+export const featuredStartups = [
+  { name: "Mindsy", logo: "mindsy" },
+  { name: "parkoBot", logo: "parkobot" },
+  { name: "Knovia.ai", logo: "knovia" },
+  { name: "StockBox", logo: "stockbox" },
+  { name: "Soil Concept", logo: "soil-concept" },
+  { name: "Agri Joy", logo: "agri-joy" },
+  { name: "NapTapGo", logo: "naptapgo" },
+  { name: "DigiStay", logo: "digistay" },
+  { name: "Xelift", logo: "xelift" },
+  { name: "Mummy Ne Banaya", logo: "mummy-ne-banaya" },
+  { name: "Visa Prep", logo: "visa-prep" },
+  { name: "Tif Fit", logo: "tif-fit" },
+  { name: "Vikasya", logo: "vikasya" },
+  { name: "The Moronss", logo: "the-moronss" },
+  { name: "HRC Fox", logo: "hrc-fox" },
 ];
 
-export const featuredStartups: FeaturedStartup[] = Array.from({ length: 12 }, (_, i) => ({
-  name: `Startup ${String(i + 1).padStart(2, "0")}`,
-}));
+export type Investor = (typeof previousInvestors)[number];
+export type FeaturedStartup = (typeof featuredStartups)[number];
+
+// Excerpts from the two E-Summit '26 founder accounts on page 8.
+export const founderQuotes = [
+  {
+    name: "Sukriti Dhingra",
+    role: "Founder & CEO, Mindsy",
+    quote: "From pitching Mindsy in back-to-back meetings, to deep conversations with fellow founders, investors, and student innovators, the energy on campus was electric.",
+  },
+  {
+    name: "Shishir Mohan",
+    role: "Co-founder, Knovia.ai",
+    quote: "Standing at IIT Roorkee, surrounded by brilliant founders, innovators, and students, it felt good to see this idea resonate with people who believe in solving real problems.",
+  },
+];

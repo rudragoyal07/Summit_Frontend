@@ -8,10 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 export default function NetworkingSection() {
   return (
     <section aria-labelledby="expo-networking-title" className="px-[24px] sm:px-[32px] lg:px-[48px] xl:px-[80px]">
-      <div className="flex items-center gap-[16px]">
-        <SectionLabel className="!text-[rgba(179,199,255,0.8)]">[ NETWORKING EVENTS ]</SectionLabel>
-        <span aria-hidden="true" className="h-px min-w-px flex-[1_0_0] bg-[rgba(255,255,255,0.12)]" />
-      </div>
+      <SectionLabel className="!text-[rgba(179,199,255,0.8)]">[ NETWORKING EVENTS ]</SectionLabel>
       <h2
         id="expo-networking-title"
         className="mt-[20px] font-rubik text-[32px] font-medium leading-[normal] tracking-[-0.64px] text-white sm:text-[44px] sm:tracking-[-0.88px]"

@@ -1,12 +1,24 @@
-// Root layout: fonts, metadata, base colors.
+// Root layout: fonts, metadata, and Lenis smooth scrolling.
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { fontVariables } from "@/lib/fonts";
+import CursorRipples from "@/components/layout/CursorRipples";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "E-Summit'27 | IIT Roorkee",
-  description: "E-Summit'27 — Reifying Future Citadels. North India's largest entrepreneurial fest by E-Cell IIT Roorkee, 29th–31st January 2027.",
+  title: {
+    default: "E-Summit'27 | IIT Roorkee — Reifying Future Citadels",
+    template: "%s | E-Summit'27 IIT Roorkee",
+  },
+  description:
+    "E-Summit'27 — Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, 29th–31st January 2027. Speakers, Competitions, Workshops, Startup Expo, Internship Fair & Networking Lounge.",
+  openGraph: {
+    title: "E-Summit'27 | IIT Roorkee — Reifying Future Citadels",
+    description:
+      "Three days of keynotes, ₹15L+ competitions, hands-on workshops, Startup Expo, Internship Fair & Networking Lounge at IIT Roorkee (29–31 Jan 2027).",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
@@ -16,7 +28,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body className="bg-[#000718] font-satoshi text-white antialiased">{children}</body>
+      <body className="bg-[#000718] font-satoshi text-white antialiased">
+        <SmoothScroll />
+        <CursorRipples />
+        {children}
+      </body>
     </html>
   );
 }
