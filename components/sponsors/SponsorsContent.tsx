@@ -1,24 +1,28 @@
-// Sponsors & Partners page: hairline reach figures, Title Partners, tiered directory, and interactive Partner Inquiry modal.
+// Sponsors & Partners page: hairline reach figures, Previous Partners logo grid, and interactive Partner Inquiry modal.
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
-import Image from "next/image";
 import { type FormEvent, useState } from "react";
 import SponsorsHero from "@/components/sponsors/SponsorsHero";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { SPONSOR_IMPACT_STATS, SPONSOR_TIERS, TITLE_SPONSORS } from "@/data/sponsors";
+import { SPONSOR_IMPACT_STATS } from "@/data/sponsors";
 import { submitPartnerInquiry } from "@/lib/api";
 
-export default function SponsorsContent() {
+export interface SponsorsContentProps {
+  /** Previous Partners logo URLs (PP_1, PP_2, …), discovered server-side. */
+  partnerLogos: string[];
+}
+
+export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [tier, setTier] = useState("Title / Co-Title Sponsor");
+  const [tier, setTier] = useState("Platinum Sponsor");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -57,96 +61,44 @@ export default function SponsorsContent() {
         </div>
       </Reveal>
 
-      {/* Title Sponsors */}
-      <section className="mt-14">
-        <SectionLabel>[ TITLE &amp; CO-TITLE PARTNERS ]</SectionLabel>
+      {/* Previous Partners — logo-only grid: rows of 5 on desktop, last row centred */}
+      {partnerLogos.length > 0 && (
+        <section aria-labelledby="previous-partners-heading" className="mt-14">
+          <h2
+            id="previous-partners-heading"
+            className="text-center font-satoshi text-[28px] font-bold text-white sm:text-[36px]"
+          >
+            Previous Partners
+          </h2>
 
-        <div className="mt-6 grid w-full grid-cols-1 gap-6 lg:grid-cols-2">
-          {TITLE_SPONSORS.map((sponsor, i) => (
-            <Reveal key={sponsor.name} delay={i * 0.08} className="h-full">
-              <div className="flex h-full flex-col justify-between gap-6 rounded-[6px] border border-white/[0.12] bg-[#070e26] p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-geist-mono text-[11px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-                      {sponsor.tierTag}
-                    </span>
-                    {!sponsor.logoSrc && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSubmitted(false);
-                          setModalOpen(true);
-                        }}
-                        className="font-satoshi text-[13px] font-semibold text-[#b3c7ff] hover:text-white"
-                      >
-                        Inquire →
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="relative mt-5 flex h-[144px] w-full items-center justify-center overflow-hidden rounded-[4px] border border-white/15 bg-white/95 p-6">
-                    {sponsor.logoSrc ? (
-                      <Image
-                        src={sponsor.logoSrc}
-                        alt={sponsor.logoAlt ?? sponsor.name}
-                        width={340}
-                        height={72}
-                        className="max-h-[76px] w-auto object-contain"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center gap-1 text-center text-[#091336]">
-                        <span className="font-satoshi text-[17px] font-bold">Title Partnership Open</span>
-                        <span className="font-geist-mono text-[10px] uppercase tracking-widest text-[#091336]/60">
-                          E-SUMMIT &apos;27 · IIT ROORKEE
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <h3 className="mt-6 font-satoshi text-[24px] font-bold text-white sm:text-[26px]">{sponsor.name}</h3>
-                  <p className="mt-2 font-rubik text-[15px] leading-[1.6] text-white/70">{sponsor.description}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Tier Sections */}
-      {SPONSOR_TIERS.map((tierSec) => (
-        <section key={tierSec.id} className="mt-14">
-          <SectionLabel>{tierSec.label}</SectionLabel>
-          <p className="mt-2 font-rubik text-[14.5px] text-white/60">{tierSec.subtitle}</p>
-
-          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {tierSec.sponsors.map((s, idx) => (
-              <Reveal as="li" key={s.name} delay={(idx % 6) * 0.03}>
-                <div className="flex h-[108px] flex-col items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#060d24] p-4 text-center transition-colors hover:border-[#b3c7ff]/40">
-                  <p className="font-satoshi text-[15px] font-semibold text-white/90">{s.name}</p>
-                  {s.category && (
-                    <span className="mt-1.5 font-geist-mono text-[9.5px] uppercase tracking-[0.14em] text-[#b3c7ff]/70">
-                      {s.category}
-                    </span>
-                  )}
-                </div>
+          <ul className="mx-auto mt-8 flex flex-wrap justify-center gap-4 lg:w-[calc((100%-80px)*5/6+64px)]">
+            {partnerLogos.map((src, idx) => (
+              <Reveal
+                as="li"
+                key={src}
+                delay={(idx % 5) * 0.03}
+                className="flex h-[108px] w-[calc((100%-16px)/2)] items-center justify-center p-4 sm:w-[calc((100%-32px)/3)] lg:w-[calc((100%-64px)/5)]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- logos discovered from public/ at build time */}
+                <img src={src} alt="" decoding="async" className="max-h-[44px] max-w-[85%] object-contain" />
               </Reveal>
             ))}
           </ul>
         </section>
-      ))}
+      )}
 
       {/* Become a Sponsor CTA Band */}
       <Reveal className="mt-16">
         <div className="flex flex-col items-start justify-between gap-6 rounded-[6px] border border-white/[0.14] bg-gradient-to-r from-[#001256]/70 via-[#070f2b] to-[#050b20] p-7 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-[660px]">
             <p className="font-geist-mono text-[11px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-              PARTNER WITH E-CELL IIT ROORKEE
+              PARTNER WITH E-SUMMIT IIT ROORKEE
             </p>
             <h2 className="mt-2 font-satoshi text-[28px] font-bold text-white sm:text-[36px]">
-              Partner with North India&apos;s flagship campus summit.
+              Build tomorrow&apos;s citadels with us.
             </h2>
             <p className="mt-2 font-rubik text-[15px] leading-[1.65] text-white/70">
-              Co-host flagship hackathons and workshops, run developer activations, recruit IIT talent, and reach 15,000+ students and founders across three days.
+              Put your brand at the heart of North India&apos;s flagship entrepreneurship summit. Power flagship competitions and hackathons, spark workshops and developer activations, discover standout IIT talent, and connect with 15,000+ students, founders, and investors across three electrifying days.
             </p>
           </div>
 
@@ -166,7 +118,7 @@ export default function SponsorsContent() {
               href="mailto:esummit@iitr.ac.in?subject=Sponsorship%20Deck%20Request%20-%20E-Summit'27"
               className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/[0.04] px-5 py-3.5 font-satoshi text-[14px] font-semibold text-white transition-colors hover:border-[#b3c7ff]/60 hover:bg-white/[0.08]"
             >
-              Request Brochure
+              Get the Sponsorship Deck
             </a>
           </div>
         </div>
@@ -195,9 +147,9 @@ export default function SponsorsContent() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-                    CORPORATE PARTNERSHIPS DESK
+                    E-SUMMIT IIT ROORKEE · PARTNERSHIPS DESK
                   </p>
-                  <h3 className="mt-1.5 font-satoshi text-[24px] font-bold text-white">Sponsor E-Summit&apos;27</h3>
+                  <h3 className="mt-1.5 font-satoshi text-[24px] font-bold text-white">Let&apos;s Reify Future Citadels</h3>
                 </div>
                 <button
                   type="button"
@@ -211,9 +163,9 @@ export default function SponsorsContent() {
               {submitted ? (
                 <div className="mt-6 flex flex-col items-center py-6 text-center">
                   <CheckCircle2 className="size-11 text-[#b3c7ff]" />
-                  <h4 className="mt-3 font-satoshi text-[22px] font-bold text-white">Inquiry Sent</h4>
+                  <h4 className="mt-3 font-satoshi text-[22px] font-bold text-white">You&apos;re on Our Radar!</h4>
                   <p className="mt-2 font-rubik text-[14px] text-white/70">
-                    Thank you, <strong className="text-white">{name}</strong>. Our Sponsorship Heads at E-Cell IIT Roorkee will share the customized E-Summit&apos;27 deck shortly.
+                    Thank you, <strong className="text-white">{name}</strong>. Our partnerships team at E-Summit IIT Roorkee will reach out shortly with a customised E-Summit&apos;27 sponsorship deck.
                   </p>
                   <button
                     type="button"
@@ -262,6 +214,9 @@ export default function SponsorsContent() {
                     onChange={(e) => setTier(e.target.value)}
                     className="w-full rounded-[4px] border border-white/15 bg-[#081232] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                   >
+                    <option>Platinum Sponsor</option>
+                    <option>Gold Sponsor</option>
+                    <option>Associate Sponsor</option>
                     <option>Title / Co-Title Sponsor</option>
                     <option>Powered By Partner</option>
                     <option>Competition / Hackathon Partner</option>
@@ -272,7 +227,7 @@ export default function SponsorsContent() {
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Objectives or deliverables you're looking for (optional)"
+                    placeholder="Tell us what you'd love to achieve with E-Summit'27 (optional)"
                     className="w-full rounded-[4px] border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                   />
                   <button
@@ -280,7 +235,7 @@ export default function SponsorsContent() {
                     disabled={submitting}
                     className="mt-1 inline-flex h-[46px] w-full items-center justify-center rounded-[4px] bg-[#1e74ff] font-satoshi text-[15px] font-semibold text-white hover:bg-[#3a86ff] disabled:opacity-60"
                   >
-                    {submitting ? "Sending..." : "Submit Partnership Inquiry"}
+                    {submitting ? "Sending..." : "Start the Partnership"}
                   </button>
                 </form>
               )}

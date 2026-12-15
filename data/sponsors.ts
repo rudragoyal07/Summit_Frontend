@@ -1,4 +1,6 @@
 // Sponsors & Partners page content + sponsorship reach metrics.
+// Logos: put PNGs in public/images/sponsors/ as logo-<section>-<NN>.png (see lib/sponsorLogos.ts); slots without a file show the name.
+import { sponsorLogo, type SponsorLogoSection } from "@/lib/sponsorLogos";
 
 export interface TitleSponsor {
   name: string;
@@ -6,6 +8,8 @@ export interface TitleSponsor {
   description: string;
   logoSrc?: string;
   logoAlt?: string;
+  /** Shows the "Inquire →" link for an unclaimed slot. */
+  openSlot?: boolean;
   descriptionWidth: number;
 }
 
@@ -44,11 +48,13 @@ export const TITLE_SPONSORS: TitleSponsor[] = [
     tierTag: "CO-TITLE PARTNER",
     description:
       "Headline North India's flagship entrepreneurship summit at IIT Roorkee with flagship stage presence, competition co-branding, and direct founder & talent access.",
+    logoSrc: sponsorLogo("title", 2),
+    openSlot: true,
     descriptionWidth: 440,
   },
 ];
 
-export const SPONSOR_TIERS: SponsorTier[] = [
+const TIERS: SponsorTier[] = [
   {
     id: "powered-by",
     label: "[ POWERED BY PARTNERS ]",
@@ -95,5 +101,17 @@ export const SPONSOR_TIERS: SponsorTier[] = [
     ],
   },
 ];
+
+const TIER_LOGO_SECTION: Record<string, SponsorLogoSection> = {
+  "powered-by": "powered-by",
+  associate: "associate",
+  partners: "ecosystem",
+};
+
+// Each tile gets its slot logo, numbered left → right, top → bottom within its section.
+export const SPONSOR_TIERS: SponsorTier[] = TIERS.map((tier) => ({
+  ...tier,
+  sponsors: tier.sponsors.map((s, i) => ({ ...s, logoSrc: s.logoSrc ?? sponsorLogo(TIER_LOGO_SECTION[tier.id], i + 1) })),
+}));
 
 export const BECOME_SPONSOR_HREF = "mailto:esummit@iitr.ac.in";

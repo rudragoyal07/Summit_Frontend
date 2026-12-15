@@ -1,5 +1,6 @@
 // Rich per-event details keyed by slug, aligned with E-Summit'27 (29–31 Jan 2027, IIT Roorkee).
-import { EVENTS as EVENT_LIST } from "@/data/events";
+// Banners come from data/eventMedia.ts.
+import { getEventMedia } from "@/data/eventMedia";
 
 export const ED_ICONS = "/icons/event-details";
 
@@ -56,96 +57,65 @@ export interface EventDetails {
     ctaLabel: string;
     moreInfoLabel: string;
     shareLabel: string;
+    note?: string;
     stats: EventStat[];
   };
 }
 
 const UNSTOP_URL = "https://unstop.com/";
 
+const FINALE_DATES = "29 – 31 Jan 2027";
+
 function buildEvent(config: {
   slug: string;
   title: string;
   track: string;
   description: string;
+  mode: string;
   teamSize: string;
+  eligibility: string;
+  participation: string;
+  eligibilityList: string[];
   prizePool: string;
+  prizes: EventPrize[];
   registered: string;
-  mode?: string;
-  category: string;
-  round1Desc: string;
-  round2Desc: string;
-  finaleDesc: string;
-  judgingCriteria: string[];
+  deadline: string;
+  stages: EventStage[];
 }): EventDetails {
   return {
     slug: config.slug,
     title: config.title,
     track: config.track,
     description: config.description,
-    banner: { src: "/images/event-details/event-banner-brain.png", alt: `${config.title} — E-Summit'27 IIT Roorkee` },
+    banner: { src: getEventMedia(config.slug).banner, alt: `${config.title} — E-Summit'27 IIT Roorkee` },
     meta: [
-      { icon: `${ED_ICONS}/icon-map-pin.svg`, label: config.mode ?? "Hybrid · Finale at IIT Roorkee" },
+      { icon: `${ED_ICONS}/icon-map-pin.svg`, label: config.mode },
       { icon: `${ED_ICONS}/icon-tag.svg`, label: config.track },
-      { icon: `${ED_ICONS}/icon-calendar.svg`, label: "29 – 31 Jan 2027 · IIT Roorkee" },
+      { icon: `${ED_ICONS}/icon-calendar.svg`, label: `Finale: ${FINALE_DATES} · IIT Roorkee` },
     ],
     keyInfo: [
-      { icon: `${ED_ICONS}/icon-map-pin-lg.svg`, label: "FINALE VENUE", value: "IIT Roorkee" },
+      { icon: `${ED_ICONS}/icon-map-pin-lg.svg`, label: "MODE", value: config.mode },
       { icon: `${ED_ICONS}/icon-users-lg.svg`, label: "TEAM SIZE", value: `${config.teamSize} members` },
-      { icon: `${ED_ICONS}/icon-calendar-lg.svg`, label: "SUMMIT DATES", value: "29 – 31 Jan 2027" },
-      { icon: `${ED_ICONS}/icon-tag-lg.svg`, label: "CATEGORY", value: config.category },
+      { icon: `${ED_ICONS}/icon-calendar-lg.svg`, label: "ELIGIBILITY", value: config.eligibility },
+      { icon: `${ED_ICONS}/icon-tag-lg.svg`, label: "PARTICIPATION", value: config.participation },
     ],
-    eligibility: [
-      "Undergraduate Students",
-      "Postgraduate & MBA Students",
-      "Engineering & Tech Builders",
-      "Aspiring Founders & Early-Stage Startups",
-      "Design, Management & Economics",
-      "Experienced Professionals",
-    ],
-    prizes: [
-      { label: "PRIZE POOL", value: config.prizePool, caption: "Cash, cloud credits & grants" },
-      { label: "OPPORTUNITIES", value: "PPIs & Mentorship", caption: "Direct founder & VC connect" },
-      { label: "RECOGNITION", value: "National Merit", caption: "IIT Roorkee E-Summit certification" },
-    ],
-    stages: [
-      {
-        round: "ROUND 1",
-        title: "Online Qualifier & Submission",
-        status: "REGISTRATIONS OPEN",
-        active: true,
-        description: config.round1Desc,
-        date: "Online · Pre-Summit",
-      },
-      {
-        round: "ROUND 2",
-        title: "Shortlist & Mentor Refinement",
-        status: "UPCOMING",
-        active: false,
-        description: config.round2Desc,
-        date: "Online · January 2027",
-      },
-      {
-        round: "FINALE",
-        title: "Live Showdown at E-Summit'27",
-        status: "ON CAMPUS",
-        active: false,
-        description: config.finaleDesc,
-        date: "29 – 31 Jan 2027 · IIT Roorkee",
-      },
-    ],
-    judgingCriteria: config.judgingCriteria,
+    eligibility: config.eligibilityList,
+    prizes: config.prizes,
+    stages: config.stages,
+    judgingCriteria: [],
     detailsNote: "Complete problem statement, rulebook, and submission guidelines are hosted on Unstop.",
     detailsLinkLabel: "View official rulebook",
     unstopUrl: UNSTOP_URL,
     register: {
-      daysLeft: "REGISTRATIONS LIVE FOR E-SUMMIT'27",
+      daysLeft: `REGISTRATIONS CLOSE ${config.deadline}`,
       heading: "Ready to build & compete?",
       ctaLabel: "Register Now",
       moreInfoLabel: "View listing on Unstop",
       shareLabel: "Share with your team",
       stats: [
         { icon: `${ED_ICONS}/icon-user.svg`, label: "Registered", value: config.registered },
-        { icon: `${ED_ICONS}/icon-calendar.svg`, label: "Finale", value: "29 – 31 Jan 2027" },
+        { icon: `${ED_ICONS}/icon-clock.svg`, label: "Deadline", value: config.deadline },
+        { icon: `${ED_ICONS}/icon-calendar.svg`, label: "Finale", value: FINALE_DATES },
         { icon: `${ED_ICONS}/icon-users.svg`, label: "Team size", value: config.teamSize },
         { icon: `${ED_ICONS}/icon-tag.svg`, label: "Prizes", value: config.prizePool },
       ],
@@ -153,179 +123,342 @@ function buildEvent(config: {
   };
 }
 
+const HYBRID = "Hybrid (Online + Offline)";
+const CROSS_COLLEGE = "Cross-college teams allowed";
+const STUDENT_ELIGIBILITY_LIST = [
+  "Open to students from all colleges",
+  "Open to all disciplines",
+  "Cross-college teams allowed",
+  "No prior experience required",
+];
+const DEADLINE_26_DEC = "26 Dec 2026, 11:59 PM IST";
+
+function prizePoolCard(): EventPrize {
+  return { label: "PRIZE POOL", value: "₹80,000", caption: "Shared by the top 3 teams" };
+}
+
 export const EVENTS: Record<string, EventDetails> = {
+  "mind-the-product": buildEvent({
+    slug: "mind-the-product",
+    title: "MIND THE PRODUCT",
+    track: "Product Management",
+    description:
+      "Mind The Product (MTP) is a flagship competition of E-Summit'27, IIT Roorkee, designed to bring together aspiring product managers, innovators, and problem-solvers from across the country. The competition challenges participants to tackle real-world product management problems through research, strategic thinking, creativity, and innovation. With industry-backed problem statements, participants get an opportunity to develop practical product solutions and showcase their strategic abilities.",
+    mode: HYBRID,
+    teamSize: "3 – 5",
+    eligibility: "All colleges & disciplines · No prior experience required",
+    participation: CROSS_COLLEGE,
+    eligibilityList: STUDENT_ELIGIBILITY_LIST,
+    prizePool: "₹80,000",
+    prizes: [
+      prizePoolCard(),
+      { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
+      { label: "RECOGNITION", value: "Certificates", caption: "Participation certificates" },
+    ],
+    registered: "980",
+    deadline: DEADLINE_26_DEC,
+    stages: [
+      {
+        round: "ROUND 1",
+        title: "Online Quiz",
+        status: "REGISTRATIONS OPEN",
+        active: true,
+        description:
+          "An online eliminator round designed to evaluate participants' foundational business knowledge, aptitude, and analytical thinking. Teams will be shortlisted based on their performance in the quiz.",
+        date: "25 – 27 Dec 2026",
+      },
+      {
+        round: "ROUND 2",
+        title: "Abstract / Solution Deck Submission",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams will receive an industry-backed product management problem statement and must submit a presentation proposing their solution.",
+        date: "29 Dec 2026 – 3 Jan 2027",
+      },
+      {
+        round: "ROUND 3",
+        title: "Grand Finale: On-Campus Presentation",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Shortlisted teams will be invited to IIT Roorkee during E-Summit'27 to present their proposed product solutions before a panel of industry experts and company representatives. Teams must bring their final presentation decks for the offline pitch.",
+        date: `${FINALE_DATES} · IIT Roorkee`,
+      },
+    ],
+  }),
   ideastorm: buildEvent({
     slug: "ideastorm",
     title: "IDEASTORM",
-    track: "Flagship",
+    track: "Entrepreneurship",
     description:
-      "Turn raw conviction into an investable citadel. Pitch a high-leverage problem, back it with sharp unit economics, and defend your venture in front of India's leading VCs and founders at IIT Roorkee.",
+      "IdeaStorm is a flagship entrepreneurship competition of E-Summit'27, IIT Roorkee, designed to provide a platform for aspiring entrepreneurs, innovators, and visionaries to transform their ideas into impactful business ventures. The competition challenges participants to identify real-world problems, develop innovative solutions, and build viable business models. Through multiple stages of idea evaluation, mentorship, and pitching, participants get an opportunity to present their entrepreneurial vision before industry experts, investors, and experienced professionals.",
+    mode: HYBRID,
     teamSize: "2 – 5",
-    prizePool: "₹3,00,000+",
+    eligibility: "School, UG & PG students, working professionals · All disciplines",
+    participation: CROSS_COLLEGE,
+    eligibilityList: [
+      "School Students",
+      "Undergraduate & Postgraduate Students",
+      "Working Professionals",
+      "Participants from all academic disciplines",
+      "Cross-college teams allowed",
+      "No prior entrepreneurial experience required",
+    ],
+    prizePool: "₹80,000",
+    prizes: [
+      prizePoolCard(),
+      { label: "OPPORTUNITIES", value: "PIOs & Funding", caption: "Pre-Placement Interviews & potential investment for your idea" },
+      { label: "RECOGNITION", value: "Finalist Certificates", caption: "Prizes & certificates released within 50 days of the event" },
+    ],
     registered: "1,480",
-    category: "Business Plan & Venture Pitch",
-    round1Desc: "Submit your executive deck covering problem depth, solution architecture, traction/validation, and GTM.",
-    round2Desc: "Shortlisted ventures receive 1-on-1 mentoring from operators and angel investors to sharpen financial models.",
-    finaleDesc: "Top national finalists pitch live on stage at IIT Roorkee before a panel of Tier-1 VCs and unicorn founders.",
-    judgingCriteria: ["Market Depth & Urgency", "Business Model & Unit Economics", "Execution Readiness & Moat", "Pitch Clarity & Q&A Defense"],
-  }),
-  productathon: buildEvent({
-    slug: "productathon",
-    title: "PRODUCTATHON",
-    track: "Product & Tech",
-    description:
-      "IIT Roorkee's flagship 36-hour product engineering hackathon. Go from problem brief to deployed full-stack / AI prototype—judged on real user impact, engineering craft, and shipping velocity.",
-    teamSize: "2 – 4",
-    prizePool: "₹2,50,000+",
-    registered: "1,320",
-    category: "AI & Product Hackathon",
-    round1Desc: "Select a partner problem track and submit your product architecture, user flow, and technical approach.",
-    round2Desc: "Shortlisted squads build a working MVP prototype with guidance from staff engineers and product mentors.",
-    finaleDesc: "Live 36-hour sprint & demo showcase on campus at E-Summit'27 with live jury Q&A.",
-    judgingCriteria: ["Working Prototype & Code Quality", "UX Polish & Product Thinking", "Technical Innovation", "Scalability & Demo Impact"],
-  }),
-  "startup-pitch-arena": buildEvent({
-    slug: "startup-pitch-arena",
-    title: "STARTUP PITCH ARENA",
-    track: "Startup & Pitch",
-    description:
-      "Built for early-stage founders with a working MVP or initial traction. Step onto the pitch floor, present your growth engine, and unlock direct investor conversations and non-dilutive grants.",
-    teamSize: "1 – 4",
-    prizePool: "₹2,00,000 + Funding",
-    registered: "1,240",
-    category: "Live Startup Pitching",
-    round1Desc: "Submit your pitch deck, product demo link, and key traction metrics for initial investor screening.",
-    round2Desc: "Selected founders join virtual diligence & pitch-polishing sessions with partner micro-VCs.",
-    finaleDesc: "Live 7-minute pitch + rapid-fire investor Q&A in front of 50+ visiting VCs and angels at IIT Roorkee.",
-    judgingCriteria: ["Founder-Market Fit", "Traction & Early Validation", "Scalable Distribution", "Capital Efficiency"],
+    deadline: "18 Dec 2026, 11:59 PM IST",
+    stages: [
+      {
+        round: "ROUND 1",
+        title: "Registration & Abstract Submission",
+        status: "REGISTRATIONS OPEN",
+        active: true,
+        description:
+          "Teams submit an abstract of their business idea along with their team details through Unstop. The abstract must be submitted as a PDF and should clearly explain the proposed idea and its purpose.",
+        date: "17 – 19 Dec 2026",
+      },
+      {
+        round: "ROUND 2",
+        title: "Business Model Canvas (BMC) Submission",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams prepare and submit a Business Model Canvas (PDF) that clearly explains their business idea and its execution plan. Plagiarism of any sort will lead to disqualification. Shortlisted teams may also opt for mentorship opportunities.",
+        date: "21 – 25 Dec 2026",
+      },
+      {
+        round: "ROUND 3",
+        title: "Live Pitching Round (Online)",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams pitch their business ideas before a panel of judges through a scheduled online meeting. Each team gets 5–7 minutes to present their business concept and explain its potential.",
+        date: "27 – 31 Dec 2026",
+      },
+      {
+        round: "FINAL ROUND",
+        title: "Grand Finale: Offline Pitching",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "The top shortlisted teams present their business ideas before industry leaders, investors, and experienced professionals at E-Summit'27, IIT Roorkee — showcasing their entrepreneurial vision, receiving expert feedback, and exploring potential on-the-spot investment opportunities.",
+        date: `${FINALE_DATES} · IIT Roorkee`,
+      },
+    ],
   }),
   "case-quest": buildEvent({
     slug: "case-quest",
     title: "CASE QUEST",
-    track: "Strategy & Case",
+    track: "Business Case Study",
     description:
-      "Step into the C-suite. Analyze a real-world corporate expansion, turnaround, or market-entry crisis designed with consulting partners and defend your structured recommendation.",
-    teamSize: "2 – 4",
-    prizePool: "₹1,20,000",
+      "Case Quest is a flagship business case study competition of E-Summit'27, IIT Roorkee, designed to bring together aspiring consultants, business enthusiasts, and problem-solvers from across the country. The competition challenges participants to analyze real-world business scenarios, identify key challenges, and develop innovative and practical solutions through strategic thinking and analytical reasoning. It provides a platform to showcase consulting abilities, foster collaboration and creativity, and develop practical, industry-ready problem-solving skills.",
+    mode: HYBRID,
+    teamSize: "3 – 5",
+    eligibility: "All colleges & disciplines · No prior experience required",
+    participation: CROSS_COLLEGE,
+    eligibilityList: STUDENT_ELIGIBILITY_LIST,
+    prizePool: "₹80,000",
+    prizes: [
+      prizePoolCard(),
+      { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
+      { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
+    ],
     registered: "1,050",
-    category: "Management & Strategy Case",
-    round1Desc: "Submit a crisp 6-slide strategic deck addressing the preliminary market sizing and core diagnosis.",
-    round2Desc: "Top teams receive the extended data room and build an executive implementation roadmap.",
-    finaleDesc: "Present live to consulting principals and corporate strategy leaders during E-Summit'27.",
-    judgingCriteria: ["MECE Problem Structuring", "Quantitative Rigor", "Implementation Feasibility", "Boardroom Delivery"],
-  }),
-  "market-sphere": buildEvent({
-    slug: "market-sphere",
-    title: "MARKET SPHERE",
-    track: "Finance & Markets",
-    description:
-      "High-intensity simulated capital markets and portfolio strategy arena. React to real-time macro shocks, earnings surprises, and news flashes to outperform the street.",
-    teamSize: "1 – 3",
-    prizePool: "₹1,00,000",
-    registered: "940",
-    category: "Finance & Trading Simulation",
-    round1Desc: "Online financial aptitude, valuation fundamentals, and macro-strategy screening round.",
-    round2Desc: "Multi-session virtual trading round testing risk-adjusted returns and hedging discipline.",
-    finaleDesc: "Live floor trading & investment thesis defense on campus at IIT Roorkee.",
-    judgingCriteria: ["Risk-Adjusted Alpha", "Valuation Thesis Depth", "Downside Protection", "Decision Speed Under Pressure"],
+    deadline: DEADLINE_26_DEC,
+    stages: [
+      {
+        round: "ROUND 1",
+        title: "Online Quiz",
+        status: "REGISTRATIONS OPEN",
+        active: true,
+        description:
+          "An online eliminator round evaluating business knowledge, aptitude, analytical abilities, and problem-solving skills: 40 MCQs (20 business-based, 20 aptitude-based) to be attempted within 30 minutes. Teams are shortlisted based on their quiz performance, and only the team leader can attempt the quiz.",
+        date: "25 – 27 Dec 2026",
+      },
+      {
+        round: "ROUND 2",
+        title: "Abstract Submission",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams receive a business case problem statement and submit a 3–5-slide presentation (excluding introduction and conclusion slides) in PDF format. The abstract should address the proposed solution, feasibility and impact, and uniqueness and innovation.",
+        date: "29 Dec 2026 – 3 Jan 2027",
+      },
+      {
+        round: "ROUND 3",
+        title: "Grand Finale: On-Campus Presentation",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Shortlisted teams will be invited to IIT Roorkee during E-Summit'27 to present their proposed solutions before a panel of judges and industry experts, pitching their strategies offline and demonstrating their creativity, feasibility, and potential impact.",
+        date: `${FINALE_DATES} · IIT Roorkee`,
+      },
+    ],
   }),
   dataforge: buildEvent({
     slug: "dataforge",
     title: "DATAFORGE",
-    track: "Product & Tech",
+    track: "AI / ML Innovation",
     description:
-      "Transform high-dimensional datasets into actionable business intelligence and ML models. Built for data scientists, ML engineers, and analytical problem solvers.",
-    teamSize: "1 – 4",
-    prizePool: "₹1,50,000",
-    registered: "890",
-    category: "Data Science & Applied AI",
-    round1Desc: "Download the real-world challenge dataset and submit model predictions + reproducible notebook.",
-    round2Desc: "Leaderboard finalists refine model explainability and translate insights into product decisions.",
-    finaleDesc: "Present architecture, feature engineering, and business ROI live at E-Summit'27.",
-    judgingCriteria: ["Model Performance & Generalization", "Feature Engineering Rigor", "Business Interpretability", "Engineering Cleanliness"],
-  }),
-  "bid-and-build": buildEvent({
-    slug: "bid-and-build",
-    title: "BID & BUILD",
-    track: "Finance & Markets",
-    description:
-      "A high-energy live auction meets venture building. Bid strategically on talent, tech stacks, distribution channels, and mystery assets to assemble the highest-value company.",
-    teamSize: "2 – 4",
-    prizePool: "₹80,000",
-    registered: "760",
-    category: "Auction & Capital Strategy",
-    round1Desc: "Fast-paced online strategy & business valuation quiz to qualify for the live auction floor.",
-    round2Desc: "Prepare bidding strategies and asset synergy blueprints ahead of the summit floor.",
-    finaleDesc: "Live high-stakes paddle auction & venture pitch on campus at IIT Roorkee.",
-    judgingCriteria: ["Capital Discipline", "Asset Synergy", "Strategic Pivoting", "Final Venture Valuation"],
-  }),
-  "product-teardown": buildEvent({
-    slug: "product-teardown",
-    title: "PRODUCT TEARDOWN",
-    track: "Product & Tech",
-    description:
-      "Dissect a category-leading consumer or SaaS product, diagnose activation & retention bottlenecks, and design high-leverage feature experiments backed by crisp wireframes.",
-    teamSize: "1 – 3",
-    prizePool: "₹90,000",
-    registered: "680",
-    category: "Product Management",
-    round1Desc: "Submit a structured teardown deck covering user personas, funnel friction, and prioritized fixes.",
-    round2Desc: "Shortlisted PMs refine clickable prototypes, north-star metrics, and A/B test plans.",
-    finaleDesc: "Defend your product roadmap in front of Senior PMs and Heads of Product at IIT Roorkee.",
-    judgingCriteria: ["User Empathy & Research", "Prioritization & Metrics", "UX/UI Wireframe Clarity", "Business Impact"],
-  }),
-  "build-your-brand": buildEvent({
-    slug: "build-your-brand",
-    title: "BUILD YOUR BRAND",
-    track: "Strategy & Case",
-    description:
-      "From positioning and visual identity to launch-week virality—build a full-funnel brand playbook for a disruptive new product entering a crowded Indian market.",
-    teamSize: "2 – 4",
-    prizePool: "₹75,000",
-    registered: "610",
-    category: "Brand & Growth Marketing",
-    round1Desc: "Craft brand positioning, ICP narrative, and a creative launch campaign blueprint.",
-    round2Desc: "Shortlisted teams build mock creatives, channel mix, and CAC/LTV growth projections.",
-    finaleDesc: "Live creative pitch in front of D2C founders and brand marketing leaders at IIT Roorkee.",
-    judgingCriteria: ["Differentiated Positioning", "Creative Originality", "Channel & Budget Logic", "Storytelling Power"],
-  }),
-  "b-plan-competition": buildEvent({
-    slug: "b-plan-competition",
-    title: "CAMPUS FOUNDERS CUP",
-    track: "Startup & Pitch",
-    description:
-      "Exclusively designed to spotlight student-led startups building out of dorms and labs across India. Win grant capital, AWS/cloud credits, and fast-track Startup Expo visibility.",
+      "DataForge is a flagship AI/ML innovation challenge of E-Summit'27, IIT Roorkee, designed to bring together aspiring data scientists, AI/ML enthusiasts, coders, and problem-solvers from across the country. The competition challenges participants to tackle real-world problems through data analysis, machine learning, deep learning, and artificial intelligence. From analyzing datasets to building deployable machine-learning models, participants get an opportunity to experience the complete lifecycle of AI product development and showcase their technical and analytical abilities.",
+    mode: HYBRID,
     teamSize: "2 – 5",
-    prizePool: "₹1,50,000 + Credits",
-    registered: "820",
-    category: "Student Startup Launchpad",
-    round1Desc: "Submit your startup overview, campus build story, and product prototype or early customer feedback.",
-    round2Desc: "Selected campus founders join E-Cell IITR mentorship sprints to sharpen GTM and investor readiness.",
-    finaleDesc: "Showcase and pitch live at E-Summit'27 with priority visibility to visiting micro-funds.",
-    judgingCriteria: ["Builder Grit & Execution", "Real Customer Validation", "Product Differentiation", "Growth Trajectory"],
+    eligibility: "All colleges & disciplines · Beginners welcome",
+    participation: CROSS_COLLEGE,
+    eligibilityList: [
+      "Open to students from all colleges",
+      "Open to all disciplines",
+      "Cross-college teams allowed",
+      "No prior AI/ML experience required — beginners are welcome",
+    ],
+    prizePool: "₹80,000",
+    prizes: [
+      prizePoolCard(),
+      { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
+      { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
+    ],
+    registered: "890",
+    deadline: DEADLINE_26_DEC,
+    stages: [
+      {
+        round: "ROUND 1",
+        title: "Online Quiz",
+        status: "REGISTRATIONS OPEN",
+        active: true,
+        description:
+          "An online eliminator round evaluating foundational knowledge of machine learning, data, coding, and analytical reasoning: 30 MCQs (20 AI/ML and coding fundamentals, 10 aptitude). Teams are evaluated on accuracy and time taken, and only the team leader can attempt the quiz on behalf of the team.",
+        date: "25 – 27 Dec 2026",
+      },
+      {
+        round: "ROUND 2",
+        title: "Abstract Submission",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams receive an AI/ML-based problem statement and submit an abstract covering problem understanding, proposed AI/ML approach, dataset understanding and assumptions, model architecture or pipeline, expected output, feasibility, impact, and technical stack.",
+        date: "29 Dec 2026 – 3 Jan 2027",
+      },
+      {
+        round: "ROUND 3",
+        title: "Grand Finale: 24-Hour On-Campus Hackathon",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Shortlisted teams take on a full-scale AI/ML problem statement in an intensive 24-hour offline hackathon at IIT Roorkee — performing data cleaning and EDA, building ML/DL models, and creating APIs or dashboards — then present their solutions through live demonstrations before a panel of expert judges.",
+        date: `${FINALE_DATES} · IIT Roorkee`,
+      },
+    ],
   }),
+  productathon: buildEvent({
+    slug: "productathon",
+    title: "PRODUCTATHON",
+    track: "Product Building",
+    description:
+      "Productathon is a flagship product-building competition of E-Summit'27, IIT Roorkee, designed to bring together aspiring product builders, AI/ML enthusiasts, innovators, and problem-solvers from across the country. The competition challenges participants to tackle real-world problems through technical innovation, strategic thinking, and product development. From understanding problem statements to designing solutions and building functional prototypes, participants get an opportunity to experience the complete product development journey and showcase their technical and creative abilities.",
+    mode: HYBRID,
+    teamSize: "3 – 5",
+    eligibility: "All colleges & disciplines · No prior experience required",
+    participation: CROSS_COLLEGE,
+    eligibilityList: STUDENT_ELIGIBILITY_LIST,
+    prizePool: "₹80,000",
+    prizes: [
+      prizePoolCard(),
+      { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes, swags & exclusive developer-tool access" },
+      { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
+    ],
+    registered: "1,320",
+    deadline: DEADLINE_26_DEC,
+    stages: [
+      {
+        round: "ROUND 1",
+        title: "Online Quiz",
+        status: "REGISTRATIONS OPEN",
+        active: true,
+        description:
+          "An online eliminator round evaluating foundational knowledge of technology, AI/ML, and aptitude, along with analytical and technical problem-solving: 40 MCQs (20 technical, 20 aptitude). Teams are evaluated on accuracy and time taken, and only the team leader can attempt the quiz on behalf of the team.",
+        date: "25 – 27 Dec 2026",
+      },
+      {
+        round: "ROUND 2",
+        title: "Abstract Submission",
+        status: "UPCOMING",
+        active: false,
+        description:
+          "Shortlisted teams receive a problem statement and submit a 1–2-page abstract covering problem understanding, proposed solution, technical stack and system architecture, feasibility, innovation, and potential impact.",
+        date: "29 Dec 2026 – 3 Jan 2027",
+      },
+      {
+        round: "ROUND 3",
+        title: "Grand Finale: 24-Hour On-Campus Hackathon",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Shortlisted teams develop and refine their product prototypes in an intensive 24-hour offline hackathon at IIT Roorkee, then showcase their products through live demonstrations before a panel of expert judges.",
+        date: `${FINALE_DATES} · IIT Roorkee`,
+      },
+    ],
+  }),
+  "coming-soon": {
+    slug: "coming-soon",
+    title: "COMING SOON",
+    track: "To Be Announced",
+    description:
+      "A new E-Summit'27 competition is on its way. Format, rounds, and prizes will be revealed soon — stay tuned for the announcement.",
+    banner: { src: getEventMedia("coming-soon").banner, alt: "Coming Soon — E-Summit'27 IIT Roorkee" },
+    meta: [
+      { icon: `${ED_ICONS}/icon-tag.svg`, label: "To Be Announced" },
+      { icon: `${ED_ICONS}/icon-calendar.svg`, label: `E-Summit'27 · ${FINALE_DATES} · IIT Roorkee` },
+    ],
+    keyInfo: [
+      { icon: `${ED_ICONS}/icon-map-pin-lg.svg`, label: "MODE", value: "Coming Soon" },
+      { icon: `${ED_ICONS}/icon-users-lg.svg`, label: "TEAM SIZE", value: "Coming Soon" },
+      { icon: `${ED_ICONS}/icon-calendar-lg.svg`, label: "ELIGIBILITY", value: "Coming Soon" },
+      { icon: `${ED_ICONS}/icon-tag-lg.svg`, label: "PARTICIPATION", value: "Coming Soon" },
+    ],
+    eligibility: [],
+    prizes: [
+      { label: "PRIZE POOL", value: "Coming Soon", caption: "To be announced" },
+      { label: "OPPORTUNITIES", value: "Coming Soon", caption: "To be announced" },
+      { label: "RECOGNITION", value: "Coming Soon", caption: "To be announced" },
+    ],
+    stages: [
+      {
+        round: "COMING SOON",
+        title: "Rounds Coming Soon",
+        status: "COMING SOON",
+        active: true,
+        description: "The competition structure and timeline will be announced soon.",
+        date: "To be announced",
+      },
+    ],
+    judgingCriteria: [],
+    detailsNote: "Full details for this competition will be announced soon.",
+    detailsLinkLabel: "Visit Unstop",
+    unstopUrl: UNSTOP_URL,
+    register: {
+      daysLeft: "COMING SOON",
+      heading: "Coming Soon",
+      ctaLabel: "Sign Up for E-Summit'27",
+      note: "Registrations for this competition will open soon. Sign up for E-Summit'27 to stay updated.",
+      moreInfoLabel: "View E-Summit'27 on Unstop",
+      shareLabel: "Share with your team",
+      stats: [
+        { icon: `${ED_ICONS}/icon-calendar.svg`, label: "Summit", value: FINALE_DATES },
+        { icon: `${ED_ICONS}/icon-users.svg`, label: "Team size", value: "Coming Soon" },
+        { icon: `${ED_ICONS}/icon-tag.svg`, label: "Prizes", value: "Coming Soon" },
+      ],
+    },
+  },
 };
 
 export const DEFAULT_EVENT: EventDetails = EVENTS.ideastorm;
 
 export function getEventDetails(slug: string): EventDetails {
-  if (EVENTS[slug]) return EVENTS[slug];
-  const fallback = EVENT_LIST.find((e) => e.slug === slug);
-  if (fallback) {
-    return buildEvent({
-      slug: fallback.slug,
-      title: fallback.title.toUpperCase(),
-      track: fallback.track,
-      description: fallback.tagline,
-      teamSize: fallback.teamSize,
-      prizePool: fallback.prizePool,
-      registered: fallback.registered,
-      category: fallback.track,
-      round1Desc: "Submit your entry online to qualify for the national shortlist.",
-      round2Desc: "Shortlisted finalists refine their pitch and strategy with E-Summit mentors.",
-      finaleDesc: "Compete live on campus at IIT Roorkee during 29–31 January 2027.",
-      judgingCriteria: ["Originality", "Execution Rigor", "Feasibility", "Presentation"],
-    });
-  }
-  return DEFAULT_EVENT;
+  return EVENTS[slug] ?? DEFAULT_EVENT;
 }

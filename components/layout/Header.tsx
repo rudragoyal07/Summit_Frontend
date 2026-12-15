@@ -73,7 +73,7 @@ export default function Header() {
           className="shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
         >
           <Image
-            src="/images/shared/logo-esummit27-header.svg"
+            src="/images/shared/logo-esummit27-footer.svg"
             alt="E-Summit'27"
             width={209}
             height={48}

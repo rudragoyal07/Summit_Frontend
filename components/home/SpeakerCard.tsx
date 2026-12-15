@@ -1,4 +1,4 @@
-// Tilted side speaker card (Figma "Speaker / Card" 410:2213 mirrored, 410:2223 rotated 6°): photo, star badge, glass name plate.
+// Tilted side speaker card (Figma "Speaker / Card" 410:2213 mirrored, 410:2223 rotated 6°): photo, glass name plate.
 "use client";
 
 import Image from "next/image";
@@ -49,14 +49,6 @@ export default function SpeakerCard({ speaker, delay = 0, className }: SpeakerCa
             <Image src={speaker.photo} alt="" fill sizes="(max-width: 767px) 500px, 1200px" className={cn("pointer-events-none object-cover", speaker.photoClassName)} />
           </div>
           <div className="absolute left-[-2.29px] top-[306.39px] h-[205.784px] w-[365.838px] bg-gradient-to-b from-[rgba(5,13,41,0)] to-[rgba(5,13,41,0.95)]" />
-          <Image
-            src="/icons/home/speaker-star-badge.svg"
-            alt=""
-            width={50.303}
-            height={50.303}
-            unoptimized
-            className="absolute left-[20.58px] top-[20.58px] size-[50.303px]"
-          />
           {mirrored ? (
             // Counter-transform so the plate reads correctly on the flipped card.
             <div className="absolute left-[20.33px] top-[412.83px] flex h-[80.481px] w-[320.603px] items-center justify-center">

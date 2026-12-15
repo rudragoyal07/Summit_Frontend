@@ -16,8 +16,21 @@ export const FOOTER_ADDRESS: string[] = [
 
 export const FOOTER_CONTACTS = {
   email: "esummit@iitr.ac.in",
-  phone: "+91 7222996098",
 } as const;
+
+export interface FooterPoc {
+  name: string;
+  phone: string;
+}
+
+export const FOOTER_POCS: FooterPoc[] = [
+  { name: "Rudra Goyal", phone: "+91 90457 70133" },
+  { name: "Akshay Kumar", phone: "+91 70091 66575" },
+  { name: "Jai Rohiwal", phone: "+91 91167 22122" },
+  { name: "Suvrat Jain", phone: "+91 88159 99688" },
+  { name: "Harshil Kejriwal", phone: "+91 69018 88188" },
+  { name: "Om Narayana Mohanty", phone: "+91 97771 60704" },
+];
 
 export const FOOTER_SOCIALS: SocialLink[] = [
   { label: "Instagram", href: "https://www.instagram.com/ecelliitr/", icon: "/icons/shared/icon-instagram.svg" },

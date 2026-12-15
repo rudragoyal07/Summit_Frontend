@@ -22,7 +22,9 @@ export default function EventRegisterCard({ event }: EventRegisterCardProps) {
       </p>
       <h2 className="font-rubik text-[22px] font-medium leading-[normal] text-white sm:text-[24px]">{register.heading}</h2>
       <p className="w-full font-rubik text-[14px] font-normal leading-[1.5] text-[rgba(255,255,255,0.7)]">
-        Registrations for {event.title} are handled on Unstop. You&apos;ll be redirected to complete your team registration.
+        {register.note ?? (
+          <>Registrations for {event.title} are handled on Unstop. You&apos;ll be redirected to complete your team registration.</>
+        )}
       </p>
 
       <Button href={ROUTES.signup} variant="primary" size="sm" className="w-full gap-[4px] !text-[16px] !font-bold">

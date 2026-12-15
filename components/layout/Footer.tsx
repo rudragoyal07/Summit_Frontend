@@ -9,9 +9,10 @@ import {
   FOOTER_CONTACTS,
   FOOTER_COPYRIGHT,
   FOOTER_CREDIT,
+  FOOTER_POCS,
   FOOTER_SOCIALS,
 } from "@/data/footer";
-import { ACCOMMODATION_NOTE, SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
+import { SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
 
 export interface FooterProps {
   className?: string;
@@ -70,8 +71,18 @@ export default function Footer({ className }: FooterProps) {
               </p>
             </address>
             <div className="flex flex-col items-start gap-[8px]">
-              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">ON-CAMPUS STAY</p>
-              <p className="font-rubik text-[13.5px] leading-[1.6] text-white/65">{ACCOMMODATION_NOTE}</p>
+              <p className="font-satoshi text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b3c7ff]/85">DIRECT POCS</p>
+              <ul className="flex flex-col items-start gap-[4px] font-rubik text-[13.5px] leading-[1.6] text-white/65">
+                {FOOTER_POCS.map((poc) => (
+                  <li key={poc.phone}>
+                    <span className="text-white/80">{poc.name}</span>
+                    {" – "}
+                    <a href={`tel:${poc.phone.replace(/\s/g, "")}`} className="whitespace-nowrap rounded-[2px] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]">
+                      {poc.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -98,11 +109,6 @@ export default function Footer({ className }: FooterProps) {
                 <li>
                   <a href={`mailto:${FOOTER_CONTACTS.email}`} className={linkCls}>
                     {FOOTER_CONTACTS.email}
-                  </a>
-                </li>
-                <li>
-                  <a href={`tel:${FOOTER_CONTACTS.phone.replace(/\s/g, "")}`} className={linkCls}>
-                    {FOOTER_CONTACTS.phone}
                   </a>
                 </li>
                 <li className="pt-2">

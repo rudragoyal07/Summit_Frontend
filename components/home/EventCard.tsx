@@ -4,6 +4,7 @@ import { ROUTES } from "@/lib/routes";
 import type { Event } from "@/data/events";
 
 export default function EventCard({ event }: { event: Event }) {
+  const comingSoon = event.status === "Live Soon";
   return (
     <Link
       href={ROUTES.event(event.slug)}
@@ -17,7 +18,7 @@ export default function EventCard({ event }: { event: Event }) {
           width={900}
           height={694}
           sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
-          className="pointer-events-none absolute -top-[48%] h-[204%] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col justify-between gap-4 p-4 xl:px-6 xl:pb-6 xl:pt-5">
@@ -26,11 +27,17 @@ export default function EventCard({ event }: { event: Event }) {
         </h3>
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 whitespace-nowrap font-satoshi text-[13px] text-[#b2c7ff]/90 xl:gap-2.5 xl:text-[14px]">
-            <Image src="/images/home/event-registered-avatars.svg" alt="" unoptimized width={62} height={26} className="w-10 xl:w-[62px]" />
-            {event.registered} registered
+            {comingSoon ? (
+              "Details revealing soon"
+            ) : (
+              <>
+                <Image src="/images/home/event-registered-avatars.svg" alt="" unoptimized width={62} height={26} className="w-10 xl:w-[62px]" />
+                {event.registered} registered
+              </>
+            )}
           </span>
           <span className="rounded-md bg-[#1e74ff] px-3 py-2.5 font-satoshi text-sm font-medium leading-5 text-white transition-colors group-hover:bg-[#3986ff] xl:px-5">
-            Register
+            {comingSoon ? "Coming Soon" : "Register"}
           </span>
         </div>
       </div>

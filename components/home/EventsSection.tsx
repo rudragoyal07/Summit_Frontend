@@ -9,7 +9,7 @@ import SplitText from "@/components/ui/SplitText";
 import { EVENTS } from "@/data/events";
 
 // Keep the six featured slots in the reference order, using the current catalog.
-const featured = ["startup-pitch-arena", "ideastorm", "bid-and-build", "case-quest", "b-plan-competition", "product-teardown"];
+const featured = ["ideastorm", "productathon", "case-quest", "dataforge", "mind-the-product", "coming-soon"];
 const catalog = [
   ...featured.flatMap(slug => EVENTS.filter(event => event.slug === slug)),
   ...EVENTS.filter(event => !featured.includes(event.slug)),

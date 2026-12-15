@@ -9,12 +9,13 @@ import Button from "@/components/ui/Button";
 import CtaButton from "@/components/ui/CtaButton";
 import Reveal, { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
-import { EVENTS } from "@/data/events";
 import {
+  GC_COMPETITIONS,
   GC_HOW_IT_WORKS,
   GC_METRICS,
   GC_OVERVIEW,
   GC_POINTS_MATRIX,
+  GC_POINTS_NOTE,
   GC_RULES,
 } from "@/data/generalChampionship";
 import { ACCOMMODATION_NOTE, SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
@@ -113,7 +114,7 @@ export default function GeneralChampionshipContent() {
               <SplitText text="Points & Standings" />
             </h2>
             <p className="mt-3 font-rubik text-[15px] leading-[1.65] text-white/60">
-              Points are awarded per competition tier and tallied across the summit to determine the overall champion contingent.
+              {GC_POINTS_NOTE}
             </p>
           </div>
 
@@ -153,10 +154,10 @@ export default function GeneralChampionshipContent() {
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-x-14 md:grid-cols-2">
-            {EVENTS.map((ev, i) => (
-              <Reveal key={ev.slug} delay={i * 0.03} y={12} blur={false}>
+            {GC_COMPETITIONS.map((ev, i) => (
+              <Reveal key={ev.title} delay={i * 0.03} y={12} blur={false}>
                 <Link
-                  href={ROUTES.event(ev.slug)}
+                  href={ev.href}
                   className="group flex items-baseline justify-between gap-4 border-b border-white/[0.08] py-5 transition-colors hover:border-[#b3c7ff]/45"
                 >
                   <div>
@@ -164,7 +165,7 @@ export default function GeneralChampionshipContent() {
                       {ev.title}
                     </h3>
                     <p className="mt-1 font-geist-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
-                      {ev.track} · {ev.prizePool}
+                      {ev.category}
                     </p>
                   </div>
                   <ArrowUpRight className="size-4 shrink-0 text-white/35 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#b3c7ff]" />
