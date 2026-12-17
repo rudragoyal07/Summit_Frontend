@@ -76,7 +76,8 @@
       animation-timeline: --shot;
     }
     .concert > div::after {
-      background-image: url("/images/home/entertainment/dj-night.jpg");
+      background-image: url("/images/home/entertainment/mj5.jpeg");
+       background-position: center 15%; 
       animation-name: lights;
     }
     @media (max-aspect-ratio: 1/1) {

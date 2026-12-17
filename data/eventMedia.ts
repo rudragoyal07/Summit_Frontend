@@ -3,7 +3,7 @@
 //   banner    → banner at the top of the event's own page (/events/<slug>)
 // Paths are relative to public/ (e.g. "/cs.png" = public/cs.png).
 
-export const COMING_SOON_IMAGE = "/cs.png";
+export const COMING_SOON_IMAGE = "/workshop-brain.webp";
 
 export interface EventMedia {
   cardImage: string;
