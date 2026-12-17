@@ -167,7 +167,7 @@ export default function Hero() {
             >
               <motion.p
                 className="w-full text-center font-cinzel text-[22px] font-normal leading-[normal] tracking-[0.08em] text-white drop-shadow-[0_4px_20px_rgba(0,7,24,0.9)] sm:text-[32px] lg:text-[42px]"
-                {...enter(0.36, { y: 14, filter: "blur(8px)" })}
+                {...enter(0.36, { y: 14 })}
               >
                 Reifying Future Citadels
               </motion.p>

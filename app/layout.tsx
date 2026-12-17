@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { fontVariables } from "@/lib/fonts";
 import CursorRipples from "@/components/layout/CursorRipples";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import AnalyticsTracker from "@/components/layout/AnalyticsTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={fontVariables}>
       <body className="bg-[#000718] font-satoshi text-white antialiased">
         <SmoothScroll />
+        <AnalyticsTracker />
         <CursorRipples />
         {children}
       </body>
