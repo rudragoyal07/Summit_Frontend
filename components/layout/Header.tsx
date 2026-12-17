@@ -29,10 +29,13 @@ export default function Header() {
       href,
       element: document.getElementById(href.slice(2)),
     })) : [];
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      if (pathname === "/") {
-        const marker = window.innerHeight * .35;
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const nextScrolled = window.scrollY > 24;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (pathname === "/" && window.innerWidth >= 1120) {
+        const marker = window.innerHeight * 0.35;
         let active: string = ROUTES.events;
         for (const { element, href } of sections) {
           if (!element) continue;
@@ -41,13 +44,17 @@ export default function Header() {
           active = bottom > marker ? href : "";
           break;
         }
-        setSection(active);
+        setSection((prev) => (prev === active ? prev : active));
       }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -156,7 +163,7 @@ export default function Header() {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: progressScale }}
-          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[1.5px] origin-left bg-gradient-to-r from-[#1e74ff]/80 via-[#b3c7ff] to-[#1e74ff]/80"
+          className="pointer-events-none absolute inset-x-0 bottom-[-1px] hidden h-[1.5px] origin-left bg-gradient-to-r from-[#1e74ff]/80 via-[#b3c7ff] to-[#1e74ff]/80 md:block"
         />
       )}
 

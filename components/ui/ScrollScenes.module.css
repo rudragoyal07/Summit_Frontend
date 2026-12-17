@@ -1,4 +1,4 @@
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   @supports (animation-timeline: view()) {
     /* The type resolves first. Separate translate/scale keep Framer hover transforms intact. */
     .chapters h2 {
@@ -9,7 +9,6 @@
     }
     .chapters section > ul > li,
     .chapters :is(:global(#events), :global(#entertainment)) li,
-    .chapters :global(#testimonials) figure,
     .chapters :global(#faqs) > div > div:last-child > div {
       animation: row linear both;
       animation-timeline: view();

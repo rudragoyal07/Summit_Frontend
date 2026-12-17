@@ -13,10 +13,13 @@ export interface MarqueeProps {
   pauseOnHover?: boolean;
   /** Allow hover on the repeated copy when the items contain no focusable controls. */
   allowDuplicateHover?: boolean;
+  /** Cross-axis alignment for loop tracks. Use "stretch" for equal-height cards. Default "center". */
+  align?: "center" | "stretch";
   className?: string;
 }
 
-export default function Marquee({ children, speed = 30, direction = "left", pauseOnHover = true, allowDuplicateHover = false, className }: MarqueeProps) {
+export default function Marquee({ children, speed = 30, direction = "left", pauseOnHover = true, allowDuplicateHover = false, align = "center", className }: MarqueeProps) {
+  const trackAlign = align === "stretch" ? "items-stretch" : "items-center";
   const style = { "--marquee-duration": `${speed}s` } as CSSProperties;
   return (
     <div className={cn("group/marquee relative flex w-full overflow-hidden", className)}>
@@ -28,8 +31,8 @@ export default function Marquee({ children, speed = 30, direction = "left", paus
           pauseOnHover && "group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]",
         )}
       >
-        <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center" aria-hidden="true" inert={!allowDuplicateHover}>
+        <div className={cn("flex shrink-0", trackAlign)}>{children}</div>
+        <div className={cn("flex shrink-0", trackAlign)} aria-hidden="true" inert={!allowDuplicateHover}>
           {children}
         </div>
       </div>

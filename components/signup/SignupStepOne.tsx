@@ -8,6 +8,7 @@ import { digitsOnly, type SignupStepFieldsProps } from "@/lib/signupValidation";
 
 export interface SignupStepOneProps extends SignupStepFieldsProps {
   otpSent: boolean;
+  otpCooldown?: number;
   otpVerified: boolean;
   sendingOtp?: boolean;
   verifyingOtp?: boolean;
@@ -50,6 +51,7 @@ export default function SignupStepOne({
   errors,
   setField,
   otpSent,
+  otpCooldown = 0,
   otpVerified,
   sendingOtp = false,
   verifyingOtp = false,
@@ -85,9 +87,17 @@ export default function SignupStepOne({
         error={errors.email}
         rightSlot={
           <FieldAction
-            label={sendingOtp ? "Sending..." : otpSent ? SIGNUP_COPY.resendOtp : SIGNUP_COPY.sendOtp}
+            label={
+              sendingOtp
+                ? "Sending..."
+                : otpCooldown > 0
+                  ? `Resend (${otpCooldown}s)`
+                  : otpSent
+                    ? SIGNUP_COPY.resendOtp
+                    : SIGNUP_COPY.sendOtp
+            }
             ariaLabel={otpSent ? "Resend verification code" : "Send verification code"}
-            disabled={sendingOtp}
+            disabled={sendingOtp || otpCooldown > 0}
             onClick={onSendOtp}
           />
         }

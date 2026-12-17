@@ -1,4 +1,4 @@
-// Lenis smooth inertia scroll provider — silky luxury scroll feel, auto-disabled under prefers-reduced-motion.
+// Lenis smooth inertia scroll provider — desktop fine-pointer only; mobile uses native hardware-accelerated touch scrolling.
 "use client";
 
 import { useEffect } from "react";
@@ -10,12 +10,13 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (reduce) return;
+    const isDesktopPointer = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
+    if (!isDesktopPointer) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     let rafId = 0;

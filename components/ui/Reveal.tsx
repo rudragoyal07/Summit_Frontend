@@ -1,4 +1,4 @@
-// Scroll-in reveal: content rises a little, un-blurs and fades in once, with a soft expo-out ease. Static under reduced motion.
+// Scroll-in reveal: GPU-composited opacity + transform rise (no expensive blur filter) for locked 60fps mobile & desktop scrolling.
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
@@ -9,30 +9,27 @@ export interface RevealProps {
   className?: string;
   /** Seconds before the reveal starts (use index × 0.08 for staggered grids). */
   delay?: number;
-  /** Starting vertical offset in px. Default 28. */
+  /** Starting vertical offset in px. Default 22. */
   y?: number;
-  /** Start blurred (default true). Turn off for very large blocks. */
+  /** Retained for API compatibility; blur is disabled to prevent mobile GPU jank. */
   blur?: boolean;
-  /** Fraction of the element that must be visible before it plays. Default 0.2. */
+  /** Fraction of the element that must be visible before it plays. Default 0.15. */
   amount?: number;
   /** Element to render. Default "div". */
   as?: "div" | "li" | "section" | "article" | "figure";
 }
 
-/** House easing: fast start, long silky settle. */
+/** House easing: fast start, smooth settle. */
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
-export default function Reveal({ children, className, delay = 0, y = 28, blur = true, amount = 0.2, as = "div" }: RevealProps) {
+export default function Reveal({ children, className, delay = 0, y = 22, amount = 0.15, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
   const variants: Variants = {
-    hidden: { opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" },
+    hidden: { opacity: 0, y },
     shown: {
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
-      // Drop the filter afterwards: keeps text crisp and avoids extra compositing layers.
-      transitionEnd: { filter: "none" },
-      transition: { duration: 1, ease: EASE_OUT_EXPO, delay },
+      transition: { duration: 0.65, ease: EASE_OUT_EXPO, delay },
     },
   };
   const Tag = motion[as];

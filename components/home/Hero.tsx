@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { type CSSProperties, useRef } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import CitadelIntro from "./CitadelIntro";
 import CitadelLights from "./CitadelLights";
 import HeroTraveler from "./HeroTraveler";
@@ -31,7 +31,11 @@ export default function Hero() {
     const h = sectionRef.current?.offsetHeight ?? 1;
     return Math.min(Math.max(y / h, 0), 1);
   });
-  const still = reduce === true;
+  const [isMobileOrTouch, setIsMobileOrTouch] = useState(false);
+  useEffect(() => {
+    setIsMobileOrTouch(window.matchMedia("(pointer: coarse), (max-width: 1023px)").matches);
+  }, []);
+  const still = reduce === true || isMobileOrTouch;
 
   const artY = useTransform(p, [0, 1], ["0%", still ? "0%" : "18%"]);
   const artScale = useTransform(p, [0, .42, 1], still ? [1, 1, 1] : [1, 1.75, 2.12]);
@@ -50,7 +54,7 @@ export default function Hero() {
   // Match the server on the first render, then show the final frame immediately for reduced motion.
   const enter = (delay: number, from: Record<string, number | string>) => ({
     initial: { opacity: 0, ...from },
-    animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } },
+    animate: { opacity: 1, y: 0, scale: 1 },
     transition: still ? { duration: 0 } : { duration: 1.35, ease: EASE_OUT_EXPO, delay },
   });
 
@@ -136,7 +140,7 @@ export default function Hero() {
             >
               <motion.h1
                 className="relative aspect-[761/180.814] w-full drop-shadow-[0_10px_38px_rgba(0,7,24,0.85)]"
-                {...enter(0.14, { scale: 1.06, filter: "blur(14px)" })}
+                {...enter(0.14, { scale: 1.04 })}
               >
                 <span className="sr-only">E-Summit&apos;27</span>
                 <span aria-hidden="true" className={styles.signal}>

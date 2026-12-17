@@ -40,6 +40,7 @@ export default function SignupContent() {
   const [errors, setErrors] = useState<SignupErrors>({});
   const [formError, setFormError] = useState("");
   const [otpSent, setOtpSent] = useState(false);
+  const [otpCooldown, setOtpCooldown] = useState(0);
   const [otpNotice, setOtpNotice] = useState("");
   const [otpVerified, setOtpVerified] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);
@@ -61,12 +62,19 @@ export default function SignupContent() {
     }
   }, []);
 
+  useEffect(() => {
+    if (otpCooldown <= 0) return;
+    const t = window.setTimeout(() => setOtpCooldown((c) => Math.max(0, c - 1)), 1000);
+    return () => window.clearTimeout(t);
+  }, [otpCooldown]);
+
   const setField = useCallback(<K extends SignupField>(field: K, value: SignupValues[K]) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
     setFormError("");
     if (field === "email") {
       setOtpSent(false);
+      setOtpCooldown(0);
       setOtpVerified(false);
       setOtpNotice("");
     }
@@ -104,7 +112,8 @@ export default function SignupContent() {
       return;
     }
     setOtpSent(true);
-    setOtpNotice("6-digit verification code sent to your inbox (valid for 10 minutes).");
+    setOtpCooldown(60);
+    setOtpNotice("6-digit code sent! Check your Inbox and Spam/Promotions folder (valid for 10 minutes).");
     document.getElementById(signupFieldId("otp"))?.focus();
   };
 
@@ -246,6 +255,7 @@ export default function SignupContent() {
                     errors={errors}
                     setField={setField}
                     otpSent={otpSent}
+                    otpCooldown={otpCooldown}
                     otpVerified={otpVerified}
                     sendingOtp={sendingOtp}
                     verifyingOtp={verifyingOtp}

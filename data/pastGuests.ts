@@ -41,7 +41,7 @@ export const PAST_GUESTS: PastGuest[] = [
     name: "Acharya Prashant",
     title: "Philosopher & Author",
     // Transparent cutout based on the supplied white-shirt portrait.
-    photo: "/images/home/guests/acharya-prashant.png",
+    photo: "/images/home/guests/acharya-prashant.webp",
     frame: [200, -14, 2],
   },
   {

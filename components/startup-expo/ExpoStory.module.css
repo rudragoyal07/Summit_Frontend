@@ -26,7 +26,7 @@
   .container { padding-inline: 80px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   @supports (animation-timeline: view()) {
     .launch { view-timeline-name: --flight; }
     .art {

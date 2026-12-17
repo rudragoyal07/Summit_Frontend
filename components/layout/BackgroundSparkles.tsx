@@ -36,11 +36,11 @@ export default function BackgroundSparkles({ page = "home", className }: Backgro
             animationDelay: `${-rand(i + 11) * 5}s`,
           } as CSSProperties;
           return (
-            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className={cn("absolute", d.kind === "dot" ? "sparkle-rise" : "motion-safe:animate-float")}>
+            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className={cn("absolute", i % 4 !== 0 && "hidden md:block", d.kind === "dot" ? "sparkle-rise" : "motion-safe:animate-float")}>
               {d.kind === "dot" ? (
                 <span
                   style={twinkleStyle}
-                  className={cn("block size-full rounded-full bg-[#d9e6ff] opacity-[0.83] shadow-[0px_0px_10px_2px_rgba(153,191,255,0.9)]", twinkleCls)}
+                  className={cn("block size-full rounded-full bg-[#d9e6ff] opacity-[0.83] md:shadow-[0px_0px_10px_2px_rgba(153,191,255,0.9)]", twinkleCls)}
                 />
               ) : (
                 // Star SVG has a built-in glow margin of 63.16% on each side.

@@ -1,17 +1,16 @@
-// Home "Testimonials" (Figma 410:2336): quote cards in two aligned, centred rows on desktop (4 + 3), 2 per row on tablet, a continuous auto-scrolling carousel on mobile.
+// Home "Testimonials": cleanly aligned equal-height cards on desktop/tablet (no horizontal drift) and readable equal-height marquee on mobile.
 import TestimonialCard from "@/components/home/TestimonialCard";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { testimonialColumns, type Testimonial } from "@/data/testimonials";
 
-/** Figma cards in reading order (row by row across the three Figma columns). */
+/** Cards in reading order across the columns. */
 const readingOrder: Testimonial[] = Array.from(
   { length: Math.max(...testimonialColumns.map((column) => column.length)) },
   (_, row) => testimonialColumns.flatMap((column) => (column[row] ? [column[row]] : [])),
 ).flat();
 
-/** Cards per desktop row. */
 const PER_ROW = 4;
 
 export default function TestimonialsSection() {
@@ -24,25 +23,34 @@ export default function TestimonialsSection() {
         >
           <SplitText text="Testimonials" />
         </h2>
-        {/* Mobile: full-bleed, never-pausing marquee (~2 cards on screen). Fixed card height keeps every card aligned. */}
-        <Reveal className="-mx-[20px] mt-[32px] sm:-mx-[40px] md:hidden motion-reduce:hidden" y={20} blur={false}>
-          <Marquee speed={40} pauseOnHover={false}>
+
+        {/* Mobile (< md): full-bleed marquee with comfortable 280px cards and automatic equal-height stretch (no clipping). */}
+        <Reveal className="-mx-[20px] mt-[28px] sm:-mx-[40px] md:hidden motion-reduce:hidden" y={18}>
+          <Marquee speed={44} pauseOnHover={false} align="stretch">
             {readingOrder.map((testimonial) => (
-              <div key={testimonial.quote} className="flex h-[320px] w-[46vw] min-[390px]:h-[300px] min-[430px]:h-[280px] sm:h-[240px] min-w-[168px] max-w-[260px] shrink-0 pr-[12px]">
+              <div
+                key={testimonial.quote}
+                className="flex w-[280px] shrink-0 pr-[14px] sm:w-[316px]"
+              >
                 <TestimonialCard testimonial={testimonial} compact className="h-full" />
               </div>
             ))}
           </Marquee>
         </Reveal>
-        {/* Flex lines stretch, so every card in a row shares one top, one height and one author baseline; a short last row is centred. */}
-        <div className="mt-[32px] hidden flex-wrap justify-center gap-[16px] sm:gap-[25px] md:flex lg:mt-[44px] motion-reduce:flex">
+
+        {/* Tablet & Desktop (md+): uniform rows, identical card widths, equal height per row, centred final row. */}
+        <div className="mt-[32px] hidden flex-wrap items-stretch justify-center gap-[20px] lg:mt-[44px] xl:gap-[24px] md:flex motion-reduce:flex">
           {readingOrder.map((testimonial, i) => (
-            <TestimonialCard
+            <div
               key={testimonial.quote}
-              testimonial={testimonial}
-              delay={(i % PER_ROW) * 0.09 + Math.floor(i / PER_ROW) * 0.12}
-              className="md:w-[calc((100%-25px)/2)] xl:w-[calc((100%-75px)/4)]"
-            />
+              className="flex md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-72px)/4)]"
+            >
+              <TestimonialCard
+                testimonial={testimonial}
+                delay={(i % PER_ROW) * 0.06 + Math.floor(i / PER_ROW) * 0.08}
+                className="h-full"
+              />
+            </div>
           ))}
         </div>
       </div>

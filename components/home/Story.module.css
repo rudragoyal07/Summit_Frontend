@@ -25,7 +25,7 @@
 .story :global(#scale) dt { color: #dbe5ff; }
 .concert { display: none; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   @supports (animation-timeline: view()) {
     /* Both full-screen shots follow the outer section while the lens stays pinned. */
     .story :global(#scale), .concert {
@@ -122,10 +122,8 @@
     .story :global(#testimonials) { --scene-art: url("/images/home/hero-clouds.webp"); }
     .story :global(#faqs) { --scene-art: url("/images/home/hero-citadel-horizon.jpg"); }
 
-    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n+1),
-    .story :global(#testimonials) figure:nth-child(odd) { --side: -5vw; }
-    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n),
-    .story :global(#testimonials) figure:nth-child(even) { --side: 5vw; }
+    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n+1) { --side: -5vw; }
+    .story :is(:global(#events), :global(#entertainment)) li:nth-child(3n) { --side: 5vw; }
     .story :global(#speakers) > div:first-child > div {
       animation: portraits linear both;
       animation-timeline: view();
@@ -133,8 +131,7 @@
     }
     .story > section:first-child > div,
     .story :global(#speakers) > div:last-child,
-    .story :global(#home-workshops-track),
-    .story :global(#testimonials) > div > div:first-of-type {
+    .story :global(#home-workshops-track) {
       animation: widescreen linear both;
       animation-timeline: view();
     }
@@ -227,7 +224,7 @@
   mask-image: linear-gradient(transparent 5%, #000 52%, #000 76%, transparent 100%);
   opacity: .42;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
   .story :global(#testimonials)::after { animation: cloud-bank 23s ease-in-out infinite alternate; }
 }
 @keyframes cloud-bank {

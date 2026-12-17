@@ -27,12 +27,18 @@ export default function LoginContent() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  // Pass the delegate picked before being asked to sign in (`/login?pass=premium`); checkout resumes after login.
+  // Pass the delegate picked before being asked to sign in (`/login?pass=premium`) or target page (`/login?next=/passes`).
   const [pendingPass, setPendingPass] = useState<CheckoutPass | null>(null);
+  const [nextPath, setNextPath] = useState<string | null>(null);
   const [redirectingToPayment, setRedirectingToPayment] = useState(false);
 
   useEffect(() => {
-    setPendingPass(getCheckoutPass(new URLSearchParams(window.location.search).get("pass")));
+    const params = new URLSearchParams(window.location.search);
+    setPendingPass(getCheckoutPass(params.get("pass")));
+    const rawNext = params.get("next");
+    if (rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
+      setNextPath(rawNext);
+    }
   }, []);
 
   // Forgot-password OTP modal state
@@ -84,7 +90,7 @@ export default function LoginContent() {
       router.push(ROUTES.passes);
       return;
     }
-    router.push(ROUTES.dashboard);
+    router.push(nextPath ?? ROUTES.dashboard);
   };
 
   const handleSendResetOtp = async (e: FormEvent) => {
@@ -166,7 +172,7 @@ export default function LoginContent() {
 
         <div className="lg:col-span-6">
           <div className="rounded-[6px] border border-white/[0.14] bg-[rgba(5,10,31,0.82)] p-7 backdrop-blur-xl sm:p-9">
-            {pendingPass && (
+            {pendingPass ? (
               <div className="mb-5 flex items-center justify-between gap-3 rounded-[4px] border border-[#b3c7ff]/30 bg-[#1e74ff]/15 px-3.5 py-2.5">
                 <div className="min-w-0">
                   <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.14em] text-[#b3c7ff]">Login required to get your pass</p>
@@ -178,12 +184,21 @@ export default function LoginContent() {
                   Change
                 </Link>
               </div>
-            )}
+            ) : nextPath === ROUTES.passes ? (
+              <div className="mb-5 rounded-[4px] border border-[#b3c7ff]/30 bg-[#1e74ff]/15 px-3.5 py-2.5">
+                <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.14em] text-[#b3c7ff]">Login required</p>
+                <p className="mt-0.5 font-satoshi text-[14.5px] font-semibold text-white">
+                  Sign in to view E-Summit&apos;27 Passes &amp; Pricing
+                </p>
+              </div>
+            ) : null}
             <h2 className="font-satoshi text-[24px] font-bold text-white">Delegate Login</h2>
             <p className="mt-1 font-rubik text-[14px] text-white/60">
               {pendingPass
                 ? "Sign in with your registered email or E-Summit ID. You'll go straight to secure payment."
-                : "Sign in with your registered email address or E-Summit ID."}
+                : nextPath === ROUTES.passes
+                  ? "Sign in with your registered email or E-Summit ID to unlock passes."
+                  : "Sign in with your registered email address or E-Summit ID."}
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
@@ -254,7 +269,9 @@ export default function LoginContent() {
                     ? "Signing in..."
                     : pendingPass
                       ? "Sign in & continue to payment"
-                      : "Enter Attendee Portal"}
+                      : nextPath === ROUTES.passes
+                        ? "Sign in & view passes"
+                        : "Enter Attendee Portal"}
                 <ArrowRight className="size-4" />
               </button>
             </form>
@@ -262,7 +279,7 @@ export default function LoginContent() {
             <p className="mt-6 text-center font-rubik text-[14px] text-white/60">
               New to E-Summit&apos;27?{" "}
               <Link
-                href={pendingPass ? `${ROUTES.signup}?pass=${pendingPass.id}` : ROUTES.signup}
+                href={pendingPass ? `${ROUTES.signup}?pass=${pendingPass.id}` : nextPath ? `${ROUTES.signup}?next=${encodeURIComponent(nextPath)}` : ROUTES.signup}
                 className="font-medium text-[#b3c7ff] hover:underline"
               >
                 Create an account

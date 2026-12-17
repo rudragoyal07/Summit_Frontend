@@ -43,7 +43,7 @@ export const PAST_ENTERTAINMENT: EntertainmentAct[] = [
     name: "MJ5",
     category: "Live Stage Show",
     caption: "High-voltage moonwalk choreography and synchronized stage performance.",
-    image: "/images/home/entertainment/sec.png",
+    image: "/images/home/entertainment/sec.webp",
   },
   {
     id: "drone-show",
