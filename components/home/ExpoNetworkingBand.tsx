@@ -110,10 +110,10 @@ export default function ExpoNetworkingBand() {
             const motionProps = reduce
               ? {}
               : {
-                  initial: { opacity: 0, y: 26 },
+                  initial: { opacity: 0, y: 16 },
                   whileInView: { opacity: 1, y: 0 },
-                  viewport: { once: true, amount: 0.22 },
-                  transition: { duration: 0.75, delay: i * 0.07, ease: EASE_OUT_EXPO },
+                  viewport: { once: true, amount: 0.08 },
+                  transition: { duration: 0.45, delay: i * 0.04, ease: EASE_OUT_EXPO },
                 };
 
             if (item.href) {

@@ -47,10 +47,10 @@ export default function EntertainmentSection() {
             return (
               <motion.li
                 key={act.id}
-                initial={reduce ? false : { opacity: 0, y: 28 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, delay: reduce ? 0 : (i % 3) * 0.08, ease: EASE_OUT_EXPO }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.45, delay: reduce ? 0 : (i % 3) * 0.04, ease: EASE_OUT_EXPO }}
                 onMouseEnter={() => setHoveredId(act.id)}
                 className={cn(
                   "group relative aspect-[4/3] overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#060d24] transition-[opacity,border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
@@ -58,13 +58,7 @@ export default function EntertainmentSection() {
                 )}
               >
                 {/* Full-bleed stage photography with subtle zoom settle */}
-                <motion.div
-                  initial={reduce ? false : { scale: 1.07 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 1.1, delay: reduce ? 0 : (i % 3) * 0.08, ease: EASE_OUT_EXPO }}
-                  className="absolute inset-0"
-                >
+                <div className="absolute inset-0">
                   <Image
                     src={act.image}
                     alt={`${act.name} — ${act.category}`}
@@ -72,7 +66,7 @@ export default function EntertainmentSection() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
-                </motion.div>
+                </div>
 
                 {/* Clean bottom atmospheric vignette for razor-sharp typography */}
                 <div

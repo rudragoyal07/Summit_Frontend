@@ -45,7 +45,7 @@
   filter: drop-shadow(0 0 5px #78adff);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   /* Fade the whole moving scene together so highlights never cross the edges. */
 .expo {
   mask-image:

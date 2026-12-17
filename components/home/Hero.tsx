@@ -42,14 +42,14 @@ export default function Hero() {
   const nearScale = useTransform(p, [0, .44], [1, still ? 1 : 1.5]);
   const nearOpacity = useTransform(p, [.08, .42], [1, still ? 1 : 0]);
   const skyScale = useTransform(p, [0, .6], [1, still ? 1 : 1.24]);
-  const nightY = useTransform(p, [0, 1], ["100%", "10%"]);
+  const nightY = useTransform(p, [0, 1], still ? ["100%", "100%"] : ["100%", "10%"]);
   const titleY = useTransform(p, [0, 1], [0, still ? 0 : -170]);
   const titleScale = useTransform(p, [0, 0.7], [1, still ? 1 : 1.36]);
   const taglineY = useTransform(p, [0, 1], [0, still ? 0 : -125]);
   const countdownY = useTransform(p, [0, 1], [0, still ? 0 : -70]);
-  const titleOpacity = useTransform(p, [0.06, 0.54], [1, 0]);
-  const taglineOpacity = useTransform(p, [0.09, 0.5], [1, 0]);
-  const countdownOpacity = useTransform(p, [0.13, 0.46], [1, 0]);
+  const titleOpacity = useTransform(p, [0.06, 0.54], still ? [1, 1] : [1, 0]);
+  const taglineOpacity = useTransform(p, [0.09, 0.5], still ? [1, 1] : [1, 0]);
+  const countdownOpacity = useTransform(p, [0.13, 0.46], still ? [1, 1] : [1, 0]);
 
   // Match the server on the first render, then show the final frame immediately for reduced motion.
   const enter = (delay: number, from: Record<string, number | string>) => ({
@@ -64,7 +64,7 @@ export default function Hero() {
         {/* Bespoke architectural citadel backdrop with parallax depth */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 origin-[50%_70%] will-change-transform"
+          className="pointer-events-none absolute inset-0 origin-[50%_70%] lg:will-change-transform"
           style={{ y: artY, scale: artScale }}
         >
           <motion.div
@@ -86,7 +86,7 @@ export default function Hero() {
               />
             ))}
             <div className={styles.afterglow} />
-            <CitadelLights />
+            <div className="hidden lg:block"><CitadelLights /></div>
           </motion.div>
         </motion.div>
 
@@ -102,7 +102,7 @@ export default function Hero() {
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[155%] will-change-transform"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[155%] lg:will-change-transform"
           style={{ y: nightY, backgroundImage: NIGHT_RISE }}
         />
         <div
@@ -135,7 +135,7 @@ export default function Hero() {
         <div className="relative z-10 flex w-full max-w-[761px] flex-col items-center">
           <div className="relative flex w-full flex-col items-center gap-[10px] sm:gap-[14px]">
             <motion.div
-              className="relative w-full will-change-transform"
+              className="relative w-full lg:will-change-transform"
               style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}
             >
               <motion.h1
@@ -161,7 +161,7 @@ export default function Hero() {
             </motion.div>
 
             <motion.div
-              className="flex w-full flex-col items-center gap-3 will-change-transform"
+              className="flex w-full flex-col items-center gap-3 lg:will-change-transform"
               data-hero-copy=""
               style={{ y: taglineY, opacity: taglineOpacity }}
             >
@@ -181,7 +181,7 @@ export default function Hero() {
           </div>
 
           <motion.div
-            className="flex w-full flex-col items-center will-change-transform"
+            className="flex w-full flex-col items-center lg:will-change-transform"
             data-hero-copy=""
             style={{ y: countdownY, opacity: countdownOpacity }}
           >
@@ -200,7 +200,7 @@ export default function Hero() {
                 variant="outline"
                 size="md"
                 href={ROUTES.events}
-                className="h-[48px] min-w-[164px] bg-[#000718]/35 backdrop-blur-[10px]"
+                className="h-[48px] min-w-[164px] bg-[#000718]/70 lg:bg-[#000718]/35 lg:backdrop-blur-[10px]"
               >
                 Events
               </Button>

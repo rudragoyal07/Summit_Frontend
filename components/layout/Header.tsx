@@ -12,6 +12,18 @@ import { cn } from "@/lib/cn";
 import { getStoredSession } from "@/lib/api";
 import { isNavActive, NAV_LINKS, ROUTES } from "@/lib/routes";
 
+function DesktopReadingProgress() {
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.001 });
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX: progressScale }}
+      className="pointer-events-none absolute inset-x-0 bottom-[-1px] hidden h-[1.5px] origin-left bg-gradient-to-r from-[#1e74ff]/80 via-[#b3c7ff] to-[#1e74ff]/80 lg:block"
+    />
+  );
+}
+
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const reduce = useReducedMotion();
@@ -19,10 +31,16 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState<string>(ROUTES.events);
   const [loggedIn, setLoggedIn] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const isAuthPage = pathname.startsWith("/signup") || pathname.startsWith("/login");
 
-  const { scrollYProgress } = useScroll();
-  const progressScale = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.001 });
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const sections = pathname === "/" ? [ROUTES.workshops, ROUTES.speakers].map(href => ({
@@ -67,7 +85,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 w-full transition-[border-color,padding] duration-300 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[#000718]/[.86] before:backdrop-blur-xl before:transition-opacity before:duration-300",
+        "fixed inset-x-0 top-0 z-50 w-full transition-[border-color,padding] duration-300 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[#000718]/[0.96] before:transition-opacity before:duration-300 lg:before:bg-[#000718]/[.86] lg:before:backdrop-blur-xl",
         scrolled
           ? "border-b border-white/[0.08] py-3 before:opacity-100"
           : "border-b border-transparent py-5 before:opacity-0 xl:py-6",
@@ -133,7 +151,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((o) => !o)}
-          className="relative z-[60] flex size-[42px] items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.04] backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] min-[1120px]:hidden"
+          className="relative z-[60] flex size-[42px] items-center justify-center rounded-[4px] border border-white/15 bg-[#0a132c]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] min-[1120px]:hidden"
         >
           <span className="relative block h-[14px] w-[20px]" aria-hidden="true">
             <span
@@ -159,13 +177,7 @@ export default function Header() {
       </div>
 
       {/* Subtle spring-smoothed reading progress hairline when scrolled */}
-      {!reduce && scrolled && (
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleX: progressScale }}
-          className="pointer-events-none absolute inset-x-0 bottom-[-1px] hidden h-[1.5px] origin-left bg-gradient-to-r from-[#1e74ff]/80 via-[#b3c7ff] to-[#1e74ff]/80 md:block"
-        />
-      )}
+      {!reduce && scrolled && isDesktop && <DesktopReadingProgress />}
 
       <MobileMenu section={section} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
     </header>

@@ -43,7 +43,7 @@ export default function EventsSection() {
           <h2 id="events-heading" className="font-satoshi text-[36px] font-bold leading-[1.1] text-white sm:text-[48px] lg:text-[56px]">
             <SplitText text="Events" />
           </h2>
-          <label className="flex items-center gap-3 rounded border border-white/[.16] bg-white/[.06] px-3 py-3.5 text-[#b3c7ff] backdrop-blur-md transition-colors focus-within:border-[#b3c7ff] sm:w-[320px] lg:w-[380px]">
+          <label className="flex items-center gap-3 rounded border border-white/[.16] bg-[#0a1430]/90 px-3 py-3.5 text-[#b3c7ff] lg:bg-white/[.06] lg:backdrop-blur-md transition-colors focus-within:border-[#b3c7ff] sm:w-[320px] lg:w-[380px]">
             <Search className="size-[18px]" aria-hidden="true" />
             <input
               type="search"
@@ -63,7 +63,6 @@ export default function EventsSection() {
             {visible.map((event, i) => (
               <motion.li
                 key={event.slug}
-                layout={!reduce}
                 initial={reduce ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -12, transition: { duration: 0.2 } }}

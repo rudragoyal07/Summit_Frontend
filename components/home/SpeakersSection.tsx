@@ -63,7 +63,7 @@ export default function SpeakersSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#040a24] via-[#040a24]/75 to-transparent"
                 />
-                <div className="absolute inset-x-2 bottom-2.5 flex min-h-[54px] flex-col items-center justify-center rounded-[6px] border border-[#b2c7ff]/45 bg-[#030015]/60 px-2 py-2 text-center backdrop-blur-md">
+                <div className="absolute inset-x-2 bottom-2.5 flex min-h-[54px] flex-col items-center justify-center rounded-[6px] border border-[#b2c7ff]/45 bg-[#04081d]/90 px-2 py-2 text-center">
                   <p className="font-cinzel text-[13px] font-bold leading-tight text-white sm:text-[15px]">
                     {speaker.name}
                   </p>

@@ -12,7 +12,7 @@ export default function CountdownUnit({ value, label }: CountdownUnitProps) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative flex w-[88px] shrink-0 flex-col items-center justify-center gap-[4px] overflow-hidden rounded-[6px] border border-white/[0.16] bg-[rgba(4,10,30,0.68)] pb-[12px] pt-[14px] backdrop-blur-[10px] sm:w-[104px]">
+    <div className="relative flex w-[88px] shrink-0 flex-col items-center justify-center gap-[4px] overflow-hidden rounded-[6px] border border-white/[0.16] bg-[rgba(4,10,30,0.88)] pb-[12px] pt-[14px] lg:bg-[rgba(4,10,30,0.68)] lg:backdrop-blur-[10px] sm:w-[104px]">
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[44%] h-px bg-white/[0.06]" />
 
       <div className="relative h-[44px] overflow-hidden sm:h-[52px]">

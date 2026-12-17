@@ -1,5 +1,5 @@
 /* Let the foreground pass the camera before releasing the skyline to the page. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 740px) and (min-width: 360px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) and (min-height: 740px) {
   .shot::after { content: ""; display: block; height: 62svh; }
   .shot .stage { position: sticky; top: 0; }
 }
@@ -90,7 +90,7 @@
 @media (max-width: 480px) and (max-height: 820px) {
   .moon { top: 88px; width: 25px; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   .moon::before { animation: moonlight 6s ease-in-out infinite alternate; }
 }
 @keyframes moonlight {
@@ -216,7 +216,7 @@
   .stage a { min-width: 44%; padding-inline: 12px; }
   .foreground { --traveler-height: min(20vw, 76px); }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine) {
   .signal { animation: signal-dip 5s ease-in-out infinite; }
   .tip { animation: tip-flare 5s ease-in-out infinite; }
   .traveler {

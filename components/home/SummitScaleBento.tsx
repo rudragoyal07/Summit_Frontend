@@ -25,8 +25,8 @@ export default function SummitScaleBento() {
             aria-hidden="true"
             initial={reduce ? false : { scaleX: 0, opacity: 0 }}
             whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
             className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#b3c7ff]/35 to-transparent"
           />
 
@@ -34,21 +34,21 @@ export default function SummitScaleBento() {
             {METRICS.map((m, i) => (
               <motion.div
                 key={m.label}
-                initial={reduce ? false : { opacity: 0, y: 24 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{ duration: 0.85, delay: reduce ? 0 : i * 0.08, ease: EASE_OUT_EXPO }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: reduce ? 0 : i * 0.04, ease: EASE_OUT_EXPO }}
                 whileHover={reduce ? undefined : { y: -4 }}
                 className="group relative flex flex-col items-center justify-center px-1 text-center sm:px-2 lg:border-r lg:border-white/[0.08] lg:last:border-r-0"
               >
                 <dd className="font-satoshi text-[clamp(26px,8vw,38px)] font-bold leading-none tracking-[-0.03em] text-white sm:text-[clamp(34px,5.25vw,48px)] lg:text-[clamp(36px,3.65vw,56px)]">
-                  <AnimatedCounter value={m.value} prefix={m.prefix} suffix={m.suffix} duration={1.65} delay={i * 0.12} />
+                  <AnimatedCounter value={m.value} prefix={m.prefix} suffix={m.suffix} duration={1.1} delay={i * 0.06} />
                 </dd>
                 <motion.span
                   aria-hidden="true"
                   initial={reduce ? false : { scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, amount: 0.4 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.7, delay: reduce ? 0 : 0.25 + i * 0.08, ease: EASE_OUT_EXPO }}
                   className="mt-3.5 h-[1.5px] w-7 origin-center bg-[#5b7cff]/60 transition-all duration-300 group-hover:w-12 group-hover:bg-[#b3c7ff]"
                 />
@@ -64,8 +64,8 @@ export default function SummitScaleBento() {
             aria-hidden="true"
             initial={reduce ? false : { scaleX: 0, opacity: 0 }}
             whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.1, delay: 0.15, ease: EASE_OUT_EXPO }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT_EXPO }}
             className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#b3c7ff]/35 to-transparent"
           />
         </div>
