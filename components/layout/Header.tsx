@@ -79,8 +79,15 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    setLoggedIn(Boolean(getStoredSession()));
-  }, [pathname]);
+    const syncSession = () => setLoggedIn(Boolean(getStoredSession()));
+    syncSession();
+    window.addEventListener("storage", syncSession);
+    window.addEventListener("focus", syncSession);
+    return () => {
+      window.removeEventListener("storage", syncSession);
+      window.removeEventListener("focus", syncSession);
+    };
+  }, [pathname, menuOpen]);
 
   return (
     <header
@@ -179,7 +186,7 @@ export default function Header() {
       {/* Subtle spring-smoothed reading progress hairline when scrolled */}
       {!reduce && scrolled && isDesktop && <DesktopReadingProgress />}
 
-      <MobileMenu section={section} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
+      <MobileMenu section={section} open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} loggedIn={loggedIn} />
     </header>
   );
 }

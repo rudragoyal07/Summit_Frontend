@@ -16,9 +16,10 @@ export interface MobileMenuProps {
   onClose: () => void;
   pathname: string;
   section: string;
+  loggedIn: boolean;
 }
 
-export default function MobileMenu({ open, onClose, pathname, section }: MobileMenuProps) {
+export default function MobileMenu({ open, onClose, pathname, section, loggedIn }: MobileMenuProps) {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -38,7 +39,7 @@ export default function MobileMenu({ open, onClose, pathname, section }: MobileM
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#000718]/[0.98] px-6 pb-8 pt-24 backdrop-blur-2xl min-[1120px]:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#000718]/[0.98] px-6 pb-8 pt-24 min-[1120px]:hidden"
         >
           <div className="flex flex-col">
             <p className="mb-4 font-geist-mono text-[11px] uppercase tracking-[0.2em] text-[#b3c7ff]">
@@ -81,8 +82,14 @@ export default function MobileMenu({ open, onClose, pathname, section }: MobileM
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-6">
-            <Button variant="outline" size="md" href={ROUTES.login} onClick={onClose} className="h-[48px] w-full">
-              Login
+            <Button
+              variant="outline"
+              size="md"
+              href={loggedIn ? ROUTES.dashboard : ROUTES.login}
+              onClick={onClose}
+              className="h-[48px] w-full"
+            >
+              {loggedIn ? "Portal" : "Login"}
             </Button>
             <div onClick={onClose} className="w-full">
               <CtaButton href={ROUTES.passes} className="h-[48px] w-full" />
