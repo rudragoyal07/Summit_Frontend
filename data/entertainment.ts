@@ -19,10 +19,10 @@ export const PAST_ENTERTAINMENT: EntertainmentAct[] = [
   },
   {
     id: "gaurav-gupta",
-    name: "Gaurav Gupta",
+    name: "Gaurav Kapoor",
     category: "Stand-Up Comedy",
     caption: "Full-house evening of stories, crowd work, and nonstop laughter.",
-    image: "/images/home/entertainment/gaurav-gupta.jpeg",
+    image: "/images/home/entertainment/gaurav-kapoor.jpeg",
   },
   {
     id: "gurleen-pannu",
@@ -43,7 +43,7 @@ export const PAST_ENTERTAINMENT: EntertainmentAct[] = [
     name: "MJ5",
     category: "Live Stage Show",
     caption: "High-voltage moonwalk choreography and synchronized stage performance.",
-    image: "/images/home/entertainment/mj5.jpeg",
+    image: "/images/home/entertainment/sec.png",
   },
   {
     id: "drone-show",
