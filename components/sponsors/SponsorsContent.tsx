@@ -26,12 +26,14 @@ export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) 
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !organization.trim() || !email.trim()) return;
+    setSubmitError("");
     setSubmitting(true);
-    await submitPartnerInquiry({
+    const res = await submitPartnerInquiry({
       name: name.trim(),
       organization: organization.trim(),
       email: email.trim(),
@@ -40,6 +42,10 @@ export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) 
       message: message.trim(),
     });
     setSubmitting(false);
+    if (!res.ok) {
+      setSubmitError(res.error ?? "Unable to submit inquiry right now. Please try again.");
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -230,6 +236,11 @@ export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) 
                     placeholder="Tell us what you'd love to achieve with E-Summit'27 (optional)"
                     className="w-full rounded-[4px] border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                   />
+                  {submitError && (
+                    <p role="alert" className="rounded-[4px] border border-rose-400/35 bg-rose-500/10 px-3.5 py-2 font-rubik text-[13px] text-rose-200">
+                      {submitError}
+                    </p>
+                  )}
                   <button
                     type="submit"
                     disabled={submitting}

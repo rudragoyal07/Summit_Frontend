@@ -1,4 +1,4 @@
-// Signup page body: wired to lib/api.ts (OTP send/verify + registration) with preselected pass banner and link to /dashboard.
+// Signup page body: wired to live Django backend (/user/register/, /user/verify-otp/, /user/complete-registration/).
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -14,6 +14,7 @@ import SignupSuccess from "@/components/signup/SignupSuccess";
 import StepIndicator from "@/components/signup/StepIndicator";
 import { SIGNUP_COPY, SIGNUP_FIRST_FIELD, SIGNUP_INITIAL_VALUES, SIGNUP_STEPS, signupFieldId } from "@/data/signup";
 import { registerUser, sendEmailOtp, verifyEmailOtp } from "@/lib/api";
+import { getCheckoutPass } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
 import {
@@ -37,10 +38,15 @@ export default function SignupContent() {
   const [step, setStep] = useState<SignupStep>(1);
   const [values, setValues] = useState<SignupValues>(SIGNUP_INITIAL_VALUES);
   const [errors, setErrors] = useState<SignupErrors>({});
+  const [formError, setFormError] = useState("");
   const [otpSent, setOtpSent] = useState(false);
+  const [otpNotice, setOtpNotice] = useState("");
   const [otpVerified, setOtpVerified] = useState(false);
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [issuedId, setIssuedId] = useState<string | undefined>(undefined);
   const [selectedPass, setSelectedPass] = useState<string | null>(null);
   const pendingFocus = useRef<string | null>(null);
 
@@ -48,15 +54,21 @@ export default function SignupContent() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const p = params.get("pass");
+    const coupon = params.get("coupon");
     if (p) setSelectedPass(p);
+    if (coupon) {
+      setValues((prev) => ({ ...prev, referralCode: coupon.trim().toUpperCase() }));
+    }
   }, []);
 
   const setField = useCallback(<K extends SignupField>(field: K, value: SignupValues[K]) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+    setFormError("");
     if (field === "email") {
       setOtpSent(false);
       setOtpVerified(false);
+      setOtpNotice("");
     }
     if (field === "otp") setOtpVerified(false);
   }, []);
@@ -71,6 +83,7 @@ export default function SignupContent() {
   const goTo = (next: SignupStep) => {
     pendingFocus.current = SIGNUP_FIRST_FIELD[next];
     setErrors({});
+    setFormError("");
     setStep(next);
   };
 
@@ -81,25 +94,44 @@ export default function SignupContent() {
       document.getElementById(signupFieldId("email"))?.focus();
       return;
     }
-    await sendEmailOtp(values.email);
+    setSendingOtp(true);
+    setFormError("");
+    setOtpNotice("");
+    const res = await sendEmailOtp(values.email);
+    setSendingOtp(false);
+    if (!res.ok) {
+      setErrors((prev) => ({ ...prev, email: res.error ?? "Failed to send OTP. Please try again." }));
+      return;
+    }
     setOtpSent(true);
+    setOtpNotice("6-digit verification code sent to your inbox (valid for 10 minutes).");
     document.getElementById(signupFieldId("otp"))?.focus();
   };
 
-  const handleVerifyOtp = async () => {
+  const handleVerifyOtp = async (): Promise<boolean> => {
     const otpError = validateOtp(values.otp);
     if (otpError) {
       setErrors((prev) => ({ ...prev, otp: otpError }));
       document.getElementById(signupFieldId("otp"))?.focus();
-      return;
+      return false;
     }
+    setVerifyingOtp(true);
+    setFormError("");
     const res = await verifyEmailOtp(values.email, values.otp);
-    if (res.ok) setOtpVerified(true);
+    setVerifyingOtp(false);
+    if (!res.ok) {
+      setErrors((prev) => ({ ...prev, otp: res.error ?? "Invalid or expired OTP." }));
+      return false;
+    }
+    setOtpVerified(true);
+    setOtpNotice("Email verified.");
+    return true;
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || verifyingOtp) return;
+    setFormError("");
     const stepErrors = STEP_VALIDATORS[step](values);
     const invalid = Object.keys(stepErrors) as SignupField[];
     if (invalid.length > 0) {
@@ -108,7 +140,10 @@ export default function SignupContent() {
       return;
     }
     if (step === 1) {
-      setOtpVerified(true);
+      if (!otpVerified) {
+        const verified = await handleVerifyOtp();
+        if (!verified) return;
+      }
       goTo(2);
       return;
     }
@@ -118,7 +153,12 @@ export default function SignupContent() {
     }
     setSubmitting(true);
     try {
-      await registerUser({ ...values, passTier: selectedPass ?? "professional" });
+      const res = await registerUser({ ...values, passTier: selectedPass ?? undefined });
+      if (!res.ok || !res.data) {
+        setFormError(res.error ?? "Could not complete registration. Please check your details and try again.");
+        return;
+      }
+      setIssuedId(res.data.user.esummitId);
       pendingFocus.current = "signup-success-heading";
       setSubmitted(true);
     } finally {
@@ -171,7 +211,7 @@ export default function SignupContent() {
           <AnimatePresence mode="wait" initial={false}>
             {submitted ? (
               <motion.div key="success" className="w-full" {...motionProps}>
-                <SignupSuccess name={values.fullName} />
+                <SignupSuccess name={values.fullName} esummitId={issuedId} passId={selectedPass} />
                 <div className="mt-5">
                   <Link
                     href={ROUTES.dashboard}
@@ -207,6 +247,9 @@ export default function SignupContent() {
                     setField={setField}
                     otpSent={otpSent}
                     otpVerified={otpVerified}
+                    sendingOtp={sendingOtp}
+                    verifyingOtp={verifyingOtp}
+                    otpNotice={otpNotice}
                     onSendOtp={handleSendOtp}
                     onVerifyOtp={handleVerifyOtp}
                   />
@@ -214,9 +257,15 @@ export default function SignupContent() {
                 {step === 2 && <SignupStepTwo values={values} errors={errors} setField={setField} />}
                 {step === 3 && <SignupStepThree values={values} errors={errors} setField={setField} />}
 
+                {formError && (
+                  <p role="alert" className="w-full rounded-[4px] border border-rose-400/35 bg-rose-500/10 px-3.5 py-2.5 font-rubik text-[13px] text-rose-200">
+                    {formError}
+                  </p>
+                )}
+
                 {step === 1 ? (
-                  <button type="submit" className={cn(PRIMARY_BTN, "h-[44px] w-full")}>
-                    {meta.submitLabel}
+                  <button type="submit" disabled={verifyingOtp} className={cn(PRIMARY_BTN, "h-[44px] w-full")}>
+                    {verifyingOtp ? "Verifying..." : meta.submitLabel}
                   </button>
                 ) : (
                   <div className="flex w-full items-stretch gap-[12px]">
@@ -233,7 +282,7 @@ export default function SignupContent() {
                   <p className="flex w-full flex-wrap items-start justify-center gap-[6px] font-rubik text-[14px] leading-[normal]">
                     <span className="font-normal text-[rgba(255,255,255,0.6)]">{SIGNUP_COPY.loginPrompt}</span>
                     <Link
-                      href={ROUTES.login}
+                      href={getCheckoutPass(selectedPass) ? `${ROUTES.login}?pass=${selectedPass}` : ROUTES.login}
                       className="rounded-[2px] font-medium text-[#b3c7ff] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
                     >
                       {SIGNUP_COPY.loginLabel}

@@ -1,14 +1,18 @@
-// Unified backend API adapter for E-Summit'27 (ready for ecell AWS backend integration).
-// Configure NEXT_PUBLIC_API_BASE_URL in .env.local when the AWS backend endpoint is reachable.
+// Live backend API adapter for E-Summit'27 (Django API at https://api.esummit.in).
+import type { SignupValues } from "@/lib/signupValidation";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "";
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.esummit.in"
+).replace(/\/$/, "");
 
 export interface ApiResult<T> {
   ok: boolean;
   data?: T;
   error?: string;
-  offlineFallback?: boolean;
+  status?: number;
 }
+
+export type BackendRole = "student" | "professional" | "startup" | "ca";
 
 export interface AuthSession {
   token: string;
@@ -16,10 +20,23 @@ export interface AuthSession {
     id: string;
     fullName: string;
     email: string;
+    role: BackendRole;
     phone?: string;
     college?: string;
+    organization?: string;
+    startupName?: string;
+    year?: string;
+    gender?: string;
+    state?: string;
+    country?: string;
+    pincode?: string;
     city?: string;
+    referredBy?: string;
     passTier?: "standard" | "professional" | "premium" | "startup-expo" | "none";
+    planName?: string | null;
+    paymentStatus?: string;
+    paymentAmount?: number | null;
+    paymentDate?: string | null;
     accommodationBooked?: boolean;
     esummitId: string;
     registeredEvents: string[];
@@ -28,12 +45,41 @@ export interface AuthSession {
   };
 }
 
+export interface TicketOrderResult {
+  success: boolean;
+  txnid: string;
+  amount: number;
+  plan_type: string;
+  message: string;
+}
+
+export interface TicketRecord {
+  id: number;
+  plan: string;
+  quantity: number;
+  amount: number;
+  status: string;
+  created: string | null;
+}
+
 const SESSION_STORAGE_KEY = "esummit27_session";
 
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
-  if (!API_BASE_URL) {
-    return { ok: false, offlineFallback: true, error: "Backend URL not configured yet." };
+function extractErrorMessage(body: unknown, status: number): string {
+  if (typeof body === "string" && body.trim()) return body.trim();
+  if (body && typeof body === "object") {
+    const rec = body as Record<string, unknown>;
+    const candidate = rec.error || rec.error_msg || rec.message || rec.detail || rec.Faliure;
+    if (typeof candidate === "string" && candidate.trim()) {
+      if (candidate.toLowerCase() === "check the credentials") {
+        return "No account found with that email or E-Summit ID.";
+      }
+      return candidate.trim();
+    }
   }
+  return `Request failed (${status})`;
+}
+
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
   try {
     const res = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
@@ -42,13 +88,28 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<ApiResult<
         ...(init?.headers ?? {}),
       },
     });
-    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    if (!res.ok) {
-      return { ok: false, error: (body.message as string) || (body.detail as string) || `Request failed (${res.status})` };
+    const text = await res.text();
+    let body: unknown = {};
+    if (text) {
+      try {
+        body = JSON.parse(text);
+      } catch {
+        body = text;
+      }
     }
-    return { ok: true, data: body as T };
+    if (!res.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        error: extractErrorMessage(body, res.status),
+      };
+    }
+    return { ok: true, status: res.status, data: body as T };
   } catch (err) {
-    return { ok: false, offlineFallback: true, error: err instanceof Error ? err.message : "Network error" };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Unable to reach E-Summit server. Please check your connection.",
+    };
   }
 }
 
@@ -72,102 +133,344 @@ export function clearStoredSession(): void {
   window.localStorage.removeItem(SESSION_STORAGE_KEY);
 }
 
-export async function sendEmailOtp(email: string): Promise<ApiResult<{ sent: boolean }>> {
-  const res = await apiFetch<{ sent: boolean }>("/api/auth/send-otp", {
+function normalizeRole(raw?: string): BackendRole {
+  const r = (raw || "").toLowerCase();
+  if (r === "proff" || r === "professional" || r === "prof") return "professional";
+  if (r === "stp" || r === "startup" || r === "founder") return "startup";
+  if (r === "ca" || r === "cap") return "ca";
+  return "student";
+}
+
+function inferPassTier(plan?: string | null, paymentStatus?: string): AuthSession["user"]["passTier"] {
+  if ((paymentStatus || "").toLowerCase() !== "success" && !plan) return "none";
+  const p = (plan || "").toLowerCase();
+  if (p.includes("expo")) return "startup-expo";
+  if (p.includes("premium")) return "premium";
+  if (p.includes("professional")) return "professional";
+  if (p.includes("standard")) return "standard";
+  return (paymentStatus || "").toLowerCase() === "success" ? "standard" : "none";
+}
+
+function mapGenderToBackend(gender: string): string {
+  const g = gender.trim().toLowerCase();
+  if (g === "male" || g === "m") return "M";
+  if (g === "female" || g === "f") return "F";
+  return "O";
+}
+
+interface BackendProfileData {
+  role: string;
+  esummit_id: string;
+  full_name: string;
+  email: string;
+  phone_number?: string;
+  gender?: string;
+  collage?: string;
+  year?: string;
+  organisation_name?: string;
+  position?: string;
+  startup_name?: string;
+  domain?: string;
+  state?: string;
+  country?: string;
+  pincode?: string;
+  referred_by?: string;
+  payment_status?: string;
+  payment_amount?: number | null;
+  payment_date?: string | null;
+  plan?: string | null;
+}
+
+function profileToSession(token: string, p: BackendProfileData, existing?: AuthSession | null): AuthSession {
+  const paymentStatus = p.payment_status || "No Payment";
+  const isPaid = paymentStatus.toLowerCase() === "success";
+  return {
+    token,
+    user: {
+      id: p.esummit_id,
+      esummitId: p.esummit_id,
+      fullName: p.full_name || existing?.user.fullName || "Delegate",
+      email: p.email || existing?.user.email || "",
+      role: normalizeRole(p.role),
+      phone: p.phone_number || "",
+      college: p.collage || p.organisation_name || p.startup_name || "",
+      organization: p.organisation_name || "",
+      startupName: p.startup_name || "",
+      year: p.year || "",
+      gender: p.gender || "",
+      state: p.state || "",
+      country: p.country || "",
+      pincode: p.pincode || "",
+      referredBy: p.referred_by || "",
+      passTier: inferPassTier(p.plan, paymentStatus),
+      planName: p.plan ?? null,
+      paymentStatus,
+      paymentAmount: p.payment_amount ?? null,
+      paymentDate: p.payment_date ?? null,
+      accommodationBooked: isPaid,
+      registeredEvents: existing?.user.registeredEvents ?? [],
+      registeredWorkshops: existing?.user.registeredWorkshops ?? [],
+      networkingInterests: existing?.user.networkingInterests ?? [],
+    },
+  };
+}
+
+/** Step 1: Send 6-digit verification OTP to email (`POST /user/register/`). */
+export async function sendEmailOtp(email: string): Promise<ApiResult<{ message: string; email: string }>> {
+  return apiFetch<{ message: string; email: string }>("/user/register/", {
     method: "POST",
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email: email.trim().toLowerCase() }),
   });
-  if (res.offlineFallback) {
-    return { ok: true, data: { sent: true }, offlineFallback: true };
+}
+
+/** Step 2: Verify 6-digit OTP (`POST /user/verify-otp/`). */
+export async function verifyEmailOtp(email: string, otp: string): Promise<ApiResult<{ message: string; verified: boolean }>> {
+  return apiFetch<{ message: string; verified: boolean }>("/user/verify-otp/", {
+    method: "POST",
+    body: JSON.stringify({ email: email.trim().toLowerCase(), otp: otp.trim() }),
+  });
+}
+
+/** Step 3: Complete delegate registration (`POST /user/complete-registration/`). */
+export async function registerUser(
+  payload: SignupValues & { passTier?: string },
+): Promise<ApiResult<AuthSession>> {
+  const cleanEmail = payload.email.trim().toLowerCase();
+  const userType: "stu" | "proff" | "stp" =
+    payload.role === "professional"
+      ? "proff"
+      : payload.role === "founder"
+        ? "stp"
+        : "stu";
+
+  const userBody: Record<string, string> = {
+    full_name: payload.fullName.trim(),
+    email: cleanEmail,
+    password: payload.password,
+    phone_number: payload.phone.trim(),
+    state: payload.state.trim(),
+    country: payload.country.trim() || "India",
+    pincode: payload.pincode.trim(),
+  };
+
+  if (userType === "stu") {
+    userBody.collage = payload.collegeName.trim() || "IIT Roorkee";
+    userBody.year = payload.yearOfStudy || "1";
+    userBody.gender = mapGenderToBackend(payload.gender);
+  } else if (userType === "proff") {
+    userBody.organisation_name = payload.collegeName.trim() || "Independent";
+    userBody.position = "Professional";
+    userBody.gender = mapGenderToBackend(payload.gender);
+  } else {
+    userBody.startup_name = payload.collegeName.trim() || "Stealth Startup";
+    userBody.domain = "Technology";
+  }
+
+  const res = await apiFetch<{
+    n: string;
+    e_id: string;
+    at: string;
+    role: string;
+    gender?: string;
+    message?: string;
+  }>("/user/complete-registration/", {
+    method: "POST",
+    body: JSON.stringify({
+      email: cleanEmail,
+      UserType: userType,
+      referred_by: payload.referralCode.trim().toUpperCase(),
+      user: userBody,
+    }),
+  });
+
+  if (!res.ok || !res.data) {
+    return { ok: false, status: res.status, error: res.error ?? "Registration failed." };
+  }
+
+  const initialSession: AuthSession = {
+    token: res.data.at,
+    user: {
+      id: res.data.e_id,
+      esummitId: res.data.e_id,
+      fullName: res.data.n || payload.fullName.trim(),
+      email: cleanEmail,
+      role: normalizeRole(res.data.role),
+      phone: payload.phone.trim(),
+      college: payload.collegeName.trim(),
+      state: payload.state.trim(),
+      country: payload.country.trim(),
+      pincode: payload.pincode.trim(),
+      referredBy: payload.referralCode.trim().toUpperCase(),
+      passTier: "none",
+      planName: null,
+      paymentStatus: "No Payment",
+      paymentAmount: null,
+      paymentDate: null,
+      accommodationBooked: false,
+      registeredEvents: [],
+      registeredWorkshops: [],
+      networkingInterests: [],
+    },
+  };
+  saveStoredSession(initialSession);
+
+  // Hydrate live profile record immediately in background/inline
+  const hydrated = await fetchProfile(res.data.at);
+  if (hydrated.ok && hydrated.data) {
+    return hydrated;
+  }
+  return { ok: true, data: initialSession };
+}
+
+/** Login with Email or E-Summit ID (`POST /user/login`) and hydrate live profile (`GET /user/profile`). */
+export async function loginUser(identifier: string, password: string): Promise<ApiResult<AuthSession>> {
+  const cleanId = identifier.trim();
+  const res = await apiFetch<{
+    n: string;
+    at: string;
+    role: string;
+    e_id: string;
+    gender?: string;
+  }>("/user/login", {
+    method: "POST",
+    body: JSON.stringify({ identifier: cleanId, password }),
+  });
+
+  if (!res.ok || !res.data) {
+    return { ok: false, status: res.status, error: res.error ?? "Unable to sign in." };
+  }
+
+  const baseSession: AuthSession = {
+    token: res.data.at,
+    user: {
+      id: res.data.e_id,
+      esummitId: res.data.e_id,
+      fullName: res.data.n,
+      email: cleanId.includes("@") ? cleanId.toLowerCase() : "",
+      role: normalizeRole(res.data.role),
+      gender: res.data.gender,
+      passTier: "none",
+      paymentStatus: "No Payment",
+      registeredEvents: [],
+      registeredWorkshops: [],
+      networkingInterests: [],
+    },
+  };
+  saveStoredSession(baseSession);
+
+  const profileRes = await fetchProfile(res.data.at);
+  if (profileRes.ok && profileRes.data) {
+    return profileRes;
+  }
+  return { ok: true, data: baseSession };
+}
+
+/** Fetch live delegate profile & payment status (`GET /user/profile`). */
+export async function fetchProfile(tokenOverride?: string): Promise<ApiResult<AuthSession>> {
+  const existing = getStoredSession();
+  const token = tokenOverride || existing?.token;
+  if (!token) {
+    return { ok: false, status: 401, error: "Not signed in." };
+  }
+
+  const res = await apiFetch<{ data: BackendProfileData }>("/user/profile", {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!res.ok || !res.data?.data) {
+    if (res.status === 401) {
+      clearStoredSession();
+    }
+    return { ok: false, status: res.status, error: res.error ?? "Failed to load profile." };
+  }
+
+  const session = profileToSession(token, res.data.data, existing);
+  saveStoredSession(session);
+  return { ok: true, data: session };
+}
+
+/** Update allowed profile fields (`PATCH /user/profile/update`). */
+export async function updateProfile(
+  fields: Record<string, string>,
+  tokenOverride?: string,
+): Promise<ApiResult<{ success: boolean; message: string; updated_fields: string[] }>> {
+  const token = tokenOverride || getStoredSession()?.token;
+  if (!token) {
+    return { ok: false, status: 401, error: "Not signed in." };
+  }
+  const res = await apiFetch<{ success: boolean; message: string; updated_fields: string[] }>(
+    "/user/profile/update",
+    {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(fields),
+    },
+  );
+  if (res.ok) {
+    await fetchProfile(token);
   }
   return res;
 }
 
-export async function verifyEmailOtp(email: string, otp: string): Promise<ApiResult<{ verified: boolean }>> {
-  const res = await apiFetch<{ verified: boolean }>("/api/auth/verify-otp", {
+/** Forgot password step 1: request OTP (`POST /user/forgot-password/`). */
+export async function forgotPasswordSendOtp(email: string): Promise<ApiResult<{ message: string }>> {
+  return apiFetch<{ message: string }>("/user/forgot-password/", {
     method: "POST",
-    body: JSON.stringify({ email, otp }),
+    body: JSON.stringify({ email: email.trim().toLowerCase() }),
   });
-  if (res.offlineFallback) {
-    return { ok: true, data: { verified: true }, offlineFallback: true };
-  }
-  return res;
 }
 
-export async function registerUser(payload: Record<string, unknown>): Promise<ApiResult<AuthSession>> {
-  const res = await apiFetch<AuthSession>("/api/auth/signup", {
+/** Forgot password step 2: verify OTP (`POST /user/forgot-password/verify/`). */
+export async function forgotPasswordVerifyOtp(email: string, otp: string): Promise<ApiResult<{ message: string }>> {
+  return apiFetch<{ message: string }>("/user/forgot-password/verify/", {
+    method: "POST",
+    body: JSON.stringify({ email: email.trim().toLowerCase(), otp: otp.trim() }),
+  });
+}
+
+/** Forgot password step 3: set new password (`POST /user/forgot-password/reset/`). */
+export async function forgotPasswordReset(
+  email: string,
+  otp: string,
+  newPassword: string,
+): Promise<ApiResult<{ message: string }>> {
+  return apiFetch<{ message: string }>("/user/forgot-password/reset/", {
+    method: "POST",
+    body: JSON.stringify({
+      email: email.trim().toLowerCase(),
+      otp: otp.trim(),
+      new_password: newPassword,
+    }),
+  });
+}
+
+/** Create pending ticket order in backend (`POST /ticket/create-order`). */
+export async function createTicketOrder(payload: {
+  name: string;
+  email: string;
+  phone?: string;
+  amount: number;
+  plan_type: string;
+  has_workshop?: boolean;
+}): Promise<ApiResult<TicketOrderResult>> {
+  return apiFetch<TicketOrderResult>("/ticket/create-order", {
     method: "POST",
     body: JSON.stringify(payload),
   });
-  if (res.ok && res.data) {
-    saveStoredSession(res.data);
-    return res;
-  }
-  if (res.offlineFallback) {
-    const fullName = String(payload.fullName || "Builder");
-    const email = String(payload.email || "attendee@iitr.ac.in");
-    const passTier = (payload.passTier as AuthSession["user"]["passTier"]) || "professional";
-    const demoSession: AuthSession = {
-      token: `es27-local-${Date.now()}`,
-      user: {
-        id: `usr_${Math.floor(100000 + Math.random() * 900000)}`,
-        fullName,
-        email,
-        phone: String(payload.phone || ""),
-        college: String(payload.college || "IIT Roorkee"),
-        city: String(payload.city || "Roorkee"),
-        passTier,
-        accommodationBooked: true,
-        esummitId: `ES27-${Math.floor(10000 + Math.random() * 90000)}`,
-        registeredEvents: ["ideastorm", "startup-pitch-arena"],
-        registeredWorkshops: ["building-with-llm-agents"],
-        networkingInterests: ["Investor Speed-Dating"],
-      },
-    };
-    saveStoredSession(demoSession);
-    return { ok: true, data: demoSession, offlineFallback: true };
-  }
-  return res;
 }
 
-export async function loginUser(email: string, password: string): Promise<ApiResult<AuthSession>> {
-  const res = await apiFetch<AuthSession>("/api/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ email, password }),
-  });
-  if (res.ok && res.data) {
-    saveStoredSession(res.data);
-    return res;
-  }
-  if (res.offlineFallback) {
-    const existing = getStoredSession();
-    if (existing && existing.user.email.toLowerCase() === email.toLowerCase()) {
-      return { ok: true, data: existing, offlineFallback: true };
-    }
-    const namePart = email.split("@")[0]?.replace(/[._-]/g, " ") || "Summit Delegate";
-    const formattedName = namePart.replace(/\b\w/g, (c) => c.toUpperCase());
-    const demoSession: AuthSession = {
-      token: `es27-local-${Date.now()}`,
-      user: {
-        id: "usr_es27_demo",
-        fullName: formattedName,
-        email,
-        college: "IIT Roorkee",
-        city: "Roorkee",
-        passTier: "professional",
-        accommodationBooked: true,
-        esummitId: "ES27-27042",
-        registeredEvents: ["ideastorm", "productathon"],
-        registeredWorkshops: ["building-with-llm-agents", "fundraising-101"],
-        networkingInterests: ["Investor Speed-Dating", "Founders' Mixer"],
-      },
-    };
-    saveStoredSession(demoSession);
-    return { ok: true, data: demoSession, offlineFallback: true };
-  }
-  return res;
+/** Query ticket purchase records (`GET /ticket/purchaseInfo?email=...`). */
+export async function checkTicketInfo(
+  email: string,
+): Promise<ApiResult<{ has_ticket: boolean; tickets?: TicketRecord[] }>> {
+  return apiFetch<{ has_ticket: boolean; tickets?: TicketRecord[] }>(
+    `/ticket/purchaseInfo?email=${encodeURIComponent(email.trim().toLowerCase())}`,
+    { method: "GET" },
+  );
 }
 
+/** Submit sponsor/partner inquiry to backend (`POST /user/querry`). */
 export async function submitPartnerInquiry(payload: {
   name: string;
   organization: string;
@@ -175,30 +478,35 @@ export async function submitPartnerInquiry(payload: {
   phone: string;
   tier: string;
   message: string;
-}): Promise<ApiResult<{ submitted: boolean }>> {
-  const res = await apiFetch<{ submitted: boolean }>("/api/inquiries/sponsor", {
+}): Promise<ApiResult<{ success: boolean; message: string }>> {
+  const formattedMessage = `[Partner Inquiry · ${payload.tier} · ${payload.organization}] ${payload.message || "Interested in partnering with E-Summit'27."}`;
+  return apiFetch<{ success: boolean; message: string }>("/user/querry", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      name: payload.name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      phone_number: payload.phone.trim() || "0000000000",
+      message: formattedMessage,
+    }),
   });
-  if (res.offlineFallback) {
-    return { ok: true, data: { submitted: true }, offlineFallback: true };
-  }
-  return res;
 }
 
+/** Submit networking interest to backend (`POST /user/querry`). */
 export async function submitNetworkingInterest(payload: {
   name: string;
   email: string;
   role: string;
   sessionTitle: string;
   organization: string;
-}): Promise<ApiResult<{ submitted: boolean }>> {
-  const res = await apiFetch<{ submitted: boolean }>("/api/networking/interest", {
+}): Promise<ApiResult<{ success: boolean; message: string }>> {
+  const formattedMessage = `[Networking Interest · ${payload.sessionTitle}] Role: ${payload.role} | Org: ${payload.organization}`;
+  return apiFetch<{ success: boolean; message: string }>("/user/querry", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      name: payload.name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      phone_number: "0000000000",
+      message: formattedMessage,
+    }),
   });
-  if (res.offlineFallback) {
-    return { ok: true, data: { submitted: true }, offlineFallback: true };
-  }
-  return res;
 }

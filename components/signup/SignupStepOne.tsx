@@ -9,6 +9,9 @@ import { digitsOnly, type SignupStepFieldsProps } from "@/lib/signupValidation";
 export interface SignupStepOneProps extends SignupStepFieldsProps {
   otpSent: boolean;
   otpVerified: boolean;
+  sendingOtp?: boolean;
+  verifyingOtp?: boolean;
+  otpNotice?: string;
   onSendOtp: () => void;
   onVerifyOtp: () => void;
 }
@@ -17,21 +20,23 @@ interface FieldActionProps {
   label: string;
   onClick: () => void;
   done?: boolean;
+  disabled?: boolean;
   ariaLabel: string;
 }
 
 /** Figma "Action" (424:1319): small periwinkle pill inside the input box. */
-function FieldAction({ label, onClick, done = false, ariaLabel }: FieldActionProps) {
+function FieldAction({ label, onClick, done = false, disabled = false, ariaLabel }: FieldActionProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={ariaLabel}
       className={cn(
-        "flex shrink-0 items-center overflow-clip whitespace-nowrap rounded-[3px] border border-solid px-[12px] py-[7px] font-rubik text-[13px] font-medium leading-[normal] text-[#b3c7ff] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]",
+        "flex shrink-0 items-center overflow-clip whitespace-nowrap rounded-[3px] border border-solid px-[12px] py-[7px] font-rubik text-[13px] font-medium leading-[normal] text-[#b3c7ff] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] disabled:opacity-55",
         done
           ? "border-[rgba(120,220,170,0.45)] bg-[rgba(60,200,140,0.14)] text-[#9ff0c8]"
-          : "border-[rgba(178,199,255,0.4)] bg-[rgba(30,91,255,0.2)] hover:bg-[rgba(30,91,255,0.32)] hover:border-[rgba(178,199,255,0.6)]",
+          : "border-[rgba(178,199,255,0.4)] bg-[rgba(30,91,255,0.2)] hover:border-[rgba(178,199,255,0.6)] hover:bg-[rgba(30,91,255,0.32)]",
       )}
     >
       {done && <span aria-hidden="true">✓ </span>}
@@ -40,7 +45,18 @@ function FieldAction({ label, onClick, done = false, ariaLabel }: FieldActionPro
   );
 }
 
-export default function SignupStepOne({ values, errors, setField, otpSent, otpVerified, onSendOtp, onVerifyOtp }: SignupStepOneProps) {
+export default function SignupStepOne({
+  values,
+  errors,
+  setField,
+  otpSent,
+  otpVerified,
+  sendingOtp = false,
+  verifyingOtp = false,
+  otpNotice,
+  onSendOtp,
+  onVerifyOtp,
+}: SignupStepOneProps) {
   const f = SIGNUP_FIELDS;
   return (
     <div className="flex w-full flex-col items-start gap-[18px]">
@@ -69,12 +85,16 @@ export default function SignupStepOne({ values, errors, setField, otpSent, otpVe
         error={errors.email}
         rightSlot={
           <FieldAction
-            label={otpSent ? SIGNUP_COPY.resendOtp : SIGNUP_COPY.sendOtp}
+            label={sendingOtp ? "Sending..." : otpSent ? SIGNUP_COPY.resendOtp : SIGNUP_COPY.sendOtp}
             ariaLabel={otpSent ? "Resend verification code" : "Send verification code"}
+            disabled={sendingOtp}
             onClick={onSendOtp}
           />
         }
       />
+      {otpNotice && !errors.email && (
+        <p className="-mt-2.5 font-rubik text-[12.5px] text-[#9ff0c8]">{otpNotice}</p>
+      )}
       <Input
         id={signupFieldId("otp")}
         name="otp"
@@ -89,9 +109,10 @@ export default function SignupStepOne({ values, errors, setField, otpSent, otpVe
         error={errors.otp}
         rightSlot={
           <FieldAction
-            label={otpVerified ? SIGNUP_COPY.verifiedOtp : SIGNUP_COPY.verifyOtp}
+            label={verifyingOtp ? "Checking..." : otpVerified ? SIGNUP_COPY.verifiedOtp : SIGNUP_COPY.verifyOtp}
             ariaLabel={otpVerified ? "Code verified" : "Verify code"}
             done={otpVerified}
+            disabled={verifyingOtp}
             onClick={onVerifyOtp}
           />
         }
