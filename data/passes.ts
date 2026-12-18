@@ -1,4 +1,3 @@
-// Passes page content: 3 delegate tiers, Startup Expo Exhibitor Pass, and On-Campus Accommodation highlight.
 // NOTE: Group passes / group discounts are intentionally excluded per E-Summit'27 policy.
 import { ROUTES } from "@/lib/routes";
 
@@ -27,15 +26,20 @@ export function passSignupHref(id: PassId): string {
 }
 
 const FEATURE_LABELS = [
-  "Access to all keynote & speaker sessions",
-  "Full entry to Startup Expo & Internship Fair",
-  "E-Summit'27 welcome kit & official merch",
-  "On-campus accommodation support at IIT Roorkee",
-  "Hands-on workshops (2 of choice)",
-  "Unlimited access to all workshops",
-  "Networking Lounge & investor meetups",
-  "Reserved front-row keynote seating",
-  "Exclusive Founders & Speakers Gala Dinner",
+  "Access to all keynote speaker sessions",
+  "Entry to flagship & fun events",
+  "Startup exhibition & food carnival access",
+  "Internship fair access",
+  "Stand-up comedy nights",
+  "Welcome kit & goodies",
+  "Common accommodation for 3 days",
+  "Access to curated workshops",
+  "Food: 3 meals per day",
+  "Hospitality kit",
+  "Professional kit & exclusive goodies",
+  "Exclusive merchandise (T-shirt)",
+  "Access to networking lounge",
+  "Exclusive chance to Pitch on Wheels (selection-based)",
 ] as const;
 
 function featuresUpTo(count: number): PassFeature[] {
@@ -48,36 +52,36 @@ export const PASSES: Pass[] = [
     badge: "EXPLORER",
     name: "Standard",
     tagline: "For students & first-time builders",
-    price: "₹999",
-    originalPrice: "₹1,299",
+    price: "₹1,799",
+    originalPrice: "₹2,299",
     ctaLabel: "Get Standard Pass",
     featured: false,
     tierTone: "cobalt",
-    features: featuresUpTo(3),
+    features: featuresUpTo(6),
   },
   {
     id: "professional",
     badge: "MOST POPULAR",
     name: "Professional",
     tagline: "For ambitious builders & aspiring founders",
-    price: "₹1,999",
-    originalPrice: "₹2,499",
+    price: "₹3,999",
+    originalPrice: "₹4,999",
     ctaLabel: "Get Professional Pass",
     featured: true,
     tierTone: "flagship",
-    features: featuresUpTo(7),
+    features: featuresUpTo(FEATURE_LABELS.length),
   },
   {
     id: "premium",
-    badge: "CITADEL ALL-ACCESS",
+    badge: "WORKSHOPS INCLUDED",
     name: "Premium",
     tagline: "For founders, operators & professionals",
-    price: "₹3,499",
-    originalPrice: "₹4,499",
+    price: "₹2,999",
+    originalPrice: "₹3,499",
     ctaLabel: "Get Premium Pass",
     featured: false,
     tierTone: "gold",
-    features: featuresUpTo(9),
+    features: featuresUpTo(10),
   },
 ];
 
@@ -93,21 +97,9 @@ export const EXPO_PASS = {
     "Investor Speed-Dating priority",
     "Internship Fair hiring booth access",
   ],
-  price: "₹4,999",
+  price: "₹19,999",
+  originalPrice: "₹24,999",
   priceUnit: "/ startup",
   ctaLabel: "Apply for Exhibitor Stall",
   note: "Curated cohort · Subject to shortlisting",
-};
-
-export const ACCOMMODATION_HIGHLIGHT = {
-  label: "[ ON-CAMPUS STAY · PROVIDED BY E-SUMMIT'27 ]",
-  title: "Seamless On-Campus Accommodation at IIT Roorkee",
-  description:
-    "Travelling from outside Roorkee? Comfortable on-campus accommodation inside IIT Roorkee is arranged and provided directly by the E-Summit'27 hospitality team for all three days (29–31 Jan 2027).",
-  highlights: [
-    "Dedicated IIT Roorkee campus stay",
-    "24/7 Hospitality & Check-in Desk",
-    "Walking distance to Convocation Hall & Expo",
-    "Safe, verified attendee lodging",
-  ],
 };

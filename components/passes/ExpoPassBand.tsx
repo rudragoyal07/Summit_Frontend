@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EXPO_PASS, passSignupHref } from "@/data/passes";
 
 export default function ExpoPassBand() {
-  const { id, label, title, description, includes, price, priceUnit, ctaLabel, note } = EXPO_PASS;
+  const { id, label, title, description, includes, price, originalPrice, priceUnit, ctaLabel, note } = EXPO_PASS;
   return (
     <article
       aria-labelledby="expo-pass-title"
@@ -28,8 +28,12 @@ export default function ExpoPassBand() {
       </div>
 
       <div className="flex w-full shrink-0 flex-col items-start gap-[14px] sm:max-w-[300px] lg:w-[300px]">
-        <p className="flex items-baseline gap-[10px] leading-[normal] whitespace-nowrap">
-          <span className="font-rubik text-[40px] font-medium text-white">{price}</span>
+        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 whitespace-nowrap leading-[normal]">
+          <span className="font-rubik text-[34px] font-medium text-white sm:text-[36px]">{price}</span>
+          <s className="font-rubik text-[20px] text-white/50">
+            <span className="sr-only">was </span>
+            {originalPrice}
+          </s>
           <span className="font-rubik text-[14px] font-normal text-[rgba(255,255,255,0.5)]">{priceUnit}</span>
         </p>
         <Link
