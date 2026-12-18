@@ -24,12 +24,9 @@ export interface FooterPoc {
 }
 
 export const FOOTER_POCS: FooterPoc[] = [
-  { name: "Rudra Goyal", phone: "+91 90457 70133" },
-  { name: "Akshay Kumar", phone: "+91 70091 66575" },
-  { name: "Jai Rohiwal", phone: "+91 91167 22122" },
   { name: "Suvrat Jain", phone: "+91 88159 99688" },
-  { name: "Harshil Kejriwal", phone: "+91 69018 88188" },
-  { name: "Om Narayana Mohanty", phone: "+91 97771 60704" },
+  { name: "Rudra Goyal", phone: "+91 90457 70133" },
+  { name: "Het Shah", phone: "+91 70698 30117" },
 ];
 
 export const FOOTER_SOCIALS: SocialLink[] = [
