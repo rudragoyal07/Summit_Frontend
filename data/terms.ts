@@ -34,10 +34,9 @@ export const TERMS_SECTIONS = [
   },
   {
     id: "campus",
-    title: "Conduct & accommodation",
+    title: "Campus conduct",
     paragraphs: [
       "Treat other attendees, speakers, volunteers and staff with respect. Harassment, discrimination, intimidation and damage to property are prohibited. Follow campus safety instructions and report concerns to the nearest organiser. Serious misconduct may result in removal from an activity or the venue.",
-      "The hospitality team arranges on-campus accommodation for outstation participants. Confirm your allocation and check-in details with the hospitality desk. Use only your assigned room and follow the residence rules.",
     ],
   },
   {
@@ -52,7 +51,7 @@ export const TERMS_SECTIONS = [
     title: "Privacy policy",
     paragraphs: [
       "Registration asks for your name, contact details, role, education and location details, and a gender selection. You can choose “Prefer not to say” for gender. A referral code is optional.",
-      "The summit team uses registration and booking details to manage accounts, check eligibility, issue passes, coordinate activities and accommodation, and send event updates. The site stores session information in your browser to keep you signed in. Sign out after using a shared device.",
+      "The summit team uses registration and booking details to manage accounts, check eligibility, issue passes, coordinate activities, and send event updates. The site stores session information in your browser to keep you signed in. Sign out after using a shared device.",
       "To ask how your information is used, request access, correct your details or ask for deletion, contact the team from your registered email. If a request could affect an active booking, ask about the impact before proceeding.",
     ],
   },

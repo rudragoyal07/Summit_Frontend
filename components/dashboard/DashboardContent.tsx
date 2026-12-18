@@ -1,4 +1,3 @@
-// Attendee Portal (/dashboard): Clean Digital QR Summit Pass, On-Campus Accommodation Status, and Registered Activities.
 "use client";
 
 import { ArrowUpRight, LogOut } from "lucide-react";
@@ -67,7 +66,7 @@ export default function DashboardContent() {
           <SectionLabel>[ DELEGATE ACCESS ]</SectionLabel>
           <h1 className="mt-3 font-satoshi text-[32px] font-bold text-white">Attendee Portal</h1>
           <p className="mt-2 font-rubik text-[15px] leading-[1.6] text-white/70">
-            Sign in to view your E-Summit&apos;27 QR Pass, on-campus accommodation allocation, and registered competitions &amp; workshops.
+            Sign in to view your E-Summit&apos;27 QR Pass and your competition and workshop registrations.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -121,7 +120,7 @@ export default function DashboardContent() {
 
       {/* Main Grid */}
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: Digital E-Pass + Accommodation */}
+        {/* Left: Digital E-Pass */}
         <div className="lg:col-span-5">
           <div className="rounded-[6px] border border-[#b3c7ff]/40 bg-gradient-to-b from-[#001256] to-[#060d24] p-7 sm:p-8">
             <div className="flex flex-col gap-6">
@@ -162,18 +161,6 @@ export default function DashboardContent() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          <div className="mt-5 rounded-[6px] border border-white/[0.12] bg-[#070e26] p-6">
-            <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-              ON-CAMPUS ACCOMMODATION
-            </p>
-            <h2 className="mt-1.5 font-satoshi text-[18px] font-bold text-white">
-              IIT Roorkee Campus Stay Enabled
-            </h2>
-            <p className="mt-1.5 font-rubik text-[13.5px] leading-[1.6] text-white/68">
-              Your stay is managed directly by the E-Summit&apos;27 Hospitality Desk. Hostel room and check-in details will appear here ahead of 29 Jan 2027.
-            </p>
           </div>
         </div>
 

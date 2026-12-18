@@ -49,7 +49,7 @@ export default function LoginContent() {
             Sign in to E-Summit&apos;27
           </h1>
           <p className="mt-4 max-w-[440px] font-rubik text-[15.5px] leading-[1.68] text-white/70">
-            Access your digital QR pass, view competition and workshop registrations, and track your on-campus accommodation allocation at IIT Roorkee.
+            Access your digital QR pass and view your competition and workshop registrations.
           </p>
         </div>
 
