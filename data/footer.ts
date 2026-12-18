@@ -25,8 +25,8 @@ export interface FooterPoc {
 
 export const FOOTER_POCS: FooterPoc[] = [
   { name: "Suvrat Jain", phone: "+91 88159 99688" },
-  { name: "Rudra Goyal", phone: "+91 90457 70133" },
   { name: "Het Shah", phone: "+91 70698 30117" },
+  { name: "Rudra Goyal", phone: "+91 90457 70133" },
 ];
 
 export const FOOTER_SOCIALS: SocialLink[] = [
