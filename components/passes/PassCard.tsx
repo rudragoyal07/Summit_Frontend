@@ -76,7 +76,7 @@ export default function PassCard({ pass, className }: PassCardProps) {
       <article
         aria-labelledby={`pass-${id}-name`}
         className={cn(
-          "relative flex h-full w-full flex-col items-start gap-[20px] overflow-clip rounded-[6px] border border-solid p-[22px] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-[4px] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-[28px]",
+          "relative flex h-full w-full flex-col items-start gap-4 overflow-clip rounded-[6px] border border-solid p-[22px] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-[4px] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-[28px] lg:p-[20px] xl:p-[28px]",
           featured
             ? "border-[rgba(178,199,255,0.52)] bg-gradient-to-b from-[#001256] to-[#080f2e] shadow-[0px_0px_48px_0px_rgba(0,42,155,0.45)] hover:shadow-[0px_0px_64px_0px_rgba(0,42,155,0.65)]"
             : "border-white/[0.12] bg-[#090f26] hover:border-[#b3c7ff]/35 hover:shadow-[0px_0px_32px_0px_rgba(0,42,155,0.3)]",
@@ -107,9 +107,9 @@ export default function PassCard({ pass, className }: PassCardProps) {
         </div>
 
         {/* Price */}
-        <p className="flex flex-wrap items-baseline gap-x-[12px] whitespace-nowrap leading-[normal]">
-          <span className="font-rubik text-[38px] font-medium text-white sm:text-[44px]">{price}</span>
-          <s className="font-rubik text-[20px] font-normal text-white/35 sm:text-[22px]">
+        <p className="flex flex-wrap items-baseline gap-x-2 whitespace-nowrap sm:gap-x-3 lg:gap-x-2 xl:gap-x-3 leading-[normal]">
+          <span className="font-rubik text-[38px] font-medium text-white sm:text-[44px] lg:text-[36px] xl:text-[44px]">{price}</span>
+          <s className="font-rubik text-[20px] font-normal text-white/35 sm:text-[22px] lg:text-[18px] xl:text-[22px]">
             <span className="sr-only">was </span>
             {originalPrice}
           </s>
@@ -122,7 +122,7 @@ export default function PassCard({ pass, className }: PassCardProps) {
           disabled={creatingOrder}
           onClick={() => void handleSelectPass()}
           className={cn(
-            "flex w-full items-center justify-center rounded-[4px] py-[14px] font-satoshi text-[15px] font-bold leading-[normal] transition-[background-color,box-shadow,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000718] disabled:opacity-65",
+            "flex h-12 w-full items-center justify-center rounded-[4px] py-[14px] font-satoshi text-[15px] font-bold leading-[normal] transition-[background-color,box-shadow,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000718] disabled:opacity-65",
             featured
               ? "bg-white text-[#0a1440] hover:bg-[#e6ecff] hover:shadow-[0px_0px_18.1px_0px_rgba(179,199,255,0.45)]"
               : "border border-solid border-white/35 bg-white/[0.05] text-white hover:border-white/60 hover:bg-white/[0.1]",
@@ -142,7 +142,7 @@ export default function PassCard({ pass, className }: PassCardProps) {
           <h3 className="whitespace-nowrap font-geist-mono text-[11px] font-normal leading-[normal] text-[#b3c7ff]/80">
             WHAT&apos;S INCLUDED
           </h3>
-          <ul className="flex w-full flex-col gap-[14px]">
+          <ul className="flex w-full flex-col gap-3">
             {features.map((f) => (
               <PassFeatureRow key={f.label} label={f.label} included={f.included} />
             ))}
@@ -155,7 +155,7 @@ export default function PassCard({ pass, className }: PassCardProps) {
             alt=""
             width={248}
             height={248}
-            className="pointer-events-none absolute -bottom-[14px] -right-[50px] z-[2] size-[248px] object-cover opacity-85"
+            className="pointer-events-none absolute -bottom-[14px] -right-[50px] size-[248px] object-cover opacity-20"
           />
         )}
       </article>

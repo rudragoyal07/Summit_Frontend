@@ -1,4 +1,3 @@
-// Attendee Portal (/dashboard): Live backend profile hydration, QR Summit Pass, ticket status, inline profile editor, and On-Campus Accommodation status.
 "use client";
 
 import { ArrowUpRight, CheckCircle2, Download, Edit3, FileText, LogOut, RefreshCw, X } from "lucide-react";
@@ -192,7 +191,7 @@ export default function DashboardContent() {
           <SectionLabel>DELEGATE ACCESS</SectionLabel>
           <h1 className="mt-3 font-satoshi text-[32px] font-bold text-white">Attendee Portal</h1>
           <p className="mt-2 font-rubik text-[15px] leading-[1.6] text-white/70">
-            Sign in with your E-Summit&apos;27 account to view your QR pass, payment status, delegate profile, and on-campus accommodation allocation.
+            Sign in to view your E-Summit&apos;27 QR Pass and your competition and workshop registrations.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -385,7 +384,7 @@ export default function DashboardContent() {
 
       {/* Main Grid */}
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: Digital E-Pass + Accommodation */}
+        {/* Left: Digital E-Pass */}
         <div className="lg:col-span-5">
           <div className="rounded-[6px] border border-[#b3c7ff]/40 bg-gradient-to-b from-[#001256] to-[#060d24] p-7 sm:p-8">
             <div className="flex flex-col gap-6">
@@ -459,20 +458,6 @@ export default function DashboardContent() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          <div className="mt-5 rounded-[6px] border border-white/[0.12] bg-[#070e26] p-6">
-            <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-              ON-CAMPUS ACCOMMODATION &amp; ENTRY
-            </p>
-            <h2 className="mt-1.5 font-satoshi text-[18px] font-bold text-white">
-              {isPassConfirmed ? "IIT Roorkee Campus Stay Enabled" : "Included with Confirmed Pass"}
-            </h2>
-            <p className="mt-1.5 font-rubik text-[13.5px] leading-[1.6] text-white/68">
-              {isPassConfirmed
-                ? "Your stay is managed directly by the E-Summit'27 Hospitality Desk. Please carry your printed Non-Objection Certificate (NOC) with a passport photo, Aadhaar card, and the QR code above for smooth campus entry."
-                : "On-campus accommodation inside IIT Roorkee is arranged by the E-Summit'27 Hospitality Desk once your delegate pass is confirmed."}
-            </p>
           </div>
         </div>
 

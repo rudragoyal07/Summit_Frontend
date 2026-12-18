@@ -97,7 +97,6 @@ const TIERS: SponsorTier[] = [
       { name: "Design Community", category: "UX & PRODUCT" },
       { name: "AI Builders Guild", category: "DEVELOPER" },
       { name: "Outreach Partner", category: "CAMPUS NETWORK" },
-      { name: "Hospitality Partner", category: "STAY & CAMPUS" },
     ],
   },
 ];

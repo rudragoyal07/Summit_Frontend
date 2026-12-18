@@ -11,11 +11,6 @@ export const faqs: Faq[] = [
       "E-Summit'27 takes place from 29th to 31st January 2027 on the IIT Roorkee campus in Uttarakhand—bringing together three full days of keynotes, competitions, workshops, the Startup Expo, and the Networking Lounge.",
   },
   {
-    question: "Is on-campus accommodation provided?",
-    answer:
-      "Yes! On-campus accommodation inside IIT Roorkee is provided by the E-Summit'27 team for outstation attendees, complete with dedicated hospitality desks and seamless check-in support throughout all three days.",
-  },
-  {
     question: "Who can attend E-Summit'27?",
     answer:
       "College students, aspiring entrepreneurs, startup founders, investors, operators, and working professionals from across India are welcome. Certain competitions are student-only—check each competition's eligibility list on its page.",
@@ -23,7 +18,7 @@ export const faqs: Faq[] = [
   {
     question: "How do passes and event registrations work?",
     answer:
-      "Select your summit pass from the Passes page to unlock campus entry, speaker sessions, workshops, Expo access, and accommodation support. Competitions can be registered directly from the Competitions hub.",
+      "Compare the benefits on the Passes page and choose your pass. Register separately for each competition through its event page.",
   },
   {
     question: "How do startups exhibit at the Startup Expo or hire at the Internship Fair?",

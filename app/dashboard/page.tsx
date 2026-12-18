@@ -5,7 +5,7 @@ import DashboardContent from "@/components/dashboard/DashboardContent";
 
 export const metadata: Metadata = {
   title: "Attendee Portal & E-Pass",
-  description: "Access your digital E-Summit'27 QR Pass, accommodation status, and registered competitions & workshops.",
+  description: "Access your digital E-Summit'27 QR Pass and view your competition and workshop registrations.",
 };
 
 export default function DashboardPage() {

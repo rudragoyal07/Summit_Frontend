@@ -1,4 +1,3 @@
-// Passes page content: 3 delegate tiers, Startup Expo Exhibitor Pass, and On-Campus Accommodation highlight.
 // NOTE: Group passes / group discounts are intentionally excluded per E-Summit'27 policy.
 import { ROUTES } from "@/lib/routes";
 
@@ -30,15 +29,20 @@ export function passSignupHref(id: PassId): string {
 }
 
 const FEATURE_LABELS = [
-  "Access to all keynote & speaker sessions",
-  "Full entry to Startup Expo & Internship Fair",
-  "E-Summit'27 welcome kit & official merch",
-  "On-campus accommodation support at IIT Roorkee",
-  "Hands-on workshops (2 of choice)",
-  "Unlimited access to all workshops",
-  "Networking Lounge & investor meetups",
-  "Reserved front-row keynote seating",
-  "Exclusive Founders & Speakers Gala Dinner",
+  "Access to all keynote speaker sessions",
+  "Entry to flagship & fun events",
+  "Startup exhibition & food carnival access",
+  "Internship fair access",
+  "Stand-up comedy nights",
+  "Welcome kit & goodies",
+  "Common accommodation for 3 days",
+  "Access to curated workshops",
+  "Food: 3 meals per day",
+  "Hospitality kit",
+  "Professional kit & exclusive goodies",
+  "Exclusive merchandise (T-shirt)",
+  "Access to networking lounge",
+  "Exclusive chance to Pitch on Wheels (selection-based)",
 ] as const;
 
 function featuresUpTo(count: number): PassFeature[] {
@@ -51,9 +55,7 @@ export function buildSmartPayUrl(
 ): string {
   try {
     const url = new URL(baseUrl);
-    if (user.fullName?.trim()) {
-      url.searchParams.set("name", user.fullName.trim());
-    }
+    if (user.fullName?.trim()) url.searchParams.set("name", user.fullName.trim());
     if (user.email?.trim()) {
       const cleanEmail = user.email.trim().toLowerCase();
       url.searchParams.set("email", cleanEmail);
@@ -61,9 +63,7 @@ export function buildSmartPayUrl(
     }
     if (user.phone) {
       const digits = user.phone.replace(/\D/g, "").slice(-10);
-      if (digits.length === 10) {
-        url.searchParams.set("phone", digits);
-      }
+      if (digits.length === 10) url.searchParams.set("phone", digits);
     }
     return url.toString();
   } catch {
@@ -85,43 +85,43 @@ export const PASSES: Pass[] = [
     featured: false,
     tierTone: "cobalt",
     smartPayUrl: "https://smartpay.easebuzz.in/161962/6ec1254e8b574df68b2ea896fa6867fe",
-    features: featuresUpTo(3),
-  },
-  {
-    id: "premium",
-    badge: "MOST POPULAR",
-    name: "Premium",
-    backendPlanName: "Premium Student Pass",
-    tagline: "For ambitious builders & aspiring founders",
-    price: "₹2,999",
-    priceAmount: 2999,
-    originalPrice: "₹3,499",
-    ctaLabel: "Get Premium Pass",
-    featured: true,
-    tierTone: "flagship",
-    smartPayUrl: "https://smartpay.easebuzz.in/161962/b9ca44b1dc164626a85811523c4d1d5d",
-    features: featuresUpTo(7),
+    features: featuresUpTo(6),
   },
   {
     id: "professional",
-    badge: "CITADEL ALL-ACCESS",
+    badge: "MOST POPULAR",
     name: "Professional",
     backendPlanName: "Professional Pass",
-    tagline: "For founders, operators & working professionals",
+    tagline: "For ambitious builders & aspiring founders",
     price: "₹3,999",
     priceAmount: 3999,
     originalPrice: "₹4,999",
     ctaLabel: "Get Professional Pass",
+    featured: true,
+    tierTone: "flagship",
+    smartPayUrl: "https://smartpay.easebuzz.in/161962/5dce6f2585fd4e6084efbf2670deb91d",
+    features: featuresUpTo(FEATURE_LABELS.length),
+  },
+  {
+    id: "premium",
+    badge: "WORKSHOPS INCLUDED",
+    name: "Premium",
+    backendPlanName: "Premium Student Pass",
+    tagline: "For founders, operators & professionals",
+    price: "₹2,999",
+    priceAmount: 2999,
+    originalPrice: "₹3,499",
+    ctaLabel: "Get Premium Pass",
     featured: false,
     tierTone: "gold",
-    smartPayUrl: "https://smartpay.easebuzz.in/161962/5dce6f2585fd4e6084efbf2670deb91d",
-    features: featuresUpTo(9),
+    smartPayUrl: "https://smartpay.easebuzz.in/161962/b9ca44b1dc164626a85811523c4d1d5d",
+    features: featuresUpTo(10),
   },
 ];
 
 export const EXPO_PASS = {
   id: "startup-expo" as const,
-  label: "FOR EXHIBITING STARTUPS",
+  label: "[ FOR EXHIBITING STARTUPS ]",
   title: "Startup Expo – Exhibitor Pass",
   description:
     "Claim a dedicated showcase stall at IIT Roorkee's Startup Expo and put your product directly in front of 15,000+ attendees, 50+ active investors, and top engineering talent across 29–31 January 2027.",
@@ -138,17 +138,4 @@ export const EXPO_PASS = {
   ctaLabel: "Get Startup Expo Pass",
   note: "Direct Easebuzz SmartPay checkout · Instant stall registration",
   smartPayUrl: "https://smartpay.easebuzz.in/161962/9bf2761597f0448ea3c061cccd03f93e",
-};
-
-export const ACCOMMODATION_HIGHLIGHT = {
-  label: "ON-CAMPUS STAY · PROVIDED BY E-SUMMIT'27",
-  title: "Seamless On-Campus Accommodation at IIT Roorkee",
-  description:
-    "Travelling from outside Roorkee? Comfortable on-campus accommodation inside IIT Roorkee is arranged and provided directly by the E-Summit'27 hospitality team for all three days (29–31 Jan 2027).",
-  highlights: [
-    "Dedicated IIT Roorkee campus stay",
-    "24/7 Hospitality & Check-in Desk",
-    "Walking distance to Convocation Hall & Expo",
-    "Safe, verified attendee lodging",
-  ],
 };

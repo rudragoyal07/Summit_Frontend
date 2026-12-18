@@ -19,7 +19,7 @@ export default function FaqSection() {
             <SplitText text="FAQs" />
           </h2>
           <p className="mt-4 max-w-[330px] font-rubik text-[15px] leading-[1.65] text-white/65">
-            Answers on passes, on-campus accommodation, competitions, and logistics for 29–31 Jan 2027.
+            Answers on passes, competitions, and travel for 29–31 Jan 2027.
           </p>
           <a
             href="mailto:esummit@iitr.ac.in"

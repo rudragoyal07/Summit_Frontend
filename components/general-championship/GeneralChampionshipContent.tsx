@@ -18,7 +18,7 @@ import {
   GC_POINTS_NOTE,
   GC_RULES,
 } from "@/data/generalChampionship";
-import { ACCOMMODATION_NOTE, SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
+import { SUMMIT_DATES_LABEL, SUMMIT_VENUE_LABEL } from "@/data/siteConfig";
 import { ROUTES } from "@/lib/routes";
 
 export default function GeneralChampionshipContent() {
@@ -203,7 +203,7 @@ export default function GeneralChampionshipContent() {
                   </p>
                   <h3 className="mt-3 font-satoshi text-[24px] font-bold text-white">Bring Your College Contingent</h3>
                   <p className="mt-3 font-rubik text-[14.5px] leading-[1.65] text-white/65">
-                    {ACCOMMODATION_NOTE} Register your team members and nominate your Contingent Leader through our portal.
+                    Register your team members and nominate your Contingent Leader through our portal.
                   </p>
                 </div>
 
