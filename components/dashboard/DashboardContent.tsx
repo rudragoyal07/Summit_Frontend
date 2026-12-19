@@ -1,28 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  CalendarDays,
-  Check,
-  CheckCircle2,
-  Copy,
-  Download,
-  Edit3,
-  FileText,
-  LogOut,
-  Mail,
-  MapPin,
-  Phone,
-  RefreshCw,
-  ShieldCheck,
-  Ticket,
-  Trophy,
-  User,
-  Wrench,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, FileText, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
@@ -44,13 +22,6 @@ import { ROUTES } from "@/lib/routes";
 
 const NOC_DOC_URL = "https://docs.google.com/document/d/19OMtV08uVhVLM267CBp5HTmAELYmjVX0/export?format=pdf";
 
-function getInitials(name?: string): string {
-  if (!name?.trim()) return "ES";
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
-}
-
 function formatRoleLabel(role?: string): string {
   if (!role) return "Delegate";
   if (role === "professional") return "Professional";
@@ -59,7 +30,7 @@ function formatRoleLabel(role?: string): string {
   return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
-/** Real ISO-18004 scannable QR code encoding the delegate's E-Summit ID (matches gate scanner & email JPEG). */
+/** ISO-18004 scannable QR code encoding the delegate's E-Summit ID. */
 function ScannableQr({ code, onReady }: { code: string; onReady?: (dataUrl: string) => void }) {
   const [dataUrl, setDataUrl] = useState<string>("");
 
@@ -85,7 +56,7 @@ function ScannableQr({ code, onReady }: { code: string; onReady?: (dataUrl: stri
   }, [code, onReady]);
 
   return (
-    <div className="flex size-[124px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+    <div className="flex size-[132px] shrink-0 items-center justify-center rounded-[3px] bg-white p-2">
       {dataUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -112,7 +83,6 @@ export default function DashboardContent() {
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [copiedId, setCopiedId] = useState(false);
 
-  // Inline Edit Profile state
   const [editing, setEditing] = useState(false);
   const [editFullName, setEditFullName] = useState("");
   const [editPhone, setEditPhone] = useState("");
@@ -162,7 +132,7 @@ export default function DashboardContent() {
       setCopiedId(true);
       window.setTimeout(() => setCopiedId(false), 1800);
     } catch {
-      // Clipboard blocked in non-secure context; ignore gracefully.
+      // Ignore if clipboard API is unavailable.
     }
   };
 
@@ -213,7 +183,7 @@ export default function DashboardContent() {
 
     const refreshed = getStoredSession();
     if (refreshed) setSession(refreshed);
-    setSaveMessage("Profile updated successfully.");
+    setSaveMessage("Profile updated.");
     setEditing(false);
   };
 
@@ -226,47 +196,35 @@ export default function DashboardContent() {
 
   if (!mounted) {
     return (
-      <div className="mx-auto flex min-h-[60vh] max-w-[1320px] items-center justify-center px-5">
-        <div className="flex items-center gap-3 rounded-full border border-white/10 bg-[#070e26] px-5 py-2.5">
-          <span className="size-2 animate-pulse rounded-full bg-[#6ea4ff]" />
-          <p className="font-geist-mono text-[11.5px] uppercase tracking-[0.18em] text-[#b3c7ff]">
-            Loading Dashboard...
-          </p>
-        </div>
+      <div className="mx-auto flex min-h-[60vh] max-w-[1280px] items-center justify-center px-5">
+        <p className="font-geist-mono text-[11px] uppercase tracking-[0.2em] text-white/55">
+          Loading Dashboard...
+        </p>
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="mx-auto flex min-h-[72vh] max-w-[520px] flex-col items-center justify-center px-5 py-16 text-center">
-        <div className="relative w-full overflow-hidden rounded-2xl border border-white/[0.13] bg-[#070e26] p-8 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] sm:p-10">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#6ea4ff]/65 to-transparent"
-          />
-          <div className="mx-auto flex size-13 items-center justify-center rounded-2xl border border-[#6ea4ff]/35 bg-[#1e74ff]/15 text-[#b3c7ff]">
-            <User className="size-5" />
-          </div>
-          <p className="mt-5 font-geist-mono text-[11px] uppercase tracking-[0.18em] text-[#b3c7ff]">
-            DELEGATE ACCESS
+      <div className="mx-auto flex min-h-[70vh] max-w-[460px] flex-col items-center justify-center px-5 py-16">
+        <div className="w-full rounded-[4px] border border-white/[0.14] bg-[#040a1d] p-8 sm:p-9">
+          <p className="font-geist-mono text-[10.5px] uppercase tracking-[0.18em] text-[#b3c7ff]/80">
+            Delegate Access
           </p>
-          <h1 className="mt-2 font-satoshi text-[30px] font-bold text-white sm:text-[34px]">
-            Dashboard
-          </h1>
-          <p className="mt-2.5 font-rubik text-[14.5px] leading-[1.65] text-white/68">
-            Sign in to access your digital E-Summit&apos;27 QR Pass, profile details, and summit updates.
+          <h1 className="mt-2.5 font-satoshi text-[28px] font-bold text-white">Dashboard</h1>
+          <p className="mt-2 font-rubik text-[14px] leading-[1.6] text-white/62">
+            Sign in to view your E-Summit&apos;27 QR pass, account details, and pass records.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-7 flex gap-3">
             <Link
               href={ROUTES.login}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#1e74ff] px-6 font-satoshi text-[14.5px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
+              className="inline-flex h-11 flex-1 items-center justify-center rounded-[3px] bg-white px-5 font-satoshi text-[14.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff]"
             >
               Sign In
             </Link>
             <Link
               href={ROUTES.signup}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-white/20 bg-white/[0.04] px-6 font-satoshi text-[14.5px] font-semibold text-white transition-colors hover:bg-white/[0.08]"
+              className="inline-flex h-11 flex-1 items-center justify-center rounded-[3px] border border-white/25 px-5 font-satoshi text-[14.5px] font-semibold text-white transition-colors hover:bg-white/[0.06]"
             >
               Create Account
             </Link>
@@ -282,7 +240,7 @@ export default function DashboardContent() {
     tickets.some((t) => t.status.toLowerCase() === "success");
   const activePlanTitle = isPassConfirmed
     ? user.planName || `${user.passTier ?? "Summit"} Pass`
-    : "Pass Pending";
+    : "No active pass";
   const userEvents = EVENTS.filter((e) => user.registeredEvents.includes(e.slug));
   const userWorkshops = WORKSHOPS.filter((w) => user.registeredWorkshops.includes(w.id));
   const orgLabel =
@@ -293,231 +251,144 @@ export default function DashboardContent() {
         : "College / Institution";
   const orgValue = user.college || user.organization || user.startupName || "—";
   const locationValue = [user.state, user.country].filter(Boolean).join(", ") || "—";
-  const initials = getInitials(user.fullName);
 
   return (
-    <div className="relative mx-auto w-full max-w-[1320px] px-5 pb-20 pt-8 sm:px-8 lg:pt-12 xl:px-12">
-      {/* Top Executive Header */}
-      <div className="flex flex-col gap-6 border-b border-white/[0.1] pb-7 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-start gap-4 sm:items-center">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-[#6ea4ff]/35 bg-gradient-to-br from-[#1e74ff]/30 to-[#0a1640] font-satoshi text-[18px] font-bold tracking-wide text-white shadow-[0_10px_28px_rgba(30,116,255,0.22)] sm:size-16 sm:text-[20px]">
-            {initials}
-          </div>
-
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-geist-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b3c7ff]/85">
-                Delegate Dashboard
-              </span>
-              <span className="text-white/25">·</span>
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-geist-mono text-[10px] uppercase tracking-[0.12em]",
-                  isPassConfirmed
-                    ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
-                    : "border-amber-400/35 bg-amber-500/12 text-amber-200",
-                )}
-              >
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    isPassConfirmed ? "bg-emerald-400" : "bg-amber-300",
-                  )}
-                />
-                {isPassConfirmed ? "Pass Active" : "Pass Pending"}
-              </span>
-            </div>
-
-            <h1 className="mt-1.5 truncate font-satoshi text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[38px]">
-              Welcome, {user.fullName}
-            </h1>
-
-            <div className="mt-2 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => void handleCopyId(user.esummitId)}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 font-geist-mono text-[12px] text-[#b3c7ff] transition-colors hover:border-[#b3c7ff]/40 hover:bg-white/[0.08]"
-                title="Copy your E-Summit ID"
-              >
-                <span>{user.esummitId}</span>
-                {copiedId ? (
-                  <Check className="size-3.5 text-emerald-300" />
-                ) : (
-                  <Copy className="size-3.5 text-white/55" />
-                )}
-              </button>
-              {copiedId && (
-                <span className="font-rubik text-[12px] text-emerald-300">Copied</span>
+    <div className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-10 sm:px-8 lg:pt-14 xl:px-10">
+      {/* Editorial Top Header */}
+      <header className="flex flex-col gap-5 border-b border-white/[0.12] pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <p className="font-geist-mono text-[11px] uppercase tracking-[0.2em] text-[#b3c7ff]/75">
+            E-Summit&apos;27 · Dashboard
+          </p>
+          <h1 className="mt-2 truncate font-satoshi text-[32px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[42px]">
+            {user.fullName}
+          </h1>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+            <button
+              type="button"
+              onClick={() => void handleCopyId(user.esummitId)}
+              className="inline-flex items-center gap-1.5 font-geist-mono text-[12.5px] text-[#b3c7ff] transition-colors hover:text-white"
+              title="Copy E-Summit ID"
+            >
+              <span>{user.esummitId}</span>
+              {copiedId ? (
+                <Check className="size-3.5 text-emerald-300" />
+              ) : (
+                <Copy className="size-3.5 text-white/45" />
               )}
-              {syncError && (
-                <span className="font-rubik text-[12.5px] text-amber-200">
-                  Sync note: {syncError}
-                </span>
-              )}
-              {saveMessage && (
-                <span className="inline-flex items-center gap-1 font-rubik text-[12.5px] text-emerald-300">
-                  <CheckCircle2 className="size-3.5" />
-                  {saveMessage}
-                </span>
-              )}
-            </div>
+            </button>
+            <span className="text-white/25">·</span>
+            <span className="font-rubik text-white/60">{formatRoleLabel(user.role)}</span>
+            {copiedId && <span className="font-rubik text-[12px] text-emerald-300">Copied</span>}
+            {saveMessage && <span className="font-rubik text-[12.5px] text-emerald-300">{saveMessage}</span>}
+            {syncError && <span className="font-rubik text-[12.5px] text-amber-200">{syncError}</span>}
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => void syncFromBackend()}
             disabled={syncing}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-3.5 font-satoshi text-[13.5px] font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.08] disabled:opacity-55"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-white/[0.14] px-3.5 font-satoshi text-[13px] font-medium text-white/80 transition-colors hover:border-white/35 hover:text-white disabled:opacity-55"
           >
-            <RefreshCw className={`size-4 ${syncing ? "animate-spin" : ""}`} />
-            {syncing ? "Syncing..." : "Refresh"}
-          </button>
-          <button
-            type="button"
-            onClick={editing ? () => setEditing(false) : startEditing}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#6ea4ff]/35 bg-[#1e74ff]/15 px-3.5 font-satoshi text-[13.5px] font-medium text-[#b3c7ff] transition-colors hover:bg-[#1e74ff]/25 hover:text-white"
-          >
-            {editing ? <X className="size-4" /> : <Edit3 className="size-4" />}
-            {editing ? "Close Editor" : "Edit Profile"}
+            <RefreshCw className={cn("size-3.5", syncing && "animate-spin")} />
+            {syncing ? "Syncing" : "Refresh"}
           </button>
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-3.5 font-satoshi text-[13.5px] font-medium text-white/75 transition-colors hover:border-rose-400/35 hover:bg-rose-500/10 hover:text-rose-200"
+            className="inline-flex h-9 items-center rounded-[3px] border border-white/[0.14] px-3.5 font-satoshi text-[13px] font-medium text-white/70 transition-colors hover:border-white/35 hover:text-white"
           >
-            <LogOut className="size-4" />
             Sign Out
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Contextual Pass Prompt Banner (only when no active pass yet) */}
+      {/* Unpaid Pass Notice Strip */}
       {!isPassConfirmed && (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#6ea4ff]/35 bg-gradient-to-r from-[#0c1d52] via-[#09153c] to-[#070f2b] p-5 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-start gap-3.5">
-            <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#6ea4ff]/35 bg-[#1e74ff]/20 text-[#b3c7ff]">
-              <Ticket className="size-5" />
-            </span>
-            <div>
-              <h2 className="font-satoshi text-[17px] font-bold text-white">
-                Activate your E-Summit&apos;27 Delegate Pass
-              </h2>
-              <p className="mt-0.5 font-rubik text-[13.5px] leading-[1.55] text-white/68">
-                Complete your pass booking to confirm campus entry, speaker sessions, workshops, and hospitality perks.
-              </p>
-            </div>
-          </div>
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[4px] border border-[#b3c7ff]/28 bg-[#08153b] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <p className="font-rubik text-[14px] leading-[1.55] text-white/82">
+            Your delegate pass is not active yet. Book a summit pass to confirm campus check-in, speaker sessions, and hospitality perks.
+          </p>
           <Link
             href={ROUTES.passes}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 font-satoshi text-[14px] font-bold text-[#071133] transition-colors hover:bg-[#e8efff]"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-[3px] bg-white px-5 font-satoshi text-[13.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff]"
           >
             Get Your Pass
-            <ArrowRight className="size-4" />
           </Link>
         </div>
       )}
 
-      {/* Main Two-Column Dashboard Grid */}
-      <div className="mt-8 grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-        {/* Left Column: Boarding-Pass Digital Summit Pass */}
-        <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <div className="relative overflow-hidden rounded-2xl border border-[#6ea4ff]/35 bg-gradient-to-b from-[#0b1b4f] via-[#081234] to-[#060c22] shadow-[0_24px_70px_-20px_rgba(30,116,255,0.35)]">
-            <div
-              aria-hidden="true"
-              className="h-[3px] w-full bg-gradient-to-r from-[#1e74ff]/50 via-[#b3c7ff] to-[#1e74ff]/50"
-            />
-
-            {/* Ticket Top Half */}
-            <div className="p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-geist-mono text-[10.5px] uppercase tracking-[0.18em] text-[#b3c7ff]">
-                  E-SUMMIT&apos;27 · E-PASS
-                </span>
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-geist-mono text-[10px] uppercase tracking-[0.12em]",
-                    isPassConfirmed
-                      ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
-                      : "border-white/20 bg-white/[0.06] text-white/80",
-                  )}
-                >
-                  <ShieldCheck className="size-3" />
-                  {isPassConfirmed ? "Confirmed" : "Pending"}
-                </span>
-              </div>
-
-              <div className="mt-6">
-                <p className="font-geist-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-                  Delegate
-                </p>
-                <p className="mt-1 font-satoshi text-[24px] font-bold leading-snug text-white">
-                  {user.fullName}
-                </p>
-                <p className="mt-1 font-rubik text-[13.5px] text-[#b3c7ff]">
-                  {activePlanTitle}
-                  {isPassConfirmed && user.paymentAmount ? ` · ₹${user.paymentAmount}` : ""}
-                </p>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5">
-                <div>
-                  <p className="font-geist-mono text-[9.5px] uppercase tracking-[0.15em] text-white/45">
-                    E-Summit ID
-                  </p>
-                  <p className="mt-1 font-geist-mono text-[13px] font-medium text-white">
-                    {user.esummitId}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-geist-mono text-[9.5px] uppercase tracking-[0.15em] text-white/45">
-                    Dates
-                  </p>
-                  <p className="mt-1 font-satoshi text-[13px] font-semibold text-white">
-                    {SUMMIT_DATES_LABEL}
-                  </p>
-                </div>
-              </div>
+      {/* Main Two-Column Workspace */}
+      <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        {/* Left: Architectural E-Pass Credential */}
+        <aside className="lg:sticky lg:top-28 lg:col-span-5">
+          <div className="overflow-hidden rounded-[4px] border border-white/[0.16] bg-[#060f2b]">
+            {/* Masthead */}
+            <div className="flex items-baseline justify-between border-b border-white/[0.1] px-6 py-4">
+              <span className="font-cinzel text-[14px] tracking-[0.14em] text-white">
+                E-SUMMIT&apos;27
+              </span>
+              <span className="font-geist-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
+                {SUMMIT_DATES_LABEL}
+              </span>
             </div>
 
-            {/* Perforated Ticket Divider */}
-            <div className="relative flex items-center">
-              <span
-                aria-hidden="true"
-                className="-ml-3 size-6 shrink-0 rounded-full border border-[#6ea4ff]/30 bg-[#020617]"
-              />
-              <div className="mx-2 flex-1 border-t border-dashed border-white/20" />
-              <span
-                aria-hidden="true"
-                className="-mr-3 size-6 shrink-0 rounded-full border border-[#6ea4ff]/30 bg-[#020617]"
-              />
-            </div>
-
-            {/* Ticket Bottom Half: QR + Actions */}
-            <div className="p-6 sm:p-7">
-              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            {/* Credential Body */}
+            <div className="p-6">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <ScannableQr code={user.esummitId} onReady={setQrDataUrl} />
 
-                <div className="min-w-0 flex-1">
-                  <p className="font-geist-mono text-[10px] uppercase tracking-[0.16em] text-[#b3c7ff]">
-                    {isPassConfirmed ? "Gate Check-In Ready" : "Check-In Pass Preview"}
-                  </p>
-                  <p className="mt-1.5 font-rubik text-[13px] leading-[1.55] text-white/68">
-                    {isPassConfirmed
-                      ? `Present this QR code with a valid photo ID at ${SUMMIT_VENUE_LABEL} for instant campus check-in.`
-                      : `Your digital QR code is linked to your account. Complete pass booking to enable gate check-in at ${SUMMIT_VENUE_LABEL}.`}
-                  </p>
+                <div className="min-w-0 flex-1 space-y-3">
+                  <div>
+                    <p className="font-geist-mono text-[9.5px] uppercase tracking-[0.16em] text-white/45">
+                      Delegate
+                    </p>
+                    <p className="mt-0.5 truncate font-satoshi text-[20px] font-bold text-white">
+                      {user.fullName}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-geist-mono text-[9.5px] uppercase tracking-[0.16em] text-white/45">
+                      E-Summit ID
+                    </p>
+                    <p className="mt-0.5 font-geist-mono text-[13px] text-[#b3c7ff]">
+                      {user.esummitId}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-geist-mono text-[9.5px] uppercase tracking-[0.16em] text-white/45">
+                      Pass Status
+                    </p>
+                    <p
+                      className={cn(
+                        "mt-0.5 font-satoshi text-[14px] font-semibold",
+                        isPassConfirmed ? "text-emerald-300" : "text-amber-200",
+                      )}
+                    >
+                      {activePlanTitle}
+                      {isPassConfirmed && user.paymentAmount ? ` · ₹${user.paymentAmount}` : ""}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <p className="mt-5 border-t border-white/[0.09] pt-4 font-rubik text-[12.5px] leading-[1.6] text-white/55">
+                {isPassConfirmed
+                  ? `Present this QR code alongside a valid photo ID at ${SUMMIT_VENUE_LABEL} for gate check-in.`
+                  : `Your QR code is bound to your account. Complete pass payment to activate campus check-in at ${SUMMIT_VENUE_LABEL}.`}
+              </p>
+
+              {/* Utility Actions */}
+              <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {qrDataUrl && (
                   <a
                     href={qrDataUrl}
                     download={`ESummit27-${user.esummitId}.png`}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 font-satoshi text-[13px] font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/[0.12]"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3.5 font-satoshi text-[13px] font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.08]"
                   >
                     <Download className="size-3.5" />
                     Download QR
@@ -528,7 +399,7 @@ export default function DashboardContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#6ea4ff]/35 bg-[#1e74ff]/15 px-3.5 font-satoshi text-[13px] font-semibold text-[#b3c7ff] transition-colors hover:bg-[#1e74ff]/25 hover:text-white",
+                    "inline-flex h-10 items-center justify-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3.5 font-satoshi text-[13px] font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.08]",
                     !qrDataUrl && "sm:col-span-2",
                   )}
                 >
@@ -536,401 +407,271 @@ export default function DashboardContent() {
                   Download NOC
                 </a>
               </div>
+            </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.1] pt-4">
-                <span className="font-rubik text-[12.5px] text-white/55">
-                  {SUMMIT_VENUE_LABEL}
-                </span>
-                <Link
-                  href={ROUTES.passes}
-                  className="inline-flex items-center gap-1 font-satoshi text-[13px] font-semibold text-white transition-colors hover:text-[#b3c7ff]"
-                >
-                  {isPassConfirmed ? "View Passes" : "Book Summit Pass"}
-                  <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
+            {/* Footer Link */}
+            <div className="flex items-center justify-between border-t border-white/[0.1] bg-[#040a1d] px-6 py-3.5">
+              <span className="font-rubik text-[12.5px] text-white/50">{SUMMIT_VENUE_LABEL}</span>
+              <Link
+                href={ROUTES.passes}
+                className="font-satoshi text-[13px] font-semibold text-[#b3c7ff] transition-colors hover:text-white"
+              >
+                {isPassConfirmed ? "View Passes →" : "Book Pass →"}
+              </Link>
             </div>
           </div>
-        </div>
+        </aside>
 
-        {/* Right Column: Overview Tiles, Profile, Pass Records, Tracks */}
-        <div className="flex flex-col gap-6 lg:col-span-7">
-          {/* 3-Tile Quick Summary Strip */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/[0.1] bg-[#070e25] p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/48">
-                  Pass Status
-                </span>
-                <Ticket className="size-4 text-[#6ea4ff]" />
-              </div>
-              <p className="mt-2.5 truncate font-satoshi text-[16px] font-bold text-white">
-                {activePlanTitle}
-              </p>
-              <p className="mt-0.5 font-rubik text-[12px] text-white/50">
-                {isPassConfirmed ? "Verified for entry" : "Awaiting booking"}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.1] bg-[#070e25] p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/48">
-                  Category
-                </span>
-                <User className="size-4 text-[#6ea4ff]" />
-              </div>
-              <p className="mt-2.5 truncate font-satoshi text-[16px] font-bold text-white">
-                {formatRoleLabel(user.role)}
-              </p>
-              <p className="mt-0.5 truncate font-rubik text-[12px] text-white/50">
-                {orgValue}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.1] bg-[#070e25] p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/48">
-                  Summit Dates
-                </span>
-                <CalendarDays className="size-4 text-[#6ea4ff]" />
-              </div>
-              <p className="mt-2.5 font-satoshi text-[16px] font-bold text-white">
-                {SUMMIT_DATES_LABEL}
-              </p>
-              <p className="mt-0.5 truncate font-rubik text-[12px] text-white/50">
-                {SUMMIT_VENUE_LABEL}
-              </p>
-            </div>
-          </div>
-
-          {/* Delegate Profile Card (with seamless in-place editor) */}
-          <div className="rounded-2xl border border-white/[0.11] bg-[#070e25] p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-satoshi text-[20px] font-bold text-white sm:text-[22px]">
-                  Delegate Profile
-                </h2>
-                <p className="mt-0.5 font-rubik text-[13px] text-white/50">
-                  Details synced with your E-Summit&apos;27 delegate pass
-                </p>
-              </div>
+        {/* Right: Clean Tabular Account Ledger */}
+        <div className="flex flex-col gap-8 lg:col-span-7">
+          {/* Profile Ledger */}
+          <section className="rounded-[4px] border border-white/[0.13] bg-[#040a1d]">
+            <div className="flex items-center justify-between border-b border-white/[0.1] px-6 py-4">
+              <h2 className="font-satoshi text-[18px] font-bold text-white">Profile</h2>
               <button
                 type="button"
                 onClick={editing ? () => setEditing(false) : startEditing}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.04] px-3 font-satoshi text-[13px] font-medium text-white/80 transition-colors hover:border-[#b3c7ff]/40 hover:text-white"
+                className="font-satoshi text-[13px] font-medium text-[#b3c7ff] transition-colors hover:text-white"
               >
-                {editing ? <X className="size-3.5" /> : <Edit3 className="size-3.5" />}
                 {editing ? "Cancel" : "Edit"}
               </button>
             </div>
 
             {editing ? (
-              <form onSubmit={handleSaveProfile} className="mt-5 border-t border-white/[0.09] pt-5">
+              <form onSubmit={handleSaveProfile} className="p-6">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       Full Name
                     </label>
                     <input
                       value={editFullName}
                       onChange={(e) => setEditFullName(e.target.value)}
                       required
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       Phone Number
                     </label>
                     <input
                       value={editPhone}
                       onChange={(e) => setEditPhone(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       {orgLabel}
                     </label>
                     <input
                       value={editOrg}
                       onChange={(e) => setEditOrg(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       State
                     </label>
                     <input
                       value={editState}
                       onChange={(e) => setEditState(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       Country
                     </label>
                     <input
                       value={editCountry}
                       onChange={(e) => setEditCountry(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+                    <label className="mb-1.5 block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                       Pincode
                     </label>
                     <input
                       value={editPincode}
                       onChange={(e) => setEditPincode(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 font-satoshi text-[14px] text-white outline-none transition-colors focus:border-[#6ea4ff]"
+                      className="w-full rounded-[3px] border border-white/15 bg-white/[0.03] px-3 py-2 font-satoshi text-[14px] text-white outline-none focus:border-[#b3c7ff]"
                     />
                   </div>
                 </div>
 
                 {saveError && (
-                  <p className="mt-4 rounded-xl border border-rose-400/35 bg-rose-500/10 px-3.5 py-2.5 font-rubik text-[13px] text-rose-200">
-                    {saveError}
-                  </p>
+                  <p className="mt-4 font-rubik text-[13px] text-rose-300">{saveError}</p>
                 )}
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex items-center gap-2.5">
                   <button
                     type="submit"
                     disabled={savingProfile}
-                    className="inline-flex h-10 items-center justify-center rounded-xl bg-[#1e74ff] px-5 font-satoshi text-[14px] font-semibold text-white transition-colors hover:bg-[#3a86ff] disabled:opacity-60"
+                    className="inline-flex h-10 items-center justify-center rounded-[3px] bg-white px-5 font-satoshi text-[13.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff] disabled:opacity-60"
                   >
-                    {savingProfile ? "Saving Changes..." : "Save Changes"}
+                    {savingProfile ? "Saving..." : "Save Changes"}
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditing(false)}
-                    className="inline-flex h-10 items-center justify-center rounded-xl border border-white/15 px-4 font-satoshi text-[14px] font-medium text-white/75 transition-colors hover:bg-white/[0.06]"
+                    className="inline-flex h-10 items-center justify-center rounded-[3px] border border-white/20 px-4 font-satoshi text-[13.5px] font-medium text-white/75 hover:bg-white/[0.05]"
                   >
                     Cancel
                   </button>
                 </div>
               </form>
             ) : (
-              <dl className="mt-5 grid grid-cols-1 gap-3.5 border-t border-white/[0.09] pt-5 sm:grid-cols-2">
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#b3c7ff]">
-                    <Mail className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                      Email
-                    </dt>
-                    <dd className="mt-0.5 truncate font-satoshi text-[14.5px] font-medium text-white">
-                      {user.email || "—"}
-                    </dd>
-                  </div>
+              <dl className="divide-y divide-white/[0.08] px-6">
+                <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-rubik text-[13px] text-white/48">Email</dt>
+                  <dd className="truncate font-satoshi text-[14.5px] text-white sm:col-span-2">
+                    {user.email || "—"}
+                  </dd>
                 </div>
-
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#b3c7ff]">
-                    <Phone className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                      Phone
-                    </dt>
-                    <dd className="mt-0.5 font-satoshi text-[14.5px] font-medium text-white">
-                      {user.phone || "—"}
-                    </dd>
-                  </div>
+                <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-rubik text-[13px] text-white/48">Phone</dt>
+                  <dd className="font-satoshi text-[14.5px] text-white sm:col-span-2">
+                    {user.phone || "—"}
+                  </dd>
                 </div>
-
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#b3c7ff]">
-                    <Building2 className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                      {orgLabel}
-                    </dt>
-                    <dd className="mt-0.5 truncate font-satoshi text-[14.5px] font-medium text-white">
-                      {orgValue}
-                    </dd>
-                  </div>
+                <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-rubik text-[13px] text-white/48">{orgLabel}</dt>
+                  <dd className="font-satoshi text-[14.5px] text-white sm:col-span-2">
+                    {orgValue}
+                  </dd>
                 </div>
-
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[#b3c7ff]">
-                    <MapPin className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                      Location
-                    </dt>
-                    <dd className="mt-0.5 truncate font-satoshi text-[14.5px] font-medium text-white">
-                      {locationValue}
-                      {user.pincode ? ` · ${user.pincode}` : ""}
-                    </dd>
-                  </div>
+                <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-rubik text-[13px] text-white/48">Location</dt>
+                  <dd className="font-satoshi text-[14.5px] text-white sm:col-span-2">
+                    {locationValue}
+                    {user.pincode ? `, ${user.pincode}` : ""}
+                  </dd>
                 </div>
               </dl>
             )}
-          </div>
+          </section>
 
-          {/* Ticket / Payment History */}
+          {/* Pass Records */}
           {tickets.length > 0 && (
-            <div className="rounded-2xl border border-white/[0.11] bg-[#070e25] p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="font-satoshi text-[20px] font-bold text-white sm:text-[22px]">
-                  Pass Records
-                </h2>
-                <span className="font-geist-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45">
-                  {tickets.length} {tickets.length === 1 ? "Record" : "Records"}
-                </span>
+            <section className="rounded-[4px] border border-white/[0.13] bg-[#040a1d]">
+              <div className="border-b border-white/[0.1] px-6 py-4">
+                <h2 className="font-satoshi text-[18px] font-bold text-white">Pass Records</h2>
               </div>
-              <div className="mt-4 divide-y divide-white/[0.08] border-t border-white/[0.09]">
+              <div className="divide-y divide-white/[0.08] px-6">
                 {tickets.map((t) => {
                   const s = t.status.toLowerCase();
-                  const statusTone =
+                  const statusColor =
                     s === "success"
-                      ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
+                      ? "text-emerald-300"
                       : s === "failed"
-                        ? "border-rose-400/35 bg-rose-500/15 text-rose-200"
-                        : "border-amber-400/35 bg-amber-500/12 text-amber-200";
+                        ? "text-rose-300"
+                        : "text-amber-200";
                   return (
                     <div key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                       <div>
-                        <p className="font-satoshi text-[15.5px] font-semibold text-white">{t.plan}</p>
-                        <p className="mt-0.5 font-geist-mono text-[11.5px] text-white/55 tabular-nums">
+                        <p className="font-satoshi text-[15px] font-semibold text-white">{t.plan}</p>
+                        <p className="mt-0.5 font-geist-mono text-[11.5px] text-white/48 tabular-nums">
                           Qty {t.quantity} · ₹{t.amount}
                         </p>
                       </div>
-                      <span
-                        className={cn(
-                          "rounded-full border px-2.5 py-0.5 font-geist-mono text-[10px] uppercase tracking-[0.12em]",
-                          statusTone,
-                        )}
-                      >
+                      <span className={cn("font-geist-mono text-[11px] uppercase tracking-[0.14em]", statusColor)}>
                         {t.status}
                       </span>
                     </div>
                   );
                 })}
               </div>
-            </div>
+            </section>
           )}
 
-          {/* Summit Tracks: Competitions & Workshops */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {/* Competitions */}
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.11] bg-[#070e25] p-6">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-[#6ea4ff]/30 bg-[#1e74ff]/15 text-[#b3c7ff]">
-                    <Trophy className="size-5" />
-                  </span>
+          {/* Summit Directory (Competitions & Workshops) */}
+          <section className="rounded-[4px] border border-white/[0.13] bg-[#040a1d]">
+            <div className="border-b border-white/[0.1] px-6 py-4">
+              <h2 className="font-satoshi text-[18px] font-bold text-white">Summit Tracks</h2>
+            </div>
+
+            <div className="divide-y divide-white/[0.08]">
+              {/* Competitions */}
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-satoshi text-[15.5px] font-semibold text-white">
+                      Competitions
+                    </h3>
+                    {userEvents.length === 0 && (
+                      <p className="mt-1 font-rubik text-[13.5px] text-white/58">
+                        Ideastorm, Productathon, Case Challenge, and Investo.
+                      </p>
+                    )}
+                  </div>
                   <Link
                     href={ROUTES.events}
-                    className="inline-flex items-center gap-1 font-satoshi text-[13px] font-semibold text-[#b3c7ff] transition-colors hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 font-satoshi text-[13px] font-medium text-[#b3c7ff] transition-colors hover:text-white"
                   >
-                    Explore All
-                    <ArrowUpRight className="size-4" />
+                    Explore
+                    <ArrowUpRight className="size-3.5" />
                   </Link>
                 </div>
 
-                <h2 className="mt-4 font-satoshi text-[20px] font-bold text-white">
-                  Competitions
-                </h2>
-
-                {userEvents.length > 0 ? (
-                  <div className="mt-4 flex flex-col gap-2.5">
+                {userEvents.length > 0 && (
+                  <div className="mt-3.5 divide-y divide-white/[0.06] border-t border-white/[0.08]">
                     {userEvents.map((ev) => (
                       <Link
                         key={ev.slug}
                         href={ROUTES.event(ev.slug)}
-                        className="rounded-xl border border-white/[0.09] bg-white/[0.025] p-3.5 transition-colors hover:border-[#b3c7ff]/40 hover:bg-white/[0.05]"
+                        className="flex items-center justify-between gap-3 py-2.5 text-[14px] text-white/88 transition-colors hover:text-[#b3c7ff]"
                       >
-                        <span className="font-geist-mono text-[9.5px] uppercase tracking-wider text-[#b3c7ff]">
-                          {ev.track}
-                        </span>
-                        <p className="mt-0.5 font-satoshi text-[15.5px] font-bold text-white">
-                          {ev.title}
-                        </p>
-                        <p className="mt-1 font-geist-mono text-[11px] text-white/55">
-                          Prize Pool: {ev.prizePool}
-                        </p>
+                        <span className="font-satoshi font-medium">{ev.title}</span>
+                        <span className="font-geist-mono text-[11px] text-white/48">{ev.track}</span>
                       </Link>
                     ))}
                   </div>
-                ) : (
-                  <p className="mt-2 font-rubik text-[13.5px] leading-[1.6] text-white/62">
-                    Explore E-Summit&apos;27 flagship competitions across Ideastorm, Productathon, Case Challenge, and Investo.
-                  </p>
                 )}
               </div>
 
-              <Link
-                href={ROUTES.events}
-                className="mt-5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] font-satoshi text-[13.5px] font-semibold text-white transition-colors hover:border-[#b3c7ff]/40 hover:bg-white/[0.08]"
-              >
-                Browse Competitions
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
-
-            {/* Workshops & Sessions */}
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.11] bg-[#070e25] p-6">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-[#6ea4ff]/30 bg-[#1e74ff]/15 text-[#b3c7ff]">
-                    <Wrench className="size-5" />
-                  </span>
+              {/* Workshops */}
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-satoshi text-[15.5px] font-semibold text-white">
+                      Workshops &amp; Sessions
+                    </h3>
+                    {userWorkshops.length === 0 && (
+                      <p className="mt-1 font-rubik text-[13.5px] text-white/58">
+                        Hands-on sessions across AI, product engineering, and venture finance.
+                      </p>
+                    )}
+                  </div>
                   <Link
                     href={ROUTES.workshops}
-                    className="inline-flex items-center gap-1 font-satoshi text-[13px] font-semibold text-[#b3c7ff] transition-colors hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 font-satoshi text-[13px] font-medium text-[#b3c7ff] transition-colors hover:text-white"
                   >
-                    View Schedule
-                    <ArrowUpRight className="size-4" />
+                    Browse
+                    <ArrowUpRight className="size-3.5" />
                   </Link>
                 </div>
 
-                <h2 className="mt-4 font-satoshi text-[20px] font-bold text-white">
-                  Workshops &amp; Sessions
-                </h2>
-
-                {userWorkshops.length > 0 ? (
-                  <div className="mt-4 flex flex-col gap-2.5">
+                {userWorkshops.length > 0 && (
+                  <div className="mt-3.5 divide-y divide-white/[0.06] border-t border-white/[0.08]">
                     {userWorkshops.map((w) => (
-                      <div
-                        key={w.id}
-                        className="rounded-xl border border-white/[0.09] bg-white/[0.025] p-3.5"
-                      >
-                        <p className="font-satoshi text-[15px] font-semibold text-white">{w.title}</p>
-                        <div className="mt-1 flex items-center justify-between gap-2">
-                          <span className="font-geist-mono text-[10.5px] text-white/55">
-                            {w.track} · {w.duration}
-                          </span>
-                          <span className="font-geist-mono text-[10px] uppercase tracking-wider text-emerald-300">
-                            Reserved
-                          </span>
-                        </div>
+                      <div key={w.id} className="flex items-center justify-between gap-3 py-2.5">
+                        <span className="font-satoshi text-[14px] font-medium text-white/88">
+                          {w.title}
+                        </span>
+                        <span className="font-geist-mono text-[10.5px] uppercase tracking-[0.12em] text-emerald-300">
+                          Reserved
+                        </span>
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <p className="mt-2 font-rubik text-[13.5px] leading-[1.6] text-white/62">
-                    Hands-on workshops across AI, product engineering, and venture finance included with eligible summit passes.
-                  </p>
                 )}
               </div>
-
-              <Link
-                href={ROUTES.workshops}
-                className="mt-5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] font-satoshi text-[13.5px] font-semibold text-white transition-colors hover:border-[#b3c7ff]/40 hover:bg-white/[0.08]"
-              >
-                Browse Workshops
-                <ArrowRight className="size-3.5" />
-              </Link>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>
