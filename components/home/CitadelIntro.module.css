@@ -1,5 +1,5 @@
-/* Rising Monolith & Orbiting Horizons — architectural intro for E-Summit'27 */
-:global(body):has(.film) { --intro-duration: 3.9s; }
+/* Cinema letterbox match-cut intro using the real painted citadel horizon */
+:global(body):has(.film) { --intro-duration: 2.75s; }
 :global(body):has(.film) :global(header),
 :global(body):has(.film) [data-hero-copy] {
   animation: reveal var(--intro-duration) ease-out both;
@@ -30,7 +30,7 @@
     pointer-events: none;
   }
 }
-.intro:not(:has(.film)) { background: #000718; }
+.intro:not(:has(.film)) { background: #000614; }
 :global(html):has(.intro[open]) { overflow: hidden; }
 
 .film {
@@ -38,244 +38,58 @@
   inset: 0;
   isolation: isolate;
   overflow: hidden;
-  background: #000614;
+  background: #000510;
   animation: film-dissolve var(--intro-duration) linear both;
 }
 
-.sky {
+/* Match-cut of the real hero citadel painting pulling smoothly back to scale(1) */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  animation: backdrop-settle var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 52% at 50% 68%, rgba(20, 56, 148, 0.42) 0%, rgba(5, 13, 40, 0.85) 54%, #000614 100%);
+    radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0, 6, 20, 0.28) 0%, rgba(0, 6, 20, 0.72) 100%);
 }
 
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.star {
-  position: absolute;
-  border-radius: 999px;
-  background: #dbe8ff;
-  opacity: 0;
-  animation: star-twinkle var(--intro-duration) ease-in-out both;
-}
-
-/* Soft lunar halo cresting behind the central monolith */
-.crestGlow {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: min(74vw, 680px);
-  aspect-ratio: 1.4;
-  translate: -50% -50%;
-  background:
-    radial-gradient(ellipse 56% 52% at 50% 56%, rgba(255, 241, 206, 0.36) 0%, rgba(124, 174, 255, 0.24) 36%, rgba(16, 48, 128, 0) 72%);
-  animation: crest-bloom var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Orbiting horizon rings */
-.orbitStage {
-  position: absolute;
-  left: 50%;
-  top: 56%;
-  width: min(88vw, 860px);
-  height: min(46vh, 380px);
-  translate: -50% -50%;
-  perspective: 900px;
-  pointer-events: none;
-  animation: orbit-stage var(--intro-duration) ease-out both;
-}
-
-.orbitRing {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 999px;
-  transform-style: preserve-3d;
-}
-
-.orbitOuter {
-  width: 100%;
-  height: 100%;
-  translate: -50% -50%;
-  border: 1px solid rgba(179, 199, 255, 0.24);
-  box-shadow: 0 0 24px rgba(82, 144, 255, 0.14);
-  animation: orbit-outer-spin var(--intro-duration) cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.orbitInner {
-  width: 70%;
-  height: 68%;
-  translate: -50% -50%;
-  border: 1px solid rgba(255, 234, 192, 0.2);
-  animation: orbit-inner-spin var(--intro-duration) cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.orbitNode {
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  translate: -50% 0;
-  border-radius: 999px;
-  background: #e8f1ff;
-  box-shadow: 0 0 12px 2px rgba(146, 192, 255, 0.9);
-}
-
-.orbitNodeWarm {
-  top: auto;
-  bottom: -3px;
-  background: #fff2d4;
-  box-shadow: 0 0 12px 2px rgba(255, 217, 150, 0.85);
-}
-
-/* Vertical ignition beam & horizontal horizon plane */
-.axisBeam {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 24%;
-  width: 2px;
-  translate: -50% 0;
-  transform-origin: top center;
-  background: linear-gradient(180deg, rgba(179, 199, 255, 0) 0%, rgba(215, 232, 255, 0.9) 55%, #fff5dc 100%);
-  box-shadow: 0 0 18px 2px rgba(154, 196, 255, 0.65);
-  animation: axis-ignition var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.horizonLine {
-  position: absolute;
-  left: 50%;
-  top: 76%;
-  width: 100%;
-  height: 1px;
-  translate: -50% 0;
-  transform-origin: center;
-  background: linear-gradient(90deg, transparent 0%, rgba(179, 199, 255, 0.22) 20%, rgba(232, 242, 255, 0.85) 50%, rgba(179, 199, 255, 0.22) 80%, transparent 100%);
-  animation: horizon-expand var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Rising Architectural Citadel Monoliths */
-.citadelViewport {
+/* Clean matte cinema letterbox shutters */
+.shutterTop,
+.shutterBottom {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  bottom: 24%;
-  overflow: hidden;
-  display: flex;
-  pointer-events: none;
-}
-
-.gateHalf {
-  position: relative;
-  width: 50%;
-  height: 100%;
+  height: 50%;
+  background: #000510;
   will-change: transform;
 }
 
-.gateLeft {
-  animation: gate-part-left var(--intro-duration) cubic-bezier(0.65, 0, 0.25, 1) both;
-}
-.gateRight {
-  animation: gate-part-right var(--intro-duration) cubic-bezier(0.65, 0, 0.25, 1) both;
+.shutterTop {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  animation: shutter-top var(--intro-duration) cubic-bezier(0.72, 0, 0.22, 1) both;
 }
 
-.monolith {
-  position: absolute;
+.shutterBottom {
   bottom: 0;
-  border-top: 1px solid rgba(196, 218, 255, 0.42);
-  background: linear-gradient(180deg, #0d1d4f 0%, #060e2a 48%, #020718 100%);
-  will-change: transform, opacity;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  animation: shutter-bottom var(--intro-duration) cubic-bezier(0.72, 0, 0.22, 1) both;
 }
 
-/* Subtle architectural vertical rib */
-.monolith::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(179, 199, 255, 0.14) 0%, transparent 18%, transparent 82%, rgba(179, 199, 255, 0.1) 100%);
-}
-
-/* Left wing towers (positioned relative to right edge = center seam) */
-.towerCoreL {
-  right: 1px;
-  width: clamp(32px, 5.2vw, 68px);
-  height: 56%;
-  border-right: 1px solid rgba(232, 242, 255, 0.65);
-  background: linear-gradient(180deg, #162e73 0%, #081438 45%, #02081b 100%);
-  animation: rise-core var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerInnerL {
-  right: calc(clamp(32px, 5.2vw, 68px) + clamp(8px, 1.1vw, 16px));
-  width: clamp(28px, 4.6vw, 60px);
-  height: 41%;
-  animation: rise-inner var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerMidL {
-  right: calc(clamp(60px, 9.8vw, 128px) + clamp(18px, 2.2vw, 32px));
-  width: clamp(24px, 4vw, 54px);
-  height: 29%;
-  animation: rise-mid var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerOuterL {
-  right: calc(clamp(84px, 13.8vw, 182px) + clamp(28px, 3.4vw, 50px));
-  width: clamp(22px, 3.6vw, 48px);
-  height: 18%;
-  opacity: 0.82;
-  animation: rise-outer var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Right wing towers (mirror of left wing) */
-.towerCoreR {
-  left: 1px;
-  width: clamp(32px, 5.2vw, 68px);
-  height: 56%;
-  border-left: 1px solid rgba(232, 242, 255, 0.65);
-  background: linear-gradient(180deg, #162e73 0%, #081438 45%, #02081b 100%);
-  animation: rise-core var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerInnerR {
-  left: calc(clamp(32px, 5.2vw, 68px) + clamp(8px, 1.1vw, 16px));
-  width: clamp(28px, 4.6vw, 60px);
-  height: 41%;
-  animation: rise-inner var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerMidR {
-  left: calc(clamp(60px, 9.8vw, 128px) + clamp(18px, 2.2vw, 32px));
-  width: clamp(24px, 4vw, 54px);
-  height: 29%;
-  animation: rise-mid var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.towerOuterR {
-  left: calc(clamp(84px, 13.8vw, 182px) + clamp(28px, 3.4vw, 50px));
-  width: clamp(22px, 3.6vw, 48px);
-  height: 18%;
-  opacity: 0.82;
-  animation: rise-outer var(--intro-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.horizonBase {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 76%;
-  bottom: 0;
-  background:
-    radial-gradient(ellipse 46% 55% at 50% 0%, rgba(86, 142, 255, 0.2) 0%, rgba(2, 7, 22, 0.96) 65%),
-    #000614;
-}
-
-/* Title lockup */
+/* Restrained editorial title lockup */
 .titleBlock {
   position: absolute;
   left: 50%;
-  top: 23%;
+  top: 50%;
   translate: -50% -50%;
-  width: min(92vw, 900px);
+  width: min(90vw, 820px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -286,163 +100,87 @@
 
 .eyebrow {
   font-family: var(--font-satoshi), sans-serif;
-  font-size: clamp(10px, 1.05vw, 12.5px);
+  font-size: clamp(10px, 1vw, 12px);
   font-weight: 500;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(186, 208, 255, 0.85);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .theme {
   font-family: var(--font-cinzel), serif;
-  font-size: clamp(22px, 3.4vw, 52px);
+  font-size: clamp(22px, 3.4vw, 50px);
   font-weight: 400;
   line-height: 1.15;
-  color: #f7f9ff;
-  text-shadow: 0 4px 28px rgba(0, 7, 24, 0.95);
+  color: #ffffff;
   animation: theme-tracking var(--intro-duration) ease-out both;
-}
-
-/* Controls */
-.replay {
-  position: absolute;
-  z-index: 12;
-  left: max(5vw, 68px);
-  bottom: 5svh;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 0;
-  color: #dbe8ffcf;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-}
-.replay span { font-size: 18px; }
-.replay:hover, .replay:focus-visible { color: white; text-shadow: 0 0 12px #aacaff; }
-@media (max-width: 900px) {
-  .replay { left: 22px; bottom: 68px; }
 }
 
 .skip {
   position: absolute;
-  right: max(22px, 4vw);
-  bottom: max(24px, 5svh);
-  padding: 9px 15px;
+  right: max(20px, 3.5vw);
+  bottom: max(20px, 4svh);
+  padding: 8px 14px;
   border-radius: 3px;
-  background: rgba(2, 8, 24, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  font-size: 13px;
+  background: rgba(0, 6, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.88);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
-.skip span { margin-left: 8px; }
+.skip span { margin-left: 6px; }
 .skip:hover, .skip:focus-visible {
-  background: rgba(17, 46, 98, 0.88);
-  border-color: rgba(179, 199, 255, 0.55);
+  background: rgba(12, 26, 62, 0.9);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 /* Legacy unused stub classes for TrackingRunner module compatibility */
 .runner { display: none; }
 .far { display: none; }
 
-/* Keyframes */
-@keyframes star-twinkle {
-  0% { opacity: 0; }
-  22%, 72% { opacity: 0.72; }
-  100% { opacity: 0; }
+@keyframes backdrop-settle {
+  0% { transform: scale(1.11); opacity: 0.45; }
+  38% { opacity: 0.95; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes axis-ignition {
-  0% { transform: scaleY(0); opacity: 0; }
-  12% { transform: scaleY(1); opacity: 1; }
-  66% { transform: scaleY(1); opacity: 0.9; }
-  82%, 100% { transform: scaleY(1) scaleX(16); opacity: 0; }
+@keyframes shutter-top {
+  0%, 8% { transform: translateY(0%); }
+  46% { transform: translateY(-74%); }
+  74% { transform: translateY(-74%); }
+  100% { transform: translateY(-102%); }
 }
 
-@keyframes horizon-expand {
-  0%, 7% { transform: scaleX(0); opacity: 0; }
-  22% { transform: scaleX(1); opacity: 1; }
-  74% { opacity: 0.85; }
-  92%, 100% { opacity: 0; }
-}
-
-@keyframes crest-bloom {
-  0%, 16% { opacity: 0; transform: scale(0.55); }
-  48% { opacity: 1; transform: scale(1); }
-  78% { opacity: 0.9; transform: scale(1.16); }
-  100% { opacity: 0; transform: scale(1.3); }
-}
-
-@keyframes orbit-stage {
-  0%, 12% { opacity: 0; transform: scale(0.84); }
-  32%, 70% { opacity: 1; transform: scale(1); }
-  90%, 100% { opacity: 0; transform: scale(1.18); }
-}
-
-@keyframes orbit-outer-spin {
-  0% { transform: rotateX(71deg) rotateZ(-36deg); }
-  100% { transform: rotateX(71deg) rotateZ(44deg); }
-}
-
-@keyframes orbit-inner-spin {
-  0% { transform: rotateX(74deg) rotateZ(40deg); }
-  100% { transform: rotateX(74deg) rotateZ(-46deg); }
-}
-
-@keyframes rise-core {
-  0%, 12% { transform: translateY(105%); }
-  44%, 100% { transform: translateY(0%); }
-}
-@keyframes rise-inner {
-  0%, 16% { transform: translateY(105%); }
-  48%, 100% { transform: translateY(0%); }
-}
-@keyframes rise-mid {
-  0%, 20% { transform: translateY(105%); }
-  52%, 100% { transform: translateY(0%); }
-}
-@keyframes rise-outer {
-  0%, 24% { transform: translateY(105%); }
-  56%, 100% { transform: translateY(0%); }
-}
-
-@keyframes gate-part-left {
-  0%, 66% { transform: translateX(0); }
-  96%, 100% { transform: translateX(-56vw); }
-}
-@keyframes gate-part-right {
-  0%, 66% { transform: translateX(0); }
-  96%, 100% { transform: translateX(56vw); }
+@keyframes shutter-bottom {
+  0%, 8% { transform: translateY(0%); }
+  46% { transform: translateY(74%); }
+  74% { transform: translateY(74%); }
+  100% { transform: translateY(102%); }
 }
 
 @keyframes title-sequence {
-  0%, 24% { opacity: 0; transform: translateY(12px); }
-  40%, 66% { opacity: 1; transform: translateY(0); }
-  82%, 100% { opacity: 0; transform: translateY(-8px); }
+  0%, 16% { opacity: 0; transform: translateY(8px); }
+  34%, 64% { opacity: 1; transform: translateY(0); }
+  82%, 100% { opacity: 0; transform: translateY(-6px); }
 }
 
 @keyframes theme-tracking {
-  0%, 24% { letter-spacing: 0.05em; }
-  75%, 100% { letter-spacing: 0.14em; }
+  0%, 16% { letter-spacing: 0.05em; }
+  78%, 100% { letter-spacing: 0.12em; }
 }
 
 @keyframes film-dissolve {
-  0%, 74% { opacity: 1; }
+  0%, 76% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes reveal {
-  0%, 80% { opacity: 0; }
+  0%, 76% { opacity: 0; }
   100% { opacity: 1; }
 }
 
-@media (max-width: 640px) {
-  .titleBlock { top: 26%; }
-  .orbitStage { width: 118vw; height: 260px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .intro, .replay { display: none; }
+  .intro { display: none; }
 }

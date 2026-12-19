@@ -5,7 +5,6 @@ import { fontVariables } from "@/lib/fonts";
 import CursorRipples from "@/components/layout/CursorRipples";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import AnalyticsTracker from "@/components/layout/AnalyticsTracker";
-import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AnalyticsTracker />
         <CursorRipples />
         {children}
-        <WhatsAppFloat />
       </body>
     </html>
   );

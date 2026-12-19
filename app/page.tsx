@@ -12,6 +12,7 @@ import ExpoNetworkingBand from "@/components/home/ExpoNetworkingBand";
 import EntertainmentSection from "@/components/home/EntertainmentSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FaqSection from "@/components/home/FaqSection";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         <TestimonialsSection />
         <FaqSection />
       </div>
+      <WhatsAppFloat />
     </PageShell>
   );
 }

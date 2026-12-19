@@ -23,7 +23,7 @@ export default function CountdownUnit({ value, label }: CountdownUnitProps) {
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? undefined : { y: 20, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="block font-ciguatera text-[36px] leading-[44px] tabular-nums text-white [text-shadow:0px_0px_18px_rgba(140,178,255,0.5)] sm:text-[44px] sm:leading-[52px]"
+            className="block font-ciguatera text-[36px] leading-[44px] tabular-nums text-white sm:text-[44px] sm:leading-[52px]"
           >
             {value}
           </motion.span>
