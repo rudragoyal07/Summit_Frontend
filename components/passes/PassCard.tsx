@@ -1,17 +1,15 @@
-// Figma-true PassCard: preserves midnight/indigo tier framing, original planet-star artwork on featured pass, expandable promo code input, and checkout gated behind a validated delegate login.
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, X } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, CheckCircle2, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import PassFeatureRow from "@/components/passes/PassFeatureRow";
+import { buildSmartPayUrl, type Pass } from "@/data/passes";
 import { createTicketOrder, type TicketOrderResult } from "@/lib/api";
 import { passLoginHref, requireDelegateSession } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
-import { buildSmartPayUrl, type Pass } from "@/data/passes";
 import { ROUTES } from "@/lib/routes";
 
 export interface PassCardProps {
@@ -21,7 +19,18 @@ export interface PassCardProps {
 
 export default function PassCard({ pass, className }: PassCardProps) {
   const router = useRouter();
-  const { id, badge, name, backendPlanName, tagline, price, priceAmount, originalPrice, ctaLabel, featured, features, smartPayUrl } = pass;
+  const {
+    id,
+    name,
+    backendPlanName,
+    price,
+    priceAmount,
+    originalPrice,
+    ctaLabel,
+    featured,
+    features,
+    smartPayUrl,
+  } = pass;
   const [creatingOrder, setCreatingOrder] = useState(false);
   const [orderError, setOrderError] = useState("");
   const [orderResult, setOrderResult] = useState<{
@@ -30,6 +39,8 @@ export default function PassCard({ pass, className }: PassCardProps) {
     delegateEmail: string;
     esummitId: string;
   } | null>(null);
+
+  const includedCount = features.filter((f) => f.included).length;
 
   const handleSelectPass = async () => {
     setOrderError("");
@@ -76,88 +87,103 @@ export default function PassCard({ pass, className }: PassCardProps) {
       <article
         aria-labelledby={`pass-${id}-name`}
         className={cn(
-          "relative flex h-full w-full flex-col items-start gap-4 overflow-clip rounded-[6px] border border-solid p-[22px] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-[4px] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-[28px] lg:p-[20px] xl:p-[28px]",
+          "group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
           featured
-            ? "border-[rgba(178,199,255,0.52)] bg-gradient-to-b from-[#001256] to-[#080f2e] shadow-[0px_0px_48px_0px_rgba(0,42,155,0.45)] hover:shadow-[0px_0px_64px_0px_rgba(0,42,155,0.65)]"
-            : "border-white/[0.12] bg-[#090f26] hover:border-[#b3c7ff]/35 hover:shadow-[0px_0px_32px_0px_rgba(0,42,155,0.3)]",
+            ? "border-[#7aa7ff]/55 bg-gradient-to-b from-[#0b1c54] via-[#081338] to-[#060c23] shadow-[0_20px_70px_-15px_rgba(30,116,255,0.42)] lg:-translate-y-2 lg:hover:-translate-y-3"
+            : "border-white/[0.11] bg-[#070e25] shadow-[0_14px_40px_-20px_rgba(0,0,0,0.75)] hover:border-[#b3c7ff]/30",
           className,
         )}
       >
-        {/* Top: crown icon + badge */}
-        <div className="flex w-full items-center justify-between gap-2">
-          <span className="flex size-[36px] shrink-0 items-center justify-center rounded-[4px] bg-[#1e5bff]">
-            <Image src="/icons/passes/icon-crown.svg" alt="" width={18} height={18} className="size-[18px]" />
-          </span>
-          <span
-            className={cn(
-              "shrink-0 whitespace-nowrap rounded-[3px] px-[10px] py-[5px] font-geist-mono text-[10px] font-medium leading-[normal] uppercase tracking-[0.1em]",
-              featured ? "bg-white text-[#0a1440]" : "bg-white/[0.06] text-[#b3c7ff]",
-            )}
-          >
-            {badge}
-          </span>
-        </div>
-
-        {/* Name */}
-        <div className="flex flex-col items-start gap-[4px] leading-[normal]">
-          <h2 id={`pass-${id}-name`} className="font-rubik text-[30px] font-medium text-white">
-            {name}
-          </h2>
-          <p className="font-rubik text-[14px] font-normal text-white/60">{tagline}</p>
-        </div>
-
-        {/* Price */}
-        <p className="flex flex-wrap items-baseline gap-x-2 whitespace-nowrap sm:gap-x-3 lg:gap-x-2 xl:gap-x-3 leading-[normal]">
-          <span className="font-rubik text-[38px] font-medium text-white sm:text-[44px] lg:text-[36px] xl:text-[44px]">{price}</span>
-          <s className="font-rubik text-[20px] font-normal text-white/35 sm:text-[22px] lg:text-[18px] xl:text-[22px]">
-            <span className="sr-only">was </span>
-            {originalPrice}
-          </s>
-          <span className="font-rubik text-[14px] font-normal text-white/50">/ person</span>
-        </p>
-
-        {/* CTA */}
-        <button
-          type="button"
-          disabled={creatingOrder}
-          onClick={() => void handleSelectPass()}
+        {/* Top luminous hairline accent */}
+        <div
+          aria-hidden="true"
           className={cn(
-            "flex h-12 w-full items-center justify-center rounded-[4px] py-[14px] font-satoshi text-[15px] font-bold leading-[normal] transition-[background-color,box-shadow,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000718] disabled:opacity-65",
+            "h-[2px] w-full",
             featured
-              ? "bg-white text-[#0a1440] hover:bg-[#e6ecff] hover:shadow-[0px_0px_18.1px_0px_rgba(179,199,255,0.45)]"
-              : "border border-solid border-white/35 bg-white/[0.05] text-white hover:border-white/60 hover:bg-white/[0.1]",
+              ? "bg-gradient-to-r from-[#1e74ff]/40 via-[#b3c7ff] to-[#1e74ff]/40"
+              : "bg-gradient-to-r from-transparent via-white/20 to-transparent",
           )}
-        >
-          {creatingOrder ? "Redirecting to Payment..." : ctaLabel}
-        </button>
+        />
 
-        {orderError && (
-          <p role="alert" className="w-full rounded-[4px] border border-rose-400/35 bg-rose-500/10 px-3 py-2 font-rubik text-[12.5px] text-rose-200">
-            {orderError}
-          </p>
-        )}
-
-        {/* Features */}
-        <div className="relative z-[1] flex w-full flex-col items-start gap-[14px] border-t border-white/10 pt-[20px]">
-          <h3 className="whitespace-nowrap font-geist-mono text-[11px] font-normal leading-[normal] text-[#b3c7ff]/80">
-            WHAT&apos;S INCLUDED
-          </h3>
-          <ul className="flex w-full flex-col gap-3">
-            {features.map((f) => (
-              <PassFeatureRow key={f.label} label={f.label} included={f.included} />
-            ))}
-          </ul>
-        </div>
-
+        {/* Subtle radial glow for center featured card */}
         {featured && (
-          <Image
-            src="/images/passes/professional-planet-star.webp"
-            alt=""
-            width={248}
-            height={248}
-            className="pointer-events-none absolute -bottom-[14px] -right-[50px] size-[248px] object-cover opacity-20"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 left-1/2 h-[180px] w-[280px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.28)_0%,rgba(8,19,56,0)_75%)]"
           />
         )}
+
+        <div className="relative flex flex-1 flex-col p-6 sm:p-7 xl:p-8">
+          {/* Tier Title */}
+          <h2
+            id={`pass-${id}-name`}
+            className="font-satoshi text-[26px] font-bold tracking-[-0.015em] text-white sm:text-[28px]"
+          >
+            {name}
+          </h2>
+
+          {/* Price Block */}
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
+            <span className="font-satoshi text-[40px] font-bold leading-none tracking-[-0.02em] text-white sm:text-[46px] lg:text-[40px] xl:text-[46px]">
+              {price}
+            </span>
+            <s className="font-rubik text-[19px] font-normal text-white/35 sm:text-[21px]">
+              <span className="sr-only">was </span>
+              {originalPrice}
+            </s>
+            <span className="font-rubik text-[13.5px] font-normal text-white/50">/ person</span>
+          </div>
+
+          {/* Primary CTA */}
+          <button
+            type="button"
+            disabled={creatingOrder}
+            onClick={() => void handleSelectPass()}
+            className={cn(
+              "mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl px-5 font-satoshi text-[15px] font-bold transition-[background-color,box-shadow,border-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070e25] disabled:opacity-65",
+              featured
+                ? "bg-white text-[#071133] shadow-[0_8px_24px_rgba(179,199,255,0.22)] hover:bg-[#e8efff] hover:shadow-[0_10px_30px_rgba(179,199,255,0.38)]"
+                : "border border-white/20 bg-white/[0.06] text-white hover:border-[#b3c7ff]/50 hover:bg-[#1e74ff]/20",
+            )}
+          >
+            <span>{creatingOrder ? "Redirecting to Payment..." : ctaLabel}</span>
+            {!creatingOrder && (
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            )}
+          </button>
+
+          {orderError && (
+            <p
+              role="alert"
+              className="mt-3 w-full rounded-lg border border-rose-400/35 bg-rose-500/10 px-3.5 py-2.5 font-rubik text-[12.5px] text-rose-200"
+            >
+              {orderError}
+            </p>
+          )}
+
+          {/* Features Divider & List */}
+          <div className="mt-7 flex flex-1 flex-col border-t border-white/[0.1] pt-6">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-geist-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b3c7ff]/80">
+                What&apos;s Included
+              </h3>
+              <span className="font-geist-mono text-[10.5px] text-white/45 tabular-nums">
+                {includedCount}/{features.length} perks
+              </span>
+            </div>
+
+            <ul className="mt-4 flex w-full flex-col gap-3">
+              {features.map((f) => (
+                <PassFeatureRow key={f.label} label={f.label} included={f.included} />
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-6 flex items-center gap-1.5 border-t border-white/[0.07] pt-4 font-rubik text-[12px] text-white/45">
+            <ShieldCheck className="size-3.5 shrink-0 text-[#6ea4ff]/80" />
+            Instant QR pass via Easebuzz SmartPay
+          </p>
+        </div>
       </article>
 
       {/* Live Pass Order Confirmation Modal */}
@@ -178,7 +204,7 @@ export default function PassCard({ pass, className }: PassCardProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[460px] rounded-[6px] border border-white/20 bg-[#060d24] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:p-7"
+              className="w-full max-w-[460px] rounded-2xl border border-white/20 bg-[#060d24] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-2.5">
@@ -196,13 +222,13 @@ export default function PassCard({ pass, className }: PassCardProps) {
                   type="button"
                   onClick={() => setOrderResult(null)}
                   aria-label="Close modal"
-                  className="flex size-8 items-center justify-center rounded-[4px] border border-white/15 text-white/70 hover:bg-white/10"
+                  className="flex size-8 items-center justify-center rounded-lg border border-white/15 text-white/70 hover:bg-white/10"
                 >
                   <X className="size-4" />
                 </button>
               </div>
 
-              <div className="mt-5 space-y-2.5 rounded-[4px] border border-white/12 bg-white/[0.03] p-4 font-rubik text-[13.5px]">
+              <div className="mt-5 space-y-2.5 rounded-xl border border-white/12 bg-white/[0.03] p-4 font-rubik text-[13.5px]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-white/55">Delegate</span>
                   <span className="font-medium text-white">{orderResult.delegateName}</span>
@@ -222,21 +248,21 @@ export default function PassCard({ pass, className }: PassCardProps) {
               </div>
 
               <p className="mt-4 font-rubik text-[13px] leading-[1.6] text-white/65">
-                Your pass order is registered against <strong className="text-white">{orderResult.delegateEmail}</strong>. Once payment is settled through our gateway, your verified QR Pass and confirmation email will update automatically in your Attendee Portal.
+                Your pass order is registered against <strong className="text-white">{orderResult.delegateEmail}</strong>. Once payment is settled through our gateway, your verified QR Pass and confirmation email will update automatically in your Dashboard.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   href={ROUTES.dashboard}
                   onClick={() => setOrderResult(null)}
-                  className="inline-flex h-[44px] flex-1 items-center justify-center rounded-[4px] bg-[#1e74ff] px-4 font-satoshi text-[14px] font-semibold text-white hover:bg-[#3a86ff]"
+                  className="inline-flex h-[44px] flex-1 items-center justify-center rounded-xl bg-[#1e74ff] px-4 font-satoshi text-[14px] font-semibold text-white hover:bg-[#3a86ff]"
                 >
-                  Open Attendee Portal
+                  Open Dashboard
                 </Link>
                 <button
                   type="button"
                   onClick={() => setOrderResult(null)}
-                  className="h-[44px] rounded-[4px] border border-white/20 px-4 font-satoshi text-[14px] font-medium text-white/80 hover:bg-white/[0.06]"
+                  className="h-[44px] rounded-xl border border-white/20 px-4 font-satoshi text-[14px] font-medium text-white/80 hover:bg-white/[0.06]"
                 >
                   Close
                 </button>

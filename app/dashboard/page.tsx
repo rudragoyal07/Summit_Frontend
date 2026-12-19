@@ -4,7 +4,7 @@ import PageShell from "@/components/layout/PageShell";
 import DashboardContent from "@/components/dashboard/DashboardContent";
 
 export const metadata: Metadata = {
-  title: "Attendee Portal & E-Pass",
+  title: "Dashboard & E-Pass",
   description: "Access your digital E-Summit'27 QR Pass and view your competition and workshop registrations.",
 };
 

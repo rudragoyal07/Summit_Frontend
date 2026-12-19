@@ -1,13 +1,12 @@
-// Passes page body: requires delegate login before viewing passes, then renders hero, 3 pass tiers, Accommodation, and Startup Expo.
+// Passes page body: requires delegate login before viewing passes, then renders hero, 3 pass tiers (Premium centered), and Startup Expo.
 "use client";
 
-import { Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ExpoPassBand from "@/components/passes/ExpoPassBand";
 import PassCard from "@/components/passes/PassCard";
-import PassesDecorArt from "@/components/passes/PassesDecorArt";
 import PassesHero from "@/components/passes/PassesHero";
 import Reveal from "@/components/ui/Reveal";
 import { PASSES } from "@/data/passes";
@@ -48,27 +47,32 @@ export default function PassesContent() {
 
   if (authState !== "authorized") {
     return (
-      <section aria-label="Passes access" className="relative flex min-h-[70svh] w-full items-center justify-center px-5 py-20">
-        <div className="w-full max-w-[460px] rounded-[8px] border border-white/[0.14] bg-[rgba(5,10,31,0.85)] p-8 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-full border border-[#b3c7ff]/35 bg-[#1e74ff]/15 text-[#b3c7ff]">
+      <section aria-label="Passes access" className="relative flex min-h-[72svh] w-full items-center justify-center px-5 py-20">
+        <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-white/[0.13] bg-[#070e26] p-8 text-center shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] sm:p-9">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#6ea4ff]/65 to-transparent"
+          />
+          <div className="mx-auto flex size-13 items-center justify-center rounded-2xl border border-[#6ea4ff]/35 bg-[#1e74ff]/15 text-[#b3c7ff]">
             <Lock className="size-5" />
           </div>
-          <p className="mt-4 font-geist-mono text-[11px] uppercase tracking-[0.16em] text-[#b3c7ff]">
+          <p className="mt-5 font-geist-mono text-[11px] uppercase tracking-[0.16em] text-[#b3c7ff]">
             Delegate Access Required
           </p>
-          <h1 className="mt-2 font-satoshi text-[24px] font-bold text-white">
+          <h1 className="mt-2 font-satoshi text-[24px] font-bold text-white sm:text-[26px]">
             {authState === "checking" ? "Verifying your session..." : "Sign in to view E-Summit’27 Passes"}
           </h1>
-          <p className="mt-2 font-rubik text-[14px] leading-[1.6] text-white/65">
+          <p className="mt-2.5 font-rubik text-[14px] leading-[1.65] text-white/65">
             {authState === "checking"
               ? "Please wait a moment while we check your delegate account."
-              : "Log in with your registered email or E-Summit ID to unlock pass tiers and checkout."}
+              : "Log in with your registered email or E-Summit ID to unlock pass tiers and instant checkout."}
           </p>
           <Link
             href={LOGIN_FOR_PASSES_HREF}
-            className="mt-6 inline-flex h-[46px] w-full items-center justify-center rounded-[4px] bg-[#1e74ff] px-5 font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
+            className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1e74ff] px-5 font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
           >
             Continue to Sign In
+            <ArrowRight className="size-4" />
           </Link>
         </div>
       </section>
@@ -76,21 +80,19 @@ export default function PassesContent() {
   }
 
   return (
-    <section aria-label="Passes" className="relative w-full pb-[40px] pt-[36px] lg:pt-[52px]">
-      <PassesDecorArt />
-
-      <div className="relative mx-auto w-full max-w-[1440px] px-[20px] sm:px-[36px] xl:px-[80px]">
+    <section aria-label="Passes" className="relative w-full pb-20 pt-10 lg:pt-14">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
         <PassesHero />
 
-        <div className="mt-[44px] grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-4 xl:gap-6">
+        <div className="mt-12 grid w-full grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-5 xl:gap-7">
           {PASSES.map((pass, i) => (
-            <Reveal key={pass.id} delay={0.08 + i * 0.08} y={24} className="h-full w-full">
+            <Reveal key={pass.id} delay={0.06 + i * 0.07} y={20} className="h-full w-full">
               <PassCard pass={pass} />
             </Reveal>
           ))}
         </div>
 
-        <Reveal className="mt-[32px]">
+        <Reveal delay={0.12} className="mt-10 lg:mt-12">
           <ExpoPassBand />
         </Reveal>
       </div>

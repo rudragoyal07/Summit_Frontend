@@ -113,7 +113,7 @@ export default function Footer({ className }: FooterProps) {
                 </li>
                 <li className="pt-2">
                   <Link href={ROUTES.dashboard} className="font-satoshi text-[14px] font-medium text-[#b3c7ff] hover:text-white">
-                    Attendee Portal →
+                    Dashboard →
                   </Link>
                 </li>
                 <li>

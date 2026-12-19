@@ -226,7 +226,7 @@ export default function SignupContent() {
                     href={ROUTES.dashboard}
                     className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#1e74ff] font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
                   >
-                    Open Your Attendee Portal
+                    Open Your Dashboard
                     <ArrowRight className="size-4" />
                   </Link>
                 </div>

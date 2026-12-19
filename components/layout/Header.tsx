@@ -147,7 +147,7 @@ export default function Header() {
 
         <div className="hidden shrink-0 items-center gap-[12px] min-[1120px]:flex">
           <Button variant="outline" size="sm" href={loggedIn ? ROUTES.dashboard : ROUTES.login} className="h-[42px] px-5 text-[14px]">
-            {loggedIn ? "Portal" : "Login"}
+            {loggedIn ? "Dashboard" : "Login"}
           </Button>
           <CtaButton href={ROUTES.passes} className="h-[42px] px-5 py-0 text-[14px]" />
         </div>

@@ -10,10 +10,8 @@ export interface PassFeature {
 
 export interface Pass {
   id: PassId;
-  badge: string;
   name: string;
   backendPlanName: string;
-  tagline: string;
   price: string;
   priceAmount: number;
   originalPrice: string;
@@ -74,10 +72,8 @@ export function buildSmartPayUrl(
 export const PASSES: Pass[] = [
   {
     id: "standard",
-    badge: "EXPLORER",
     name: "Standard",
     backendPlanName: "Standard Student Pass",
-    tagline: "For students & first-time builders",
     price: "₹1,799",
     priceAmount: 1799,
     originalPrice: "₹2,299",
@@ -89,10 +85,8 @@ export const PASSES: Pass[] = [
   },
   {
     id: "premium",
-    badge: "MOST POPULAR",
     name: "Premium",
     backendPlanName: "Premium Student Pass",
-    tagline: "For ambitious builders & aspiring founders",
     price: "₹2,999",
     priceAmount: 2999,
     originalPrice: "₹3,499",
@@ -104,10 +98,8 @@ export const PASSES: Pass[] = [
   },
   {
     id: "professional",
-    badge: "ALL-ACCESS",
     name: "Professional",
     backendPlanName: "Professional Pass",
-    tagline: "For founders, operators & professionals",
     price: "₹3,999",
     priceAmount: 3999,
     originalPrice: "₹4,999",
@@ -121,8 +113,7 @@ export const PASSES: Pass[] = [
 
 export const EXPO_PASS = {
   id: "startup-expo" as const,
-  label: "[ FOR EXHIBITING STARTUPS ]",
-  title: "Startup Expo – Exhibitor Pass",
+  title: "Startup Expo — Exhibitor Pass",
   description:
     "Claim a dedicated showcase stall at IIT Roorkee's Startup Expo and put your product directly in front of 15,000+ attendees, 50+ active investors, and top engineering talent across 29–31 January 2027.",
   includes: [

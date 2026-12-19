@@ -75,7 +75,7 @@ export default function MobileMenu({ open, onClose, pathname, section, loggedIn 
                 onClick={onClose}
                 className="flex items-center justify-between px-4 py-3 font-satoshi text-[18px] font-medium text-[#b3c7ff]"
               >
-                <span>Attendee Portal</span>
+                <span>Dashboard</span>
                 <ArrowUpRight className="size-4" />
               </Link>
             </div>
@@ -89,7 +89,7 @@ export default function MobileMenu({ open, onClose, pathname, section, loggedIn 
               onClick={onClose}
               className="h-[48px] w-full"
             >
-              {loggedIn ? "Portal" : "Login"}
+              {loggedIn ? "Dashboard" : "Login"}
             </Button>
             <div onClick={onClose} className="w-full">
               <CtaButton href={ROUTES.passes} className="h-[48px] w-full" />

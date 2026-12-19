@@ -5,7 +5,7 @@ import LoginContent from "@/components/auth/LoginContent";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Sign in to your E-Summit'27 IIT Roorkee Attendee Portal to access your digital QR Pass and registrations.",
+  description: "Sign in to your E-Summit'27 IIT Roorkee Dashboard to access your digital QR Pass and registrations.",
 };
 
 export default function LoginPage() {

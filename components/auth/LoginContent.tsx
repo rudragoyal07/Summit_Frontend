@@ -271,7 +271,7 @@ export default function LoginContent() {
                       ? "Sign in & continue to payment"
                       : nextPath === ROUTES.passes
                         ? "Sign in & view passes"
-                        : "Enter Attendee Portal"}
+                        : "Open Dashboard"}
                 <ArrowRight className="size-4" />
               </button>
             </form>
