@@ -5,7 +5,7 @@ import GeneralChampionshipContent from "@/components/general-championship/Genera
 
 export const metadata: Metadata = {
   alternates: { canonical: "/general-championship" },
-  title: "General Championship — E-Summit'27 IIT Roorkee",
+  title: "General Championship | E-Summit'27 IIT Roorkee",
   description:
     "Inter-college contingent championship across E-Summit'27 competitions at IIT Roorkee (29–31 January 2027).",
 };

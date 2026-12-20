@@ -1,4 +1,4 @@
-# E-Summit'27 — IIT Roorkee
+# E-Summit'27 | IIT Roorkee
 > North India's flagship entrepreneurship summit, hosted by the Entrepreneurship Cell (E-Cell), IIT Roorkee.
 
 ## Key Facts
@@ -13,8 +13,8 @@
 
 ## Passes & Pricing
 - Standard Pass (₹1,799): Speaker sessions, competitions, Startup Expo, Internship Fair, stand-up comedy & entertainment nights, welcome kit.
-- Premium Pass (₹2,999 — Most Popular): Everything in Standard + 3 days common on-campus accommodation, curated hands-on workshops, 3 meals/day, hospitality kit.
-- Professional Pass (₹3,999 — All-Access): Everything in Premium + professional kit, exclusive merchandise (T-shirt), Networking Lounge access, selection-based Pitch on Wheels.
+- Premium Pass (₹2,999, Most Popular): Everything in Standard + 3 days common on-campus accommodation, curated hands-on workshops, 3 meals/day, hospitality kit.
+- Professional Pass (₹3,999, All-Access): Everything in Premium + professional kit, exclusive merchandise (T-shirt), Networking Lounge access, selection-based Pitch on Wheels.
 - Startup Expo Exhibitor Pass (₹19,999 / startup): 3-day branded Expo stall, 2 Founder All-Access passes, Investor Speed-Dating priority, Internship Fair hiring booth access.
 - Pass Portal: https://esummit.in/passes
 
@@ -24,6 +24,7 @@
 - Case Quest (Business Case Study Challenge): https://esummit.in/events/case-quest
 - DataForge (24-Hour AI/ML Hackathon): https://esummit.in/events/dataforge
 - Mind The Product (Product Management Challenge): https://esummit.in/events/mind-the-product
+- Build & Break (AI Security & Agent Hackathon): https://esummit.in/events/build-and-break
 
 ## Key Sections & Pages
 - Home: https://esummit.in/
@@ -35,6 +36,6 @@
 - Registration: https://esummit.in/signup
 
 ## Reaching IIT Roorkee
-- Nearest Railway Station: Roorkee (RK) — ~4 km (10 mins by auto/e-rickshaw to IIT Roorkee Main Gate / Century Gate).
-- Nearest Airport: Jolly Grant Airport, Dehradun (DED) — ~68 km (~1.5 hrs by cab).
+- Nearest Railway Station: Roorkee (RK), ~4 km (10 mins by auto/e-rickshaw to IIT Roorkee Main Gate / Century Gate).
+- Nearest Airport: Jolly Grant Airport, Dehradun (DED), ~68 km (~1.5 hrs by cab).
 - By Road from Delhi NCR: ~180 km via NH-334 (~3.5–4 hrs from Kashmiri Gate ISBT / Anand Vihar).

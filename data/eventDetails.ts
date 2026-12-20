@@ -87,7 +87,7 @@ function buildEvent(config: {
     banner: {
       src: EVENT_MEDIA[config.slug].cardImage,
       wideSrc: EVENT_MEDIA[config.slug].wideBanner,
-      alt: `${config.title} — E-Summit'27 IIT Roorkee`,
+      alt: `${config.title} | E-Summit'27 IIT Roorkee`,
     },
     meta: [
       { icon: `${ED_ICONS}/icon-map-pin.svg`, label: config.mode },
@@ -245,7 +245,7 @@ export const EVENTS: Record<string, EventDetails> = {
         status: "ON CAMPUS",
         active: false,
         description:
-          "The top shortlisted teams present their business ideas before industry leaders, investors, and experienced professionals at E-Summit'27, IIT Roorkee — showcasing their entrepreneurial vision, receiving expert feedback, and exploring potential on-the-spot investment opportunities.",
+          "The top shortlisted teams present their business ideas before industry leaders, investors, and experienced professionals at E-Summit'27, IIT Roorkee, showcasing their entrepreneurial vision, receiving expert feedback, and exploring potential on-the-spot investment opportunities.",
         date: `${FINALE_DATES} · IIT Roorkee`,
       },
     ],
@@ -312,7 +312,7 @@ export const EVENTS: Record<string, EventDetails> = {
       "Open to students from all colleges",
       "Open to all disciplines",
       "Cross-college teams allowed",
-      "No prior AI/ML experience required — beginners are welcome",
+      "No prior AI/ML experience required; beginners are welcome",
     ],
     prizePool: "₹80,000",
     prizes: [
@@ -346,7 +346,7 @@ export const EVENTS: Record<string, EventDetails> = {
         status: "ON CAMPUS",
         active: false,
         description:
-          "Shortlisted teams take on a full-scale AI/ML problem statement in an intensive 24-hour offline hackathon at IIT Roorkee — performing data cleaning and EDA, building ML/DL models, and creating APIs or dashboards — then present their solutions through live demonstrations before a panel of expert judges.",
+          "Shortlisted teams take on a full-scale AI/ML problem statement in an intensive 24-hour offline hackathon at IIT Roorkee, performing data cleaning and EDA, building ML/DL models, and creating APIs or dashboards, before presenting their solutions through live demonstrations to a panel of expert judges.",
         date: `${FINALE_DATES} · IIT Roorkee`,
       },
     ],

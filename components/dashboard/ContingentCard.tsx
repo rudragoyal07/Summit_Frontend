@@ -127,8 +127,8 @@ export default function ContingentCard() {
 
       <div className="p-6">
         <p className="font-rubik text-[13.5px] leading-[1.6] text-white/62">
-          Attending with friends or college batchmates? Share your contingent code — or enter your
-          teammate&apos;s code — so all website pass holders in your group stay linked together for
+          Attending with friends or college batchmates? Share your contingent code, or enter your
+          teammate&apos;s code, so all website pass holders in your group stay linked together for
           accommodation &amp; campus coordination.
         </p>
 

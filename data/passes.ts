@@ -113,7 +113,7 @@ export const PASSES: Pass[] = [
 
 export const EXPO_PASS = {
   id: "startup-expo" as const,
-  title: "Startup Expo — Exhibitor Pass",
+  title: "Startup Expo Exhibitor Pass",
   description:
     "Claim a dedicated showcase stall at IIT Roorkee's Startup Expo and put your product directly in front of 15,000+ attendees, 50+ active investors, and top engineering talent across 29–31 January 2027.",
   includes: [

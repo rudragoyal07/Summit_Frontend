@@ -49,7 +49,7 @@ export const networkingEvents: NetworkingEvent[] = [
     category: "Founders & VCs",
     title: "Founders' Mixer",
     description:
-      "An off-the-record evening for builders to swap honest war stories, hiring referrals, and GTM breakthroughs—no stage, no slides, just real conversations.",
+      "An off-the-record evening for builders to swap honest war stories, hiring referrals, and GTM breakthroughs. No stage, no slides, just real conversations.",
     format: "Invite-Curated Roundtable",
     venue: "Convocation Lawns",
     passAccess: "Professional & Premium",
@@ -85,7 +85,7 @@ export const networkingEvents: NetworkingEvent[] = [
     category: "Talent & Community",
     title: "Internship & Talent Connect",
     description:
-      "Meet founders actively hiring interns and full-time builders across engineering, product, design, and Founder's Office roles—with on-spot interviews.",
+      "Meet founders actively hiring interns and full-time builders across engineering, product, design, and Founder's Office roles, with on-spot interviews.",
     format: "Direct Hiring Floor",
     venue: "Startup Expo Arena",
     passAccess: "All Summit Passes",

@@ -6,7 +6,7 @@ export interface SocialLink {
 }
 
 export const FOOTER_ABOUT =
-  "E-Summit'27 IIT Roorkee — Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, uniting founders, investors, builders, and future leaders from 29–31 January 2027.";
+  "E-Summit'27 IIT Roorkee: Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, uniting founders, investors, builders, and future leaders from 29–31 January 2027.";
 
 export const FOOTER_ADDRESS: string[] = [
   "E-Cell Office, SAC Building",

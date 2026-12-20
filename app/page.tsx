@@ -39,7 +39,7 @@ const HOME_JSON_LD = {
     {
       "@type": "Event",
       "@id": "https://esummit.in/#event",
-      name: "E-Summit'27 IIT Roorkee — Reifying Future Citadels",
+      name: "E-Summit'27 IIT Roorkee: Reifying Future Citadels",
       description:
         "North India's flagship entrepreneurship summit by E-Cell IIT Roorkee featuring speaker keynotes, ₹15L+ competitions, hands-on workshops, Startup Expo, Internship Fair, and Networking Lounge.",
       startDate: "2027-01-29T09:00:00+05:30",

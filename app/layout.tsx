@@ -12,16 +12,16 @@ const OG_IMAGE = "/images/og-esummit27.jpg";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "E-Summit'27 | IIT Roorkee — Reifying Future Citadels",
+    default: "E-Summit'27 | IIT Roorkee: Reifying Future Citadels",
     template: "%s | E-Summit'27 IIT Roorkee",
   },
   description:
-    "E-Summit'27 — Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, 29th–31st January 2027. Speakers, Competitions, Workshops, Startup Expo, Internship Fair & Networking Lounge.",
+    "E-Summit'27: Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, 29th–31st January 2027. Speakers, Competitions, Workshops, Startup Expo, Internship Fair & Networking Lounge.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "E-Summit'27 | IIT Roorkee — Reifying Future Citadels",
+    title: "E-Summit'27 | IIT Roorkee: Reifying Future Citadels",
     description:
       "Three days of keynotes, ₹15L+ competitions, hands-on workshops, Startup Expo, Internship Fair & Networking Lounge at IIT Roorkee (29–31 Jan 2027).",
     url: SITE_URL,
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "E-Summit'27 IIT Roorkee — Reifying Future Citadels (29–31 Jan 2027)",
+        alt: "E-Summit'27 IIT Roorkee: Reifying Future Citadels (29–31 Jan 2027)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "E-Summit'27 | IIT Roorkee — Reifying Future Citadels",
+    title: "E-Summit'27 | IIT Roorkee: Reifying Future Citadels",
     description:
       "North India's flagship entrepreneurship summit by E-Cell IIT Roorkee, 29–31 January 2027.",
     images: [OG_IMAGE],

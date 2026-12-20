@@ -62,7 +62,7 @@ export default async function EventPage({ params }: EventPageProps) {
       },
       {
         "@type": "Event",
-        name: `${event.title} — E-Summit'27 IIT Roorkee`,
+        name: `${event.title} | E-Summit'27 IIT Roorkee`,
         description: event.description,
         startDate: "2027-01-29T09:00:00+05:30",
         endDate: "2027-01-31T20:00:00+05:30",

@@ -25,7 +25,7 @@ export const GC_OVERVIEW = {
   eyebrow: "E-SUMMIT'27 · WHERE CAMPUSES CLASH TO BUILD FUTURE CITADELS",
   title: "General Championship",
   subtitle:
-    "The General Championship is E-Summit'27's ultimate inter-college arena, where entire campuses compete as one. College contingents go head-to-head across four high-stakes competitions, and every result adds to their college's overall score. Ideas, strategy, and execution all count: the championship rewards the institutions that perform consistently across the field, not just in a single event. When the scores are tallied, the three highest-scoring colleges are declared the General Championship winners — the campuses that best embody this year's theme, Reifying Future Citadels.",
+    "The General Championship is E-Summit'27's ultimate inter-college arena, where entire campuses compete as one. College contingents go head-to-head across four high-stakes competitions, and every result adds to their college's overall score. Ideas, strategy, and execution all count: the championship rewards the institutions that perform consistently across the field, not just in a single event. When the scores are tallied, the three highest-scoring colleges are declared the General Championship winners, the campuses that best embody this year's theme, Reifying Future Citadels.",
 };
 
 export const GC_METRICS = [
@@ -46,7 +46,7 @@ export const GC_HOW_IT_WORKS: GcPillar[] = [
     index: "02",
     title: "Compete Across Competitions",
     description:
-      "Enter teams in the Flagship Competition, IdeaStorm, and the three Track Competitions — Case Quest, MarketSphere, and Mind the Product — testing innovation, strategy, and product thinking.",
+      "Enter teams in the Flagship Competition (IdeaStorm) and the three Track Competitions (Case Quest, MarketSphere, and Mind the Product), testing innovation, strategy, and product thinking.",
   },
   {
     index: "03",
@@ -92,9 +92,9 @@ export const GC_COMPETITIONS: GcCompetition[] = [
 ];
 
 export const GC_RULES: string[] = [
-  "Four Competitions: The General Championship comprises four competitions — one Flagship Competition (IdeaStorm) and three Track Competitions (Case Quest, MarketSphere, and Mind the Product).",
+  "Four Competitions: The General Championship comprises four competitions: one Flagship Competition (IdeaStorm) and three Track Competitions (Case Quest, MarketSphere, and Mind the Product).",
   "Maximum Teams per Competition: Each college may register a maximum of 2 teams in any single competition.",
   "Maximum Contingent Size: Across all four competitions, a college may field a maximum of 8 teams in the entire General Championship (4 competitions × 2 teams).",
-  "Fixed Team Size: Every team must consist of exactly 4 members — no more, no fewer.",
+  "Fixed Team Size: Every team must consist of exactly 4 members, no more and no fewer.",
   "Maximum Participants: A college may be represented by a maximum of 32 participants across all four competitions (8 teams × 4 members).",
 ];

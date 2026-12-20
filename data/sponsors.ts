@@ -38,7 +38,7 @@ export const TITLE_SPONSORS: TitleSponsor[] = [
     name: "InMobi Advertising × Glance",
     tierTag: "TITLE PARTNER",
     description:
-      "Powering next-generation AI-native mobile discovery and lock-screen experiences—partnering with E-Summit'27 to back India's boldest student builders.",
+      "Powering next-generation AI-native mobile discovery and lock-screen experiences, partnering with E-Summit'27 to back India's boldest student builders.",
     logoSrc: "/images/sponsors/logo-inmobi-glance.svg",
     logoAlt: "InMobi Advertising and Glance",
     descriptionWidth: 474,

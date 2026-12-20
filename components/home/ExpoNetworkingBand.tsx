@@ -36,7 +36,7 @@ const EXPERIENCES: ExperienceCardData[] = [
     id: "general-championship",
     title: "General Championship",
     description:
-      "College contingents compete across E-Summit'27 competitions—rewarding sustained excellence, consistency, and all-round team performance.",
+      "College contingents compete across E-Summit'27 competitions, rewarding sustained excellence, consistency, and all-round team performance.",
     image: "/images/home/experiences/general-championship.jpg",
     imagePosition: "object-right",
     href: ROUTES.generalChampionship,
@@ -54,7 +54,7 @@ const EXPERIENCES: ExperienceCardData[] = [
     id: "pitch-in-the-car",
     title: "Pitch on Wheels",
     description:
-      "Skip the formal stage—step into a moving car across IIT Roorkee with active angels and VCs. You get one ride to pitch your startup, take candid feedback, and spark funding talks.",
+      "Skip the formal stage and step into a moving car across IIT Roorkee with active angels and VCs. You get one ride to pitch your startup, take candid feedback, and spark funding talks.",
     image: "/images/home/experiences/pitch-in-car.jpg",
     imagePosition: "object-right",
   },

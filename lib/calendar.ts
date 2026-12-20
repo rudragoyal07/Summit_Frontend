@@ -2,10 +2,10 @@
 
 export const SUMMIT_GOOGLE_CALENDAR_URL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-  "&text=" + encodeURIComponent("E-Summit'27 — IIT Roorkee") +
+  "&text=" + encodeURIComponent("E-Summit'27 | IIT Roorkee") +
   "&dates=20270129T033000Z/20270131T153000Z" +
   "&details=" + encodeURIComponent(
-    "E-Summit'27 — Reifying Future Citadels, by E-Cell IIT Roorkee. Keynotes, Competitions, Workshops, Startup Expo, Internship Fair & Networking Lounge. https://esummit.in"
+    "E-Summit'27: Reifying Future Citadels, by E-Cell IIT Roorkee. Keynotes, Competitions, Workshops, Startup Expo, Internship Fair & Networking Lounge. https://esummit.in"
   ) +
   "&location=" + encodeURIComponent("IIT Roorkee, Roorkee, Uttarakhand 247667, India");
 
@@ -21,7 +21,7 @@ export function buildSummitIcs(): string {
     "DTSTAMP:20261220T000000Z",
     "DTSTART:20270129T033000Z",
     "DTEND:20270131T153000Z",
-    "SUMMARY:E-Summit'27 — IIT Roorkee",
+    "SUMMARY:E-Summit'27 | IIT Roorkee",
     "DESCRIPTION:Reifying Future Citadels. North India's flagship entrepreneurship summit by E-Cell IIT Roorkee. Passes, schedule & dashboard: https://esummit.in",
     "LOCATION:IIT Roorkee, Roorkee, Uttarakhand 247667, India",
     "URL:https://esummit.in",

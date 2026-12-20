@@ -8,12 +8,12 @@ export const faqs: Faq[] = [
   {
     question: "When and where is E-Summit'27?",
     answer:
-      "E-Summit'27 takes place from 29th to 31st January 2027 on the IIT Roorkee campus in Uttarakhand—bringing together three full days of keynotes, competitions, workshops, the Startup Expo, and the Networking Lounge.",
+      "E-Summit'27 takes place from 29th to 31st January 2027 on the IIT Roorkee campus in Uttarakhand, bringing together three full days of keynotes, competitions, workshops, the Startup Expo, and the Networking Lounge.",
   },
   {
     question: "Who can attend E-Summit'27?",
     answer:
-      "College students, aspiring entrepreneurs, startup founders, investors, operators, and working professionals from across India are welcome. Certain competitions are student-only—check each competition's eligibility list on its page.",
+      "College students, aspiring entrepreneurs, startup founders, investors, operators, and working professionals from across India are welcome. Certain competitions are student-only; check each competition's eligibility list on its page.",
   },
   {
     question: "How do passes and event registrations work?",

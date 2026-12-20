@@ -39,7 +39,7 @@ export default function Footer({ className }: FooterProps) {
             <div className="flex items-center gap-[16px] sm:gap-[24px]">
               <Image
                 src="/images/shared/logo-esummit27-footer.svg"
-                alt="E-Summit'27 — Reifying Future Citadels"
+                alt="E-Summit'27: Reifying Future Citadels"
                 width={173}
                 height={41}
                 className="h-auto w-[140px] sm:w-[173px]"
