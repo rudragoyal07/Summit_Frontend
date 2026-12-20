@@ -140,7 +140,11 @@
       animation: aperture linear both;
       animation-timeline: view();
     }
-    .story :global(#events) img[data-event-cover],
+    /* Move the card as a whole so the text on the posters stays in frame. */
+    .story :global(#events) article {
+      animation: event-card linear both;
+      animation-timeline: view();
+    }
     .story :is(:global(#experiences), :global(#entertainment)) img {
       animation: pan linear both;
       animation-timeline: view();
@@ -201,6 +205,10 @@
   from { clip-path: inset(40% 7% round 6px); }
   32%, 78% { clip-path: inset(-12px round 6px); }
   to { clip-path: inset(22% 0 round 6px); }
+}
+@keyframes event-card {
+  0%, 100% { scale: .93; }
+  30%, 70% { scale: 1; }
 }
 @keyframes pan {
   from { scale: 1.32; translate: 0 -9%; }

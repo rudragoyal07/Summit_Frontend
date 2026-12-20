@@ -1,7 +1,7 @@
 // Rich per-event details keyed by slug, aligned with E-Summit'27 (29–31 Jan 2027, IIT Roorkee).
 // Banners come from data/eventMedia.ts.
-import { getEventMedia } from "@/data/eventMedia";
-import { getEventUnstopUrl } from "@/data/eventLinks";
+import { EVENT_MEDIA } from "@/data/eventMedia";
+import { UNSTOP_LISTINGS, type EventSlug } from "@/data/eventLinks";
 
 export const ED_ICONS = "/icons/event-details";
 
@@ -38,11 +38,11 @@ export interface EventStat {
 }
 
 export interface EventDetails {
-  slug: string;
+  slug: EventSlug;
   title: string;
   track: string;
   description: string;
-  banner: { src: string; alt: string };
+  banner: { src: string; wideSrc?: string; alt: string };
   meta: EventMeta[];
   keyInfo: EventKeyInfo[];
   eligibility: string[];
@@ -56,7 +56,6 @@ export interface EventDetails {
     daysLeft: string;
     heading: string;
     ctaLabel: string;
-    moreInfoLabel: string;
     shareLabel: string;
     note?: string;
     stats: EventStat[];
@@ -66,7 +65,7 @@ export interface EventDetails {
 const FINALE_DATES = "29 – 31 Jan 2027";
 
 function buildEvent(config: {
-  slug: string;
+  slug: EventSlug;
   title: string;
   track: string;
   description: string;
@@ -77,7 +76,6 @@ function buildEvent(config: {
   eligibilityList: string[];
   prizePool: string;
   prizes: EventPrize[];
-  registered: string;
   deadline: string;
   stages: EventStage[];
 }): EventDetails {
@@ -86,7 +84,11 @@ function buildEvent(config: {
     title: config.title,
     track: config.track,
     description: config.description,
-    banner: { src: getEventMedia(config.slug).banner, alt: `${config.title} — E-Summit'27 IIT Roorkee` },
+    banner: {
+      src: EVENT_MEDIA[config.slug].cardImage,
+      wideSrc: EVENT_MEDIA[config.slug].wideBanner,
+      alt: `${config.title} — E-Summit'27 IIT Roorkee`,
+    },
     meta: [
       { icon: `${ED_ICONS}/icon-map-pin.svg`, label: config.mode },
       { icon: `${ED_ICONS}/icon-tag.svg`, label: config.track },
@@ -103,16 +105,15 @@ function buildEvent(config: {
     stages: config.stages,
     judgingCriteria: [],
     detailsNote: "Complete problem statement, rulebook, and submission guidelines are hosted on Unstop.",
-    detailsLinkLabel: "View official rulebook",
-    unstopUrl: getEventUnstopUrl(config.slug),
+    detailsLinkLabel: "View listing on Unstop",
+    unstopUrl: UNSTOP_LISTINGS[config.slug].url,
     register: {
       daysLeft: `REGISTRATIONS CLOSE ${config.deadline}`,
       heading: "Ready to build & compete?",
       ctaLabel: "Register Now",
-      moreInfoLabel: "View listing on Unstop",
       shareLabel: "Share with your team",
       stats: [
-        { icon: `${ED_ICONS}/icon-user.svg`, label: "Registered", value: config.registered },
+        { icon: `${ED_ICONS}/icon-user.svg`, label: "Registered", value: UNSTOP_LISTINGS[config.slug].registered },
         { icon: `${ED_ICONS}/icon-clock.svg`, label: "Deadline", value: config.deadline },
         { icon: `${ED_ICONS}/icon-calendar.svg`, label: "Finale", value: FINALE_DATES },
         { icon: `${ED_ICONS}/icon-users.svg`, label: "Team size", value: config.teamSize },
@@ -139,7 +140,7 @@ function prizePoolCard(): EventPrize {
 export const EVENTS: Record<string, EventDetails> = {
   "mind-the-product": buildEvent({
     slug: "mind-the-product",
-    title: "MIND THE PRODUCT",
+    title: "MIND THE PRODUCT (MTP)",
     track: "Product Management",
     description:
       "Mind The Product (MTP) is a flagship competition of E-Summit'27, IIT Roorkee, designed to bring together aspiring product managers, innovators, and problem-solvers from across the country. The competition challenges participants to tackle real-world product management problems through research, strategic thinking, creativity, and innovation. With industry-backed problem statements, participants get an opportunity to develop practical product solutions and showcase their strategic abilities.",
@@ -154,7 +155,6 @@ export const EVENTS: Record<string, EventDetails> = {
       { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
       { label: "RECOGNITION", value: "Certificates", caption: "Participation certificates" },
     ],
-    registered: "980",
     deadline: DEADLINE_26_DEC,
     stages: [
       {
@@ -210,8 +210,7 @@ export const EVENTS: Record<string, EventDetails> = {
       { label: "OPPORTUNITIES", value: "PIOs & Funding", caption: "Pre-Placement Interviews & potential investment for your idea" },
       { label: "RECOGNITION", value: "Finalist Certificates", caption: "Prizes & certificates released within 50 days of the event" },
     ],
-    registered: "1,480",
-    deadline: "18 Dec 2026, 11:59 PM IST",
+    deadline: "20 Dec 2026, 11:59 PM IST",
     stages: [
       {
         round: "ROUND 1",
@@ -220,7 +219,7 @@ export const EVENTS: Record<string, EventDetails> = {
         active: true,
         description:
           "Teams submit an abstract of their business idea along with their team details through Unstop. The abstract must be submitted as a PDF and should clearly explain the proposed idea and its purpose.",
-        date: "17 – 19 Dec 2026",
+        date: "17 – 20 Dec 2026",
       },
       {
         round: "ROUND 2",
@@ -268,7 +267,6 @@ export const EVENTS: Record<string, EventDetails> = {
       { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
       { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
     ],
-    registered: "1,050",
     deadline: DEADLINE_26_DEC,
     stages: [
       {
@@ -322,7 +320,6 @@ export const EVENTS: Record<string, EventDetails> = {
       { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes & goodies for the winners" },
       { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
     ],
-    registered: "890",
     deadline: DEADLINE_26_DEC,
     stages: [
       {
@@ -371,7 +368,6 @@ export const EVENTS: Record<string, EventDetails> = {
       { label: "OPPORTUNITIES", value: "PIOs", caption: "Cash prizes, swags & exclusive developer-tool access" },
       { label: "RECOGNITION", value: "Finalist Certificates", caption: "National Finalist Certificates for finalists" },
     ],
-    registered: "1,320",
     deadline: DEADLINE_26_DEC,
     stages: [
       {
@@ -403,57 +399,67 @@ export const EVENTS: Record<string, EventDetails> = {
       },
     ],
   }),
-  "coming-soon": {
-    slug: "coming-soon",
-    title: "COMING SOON",
-    track: "To Be Announced",
+  "build-and-break": buildEvent({
+    slug: "build-and-break",
+    title: "BUILD & BREAK",
+    track: "AI Engineering & Cybersecurity",
     description:
-      "A new E-Summit'27 competition is on its way. Format, rounds, and prizes will be revealed soon — stay tuned for the announcement.",
-    banner: { src: getEventMedia("coming-soon").banner, alt: "Coming Soon — E-Summit'27 IIT Roorkee" },
-    meta: [
-      { icon: `${ED_ICONS}/icon-tag.svg`, label: "To Be Announced" },
-      { icon: `${ED_ICONS}/icon-calendar.svg`, label: `E-Summit'27 · ${FINALE_DATES} · IIT Roorkee` },
+      "Build & Break is an AI engineering and cybersecurity hackathon at E-Summit'27, IIT Roorkee, in collaboration with KageX. Teams propose an AI assistant, build it on campus and test how well it holds up in a supervised security challenge. The top eight teams demonstrate their work to the judges.",
+    mode: HYBRID,
+    teamSize: "2 – 4",
+    eligibility: "Undergraduate and postgraduate students",
+    participation: "Cross-college and cross-specialisation teams allowed",
+    eligibilityList: [
+      "Undergraduate and postgraduate students from any college or discipline",
+      "Teams may include students from different colleges and specialisations",
+      "No previous cybersecurity experience required",
     ],
-    keyInfo: [
-      { icon: `${ED_ICONS}/icon-map-pin-lg.svg`, label: "MODE", value: "Coming Soon" },
-      { icon: `${ED_ICONS}/icon-users-lg.svg`, label: "TEAM SIZE", value: "Coming Soon" },
-      { icon: `${ED_ICONS}/icon-calendar-lg.svg`, label: "ELIGIBILITY", value: "Coming Soon" },
-      { icon: `${ED_ICONS}/icon-tag-lg.svg`, label: "PARTICIPATION", value: "Coming Soon" },
-    ],
-    eligibility: [],
+    prizePool: "₹80,000",
     prizes: [
-      { label: "PRIZE POOL", value: "Coming Soon", caption: "To be announced" },
-      { label: "OPPORTUNITIES", value: "Coming Soon", caption: "To be announced" },
-      { label: "RECOGNITION", value: "Coming Soon", caption: "To be announced" },
+      prizePoolCard(),
+      { label: "SPECIAL AWARDS", value: "Unbreakable & Top Breaker", caption: "Six months of FreakLabs Pro for special award winners" },
+      { label: "CERTIFICATION", value: "KART vouchers", caption: "For top finalists and special award winners" },
     ],
+    deadline: "6 Jan 2027, 12:00 PM IST",
     stages: [
       {
-        round: "COMING SOON",
-        title: "Rounds Coming Soon",
-        status: "COMING SOON",
+        round: "ROUND 1",
+        title: "One-page idea submission",
+        status: "REGISTRATIONS OPEN",
         active: true,
-        description: "The competition structure and timeline will be announced soon.",
-        date: "To be announced",
+        description:
+          "Submit a one-page PDF on Unstop explaining who your AI assistant will help, what it will do and how your team can build it in a day. The top 40 teams advance to the on-campus rounds.",
+        date: "18 Dec 2026 – 6 Jan 2027",
+      },
+      {
+        round: "ROUND 2",
+        title: "Build your AI product",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Develop your assistant using the reference application and tools provided by KageX. Build in safeguards for the next round.",
+        date: "29 Jan 2027 · IIT Roorkee",
+      },
+      {
+        round: "ROUND 3",
+        title: "AI security challenge",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "Teams evaluate the resilience of their assistants in a supervised competition environment.",
+        date: "30 Jan 2027 · IIT Roorkee",
+      },
+      {
+        round: "ROUND 4",
+        title: "Final pitch and demonstration",
+        status: "ON CAMPUS",
+        active: false,
+        description:
+          "The top eight teams demonstrate their assistants and explain how their designs performed during the security challenge.",
+        date: "31 Jan 2027 · IIT Roorkee",
       },
     ],
-    judgingCriteria: [],
-    detailsNote: "Full details for this competition will be announced soon.",
-    detailsLinkLabel: "Visit Unstop",
-    unstopUrl: getEventUnstopUrl("coming-soon"),
-    register: {
-      daysLeft: "COMING SOON",
-      heading: "Coming Soon",
-      ctaLabel: "Sign Up for E-Summit'27",
-      note: "Registrations for this competition will open soon. Sign up for E-Summit'27 to stay updated.",
-      moreInfoLabel: "View E-Summit'27 on Unstop",
-      shareLabel: "Share with your team",
-      stats: [
-        { icon: `${ED_ICONS}/icon-calendar.svg`, label: "Summit", value: FINALE_DATES },
-        { icon: `${ED_ICONS}/icon-users.svg`, label: "Team size", value: "Coming Soon" },
-        { icon: `${ED_ICONS}/icon-tag.svg`, label: "Prizes", value: "Coming Soon" },
-      ],
-    },
-  },
+  }),
 };
 
 export const DEFAULT_EVENT: EventDetails = EVENTS.ideastorm;

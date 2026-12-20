@@ -1,19 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import EventCard from "@/components/home/EventCard";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { EVENTS } from "@/data/events";
-
-// Keep the six featured slots in the reference order, using the current catalog.
-const featured = ["ideastorm", "productathon", "case-quest", "dataforge", "mind-the-product", "coming-soon"];
-const catalog = [
-  ...featured.flatMap(slug => EVENTS.filter(event => event.slug === slug)),
-  ...EVENTS.filter(event => !featured.includes(event.slug)),
-];
 
 function SectionFrame() {
   return (
@@ -29,11 +22,9 @@ function SectionFrame() {
 
 export default function EventsSection() {
   const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState(false);
   const reduce = useReducedMotion();
   const term = query.trim().toLowerCase();
-  const results = catalog.filter(event => event.title.toLowerCase().includes(term));
-  const visible = expanded || term ? results : results.slice(0, featured.length);
+  const results = EVENTS.filter(event => event.title.toLowerCase().includes(term));
 
   return (
     <section id="events" aria-labelledby="events-heading" className="relative w-full scroll-mt-[96px] py-16 lg:pb-16 lg:pt-20">
@@ -60,7 +51,7 @@ export default function EventsSection() {
 
         <ul id="event-results" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           <AnimatePresence initial={false} mode="popLayout">
-            {visible.map((event, i) => (
+            {results.map((event, i) => (
               <motion.li
                 key={event.slug}
                 initial={reduce ? false : { opacity: 0, y: 22 }}
@@ -74,25 +65,10 @@ export default function EventsSection() {
           </AnimatePresence>
         </ul>
 
-        {term ? (
+        {term && (
           <p role="status" className={results.length ? "sr-only" : "py-14 text-center text-[#b3c7ff]"}>
             {results.length ? `${results.length} matching events` : "No matching events. Try another name."}
           </p>
-        ) : catalog.length > featured.length && (
-          <div className="mt-10 flex justify-center">
-            <motion.button
-              type="button"
-              whileHover={reduce ? undefined : { y: -2 }}
-              whileTap={reduce ? undefined : { scale: .98 }}
-              aria-expanded={expanded}
-              aria-controls="event-results"
-              onClick={() => setExpanded(prev => !prev)}
-              className="group inline-flex items-center gap-2 border-b border-[#b2c7ff]/40 py-1.5 font-rubik text-[15px] font-medium text-[#b3c7ff] transition-colors hover:text-white focus-visible:outline-[#b3c7ff]"
-            >
-              {expanded ? "Show fewer events" : "View all events"}
-              <ArrowRight aria-hidden="true" className={`size-4 transition-transform ${expanded ? "-rotate-90" : "group-hover:translate-x-1"}`} />
-            </motion.button>
-          </div>
         )}
       </div>
     </section>

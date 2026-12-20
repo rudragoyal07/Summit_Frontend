@@ -15,17 +15,35 @@ const glassCard = "rounded-[6px] border border-solid border-white/[0.1] bg-white
 export default function EventMainColumn({ event }: EventMainColumnProps) {
   return (
     <div className="flex w-full min-w-0 flex-col items-start gap-[32px]">
-      {/* Banner */}
-      <div className="relative aspect-[820/300] min-h-[170px] w-full overflow-clip rounded-[6px] bg-[linear-gradient(164deg,rgb(107,140,255)_14%,rgb(15,28,92)_86%)] min-[1440px]:h-[300px]">
-        <Image
-          src={event.banner.src}
-          alt={event.banner.alt}
-          fill
-          priority
-          sizes="(min-width: 1440px) 820px, (min-width: 1024px) 60vw, 100vw"
-          className="rounded-[6px] object-cover"
-        />
-      </div>
+      {event.slug === "mind-the-product" ? (
+        <div className="relative isolate flex w-full justify-center overflow-hidden rounded-md bg-[#030b26]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-cover bg-center opacity-40 blur-2xl"
+            style={{ backgroundImage: `url(${event.banner.src})` }}
+          />
+          <Image
+            src={event.banner.src}
+            alt={event.banner.alt}
+            width={1080}
+            height={1349}
+            priority
+            className="h-auto max-h-[65svh] w-auto max-w-full object-contain"
+          />
+        </div>
+      ) : (
+        <picture className="block w-full overflow-hidden rounded-md">
+          {event.banner.wideSrc && <source media="(min-width: 768px)" srcSet={event.banner.wideSrc} />}
+          <Image
+            src={event.banner.src}
+            alt={event.banner.alt}
+            width={700}
+            height={400}
+            loading="eager"
+            className="block h-auto w-full"
+          />
+        </picture>
+      )}
 
       {/* Title block */}
       <div className="flex w-full flex-col items-start gap-[12px]">
@@ -84,11 +102,9 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
           <span>{event.detailsNote}</span>
         </p>
         <a
-          // No link set in data/eventLinks.ts → rendered without href, so it doesn't navigate anywhere.
-          href={event.unstopUrl || undefined}
-          target={event.unstopUrl ? "_blank" : undefined}
-          rel={event.unstopUrl ? "noopener noreferrer" : undefined}
-          aria-disabled={event.unstopUrl ? undefined : true}
+          href={event.unstopUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group flex shrink-0 items-center gap-[6px] rounded-[2px] font-rubik text-[15px] font-medium leading-[normal] text-[#b3c7ff] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
         >
           {event.detailsLinkLabel}
@@ -99,7 +115,7 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
             height={14}
             className="size-[14px] transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
           />
-          {event.unstopUrl && <span className="sr-only">(opens in a new tab)</span>}
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
       </div>
     </div>
