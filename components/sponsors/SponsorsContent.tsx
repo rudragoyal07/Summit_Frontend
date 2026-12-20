@@ -4,6 +4,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
 import { type FormEvent, useState } from "react";
+import PreviousPartners from "./PreviousPartners";
 import SponsorsHero from "@/components/sponsors/SponsorsHero";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Reveal from "@/components/ui/Reveal";
@@ -11,12 +12,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import { SPONSOR_IMPACT_STATS } from "@/data/sponsors";
 import { submitPartnerInquiry } from "@/lib/api";
 
-export interface SponsorsContentProps {
-  /** Previous Partners logo URLs (PP_1, PP_2, …), discovered server-side. */
-  partnerLogos: string[];
-}
-
-export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) {
+export default function SponsorsContent() {
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
@@ -67,31 +63,7 @@ export default function SponsorsContent({ partnerLogos }: SponsorsContentProps) 
         </div>
       </Reveal>
 
-      {/* Previous Partners — logo-only grid: rows of 5 on desktop, last row centred */}
-      {partnerLogos.length > 0 && (
-        <section aria-labelledby="previous-partners-heading" className="mt-14">
-          <h2
-            id="previous-partners-heading"
-            className="text-center font-satoshi text-[28px] font-bold text-white sm:text-[36px]"
-          >
-            Previous Partners
-          </h2>
-
-          <ul className="mx-auto mt-8 flex flex-wrap justify-center gap-4 lg:w-[calc((100%-80px)*5/6+64px)]">
-            {partnerLogos.map((src, idx) => (
-              <Reveal
-                as="li"
-                key={src}
-                delay={(idx % 5) * 0.03}
-                className="flex h-[108px] w-[calc((100%-16px)/2)] items-center justify-center p-4 sm:w-[calc((100%-32px)/3)] lg:w-[calc((100%-64px)/5)]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- logos discovered from public/ at build time */}
-                <img src={src} alt="" decoding="async" className="max-h-[44px] max-w-[85%] object-contain" />
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-      )}
+      <PreviousPartners />
 
       {/* Become a Sponsor CTA Band */}
       <Reveal className="mt-16">

@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/layout/PageShell";
 import SponsorsContent from "@/components/sponsors/SponsorsContent";
-import { getPreviousPartnerLogos } from "@/lib/previousPartners";
 
 export const metadata: Metadata = {
   title: "Sponsors & Partners",
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function SponsorsPage() {
   return (
     <PageShell withHeaderOffset sparklesPage="sponsors">
-      <SponsorsContent partnerLogos={getPreviousPartnerLogos()} />
+      <SponsorsContent />
     </PageShell>
   );
 }
