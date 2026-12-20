@@ -638,3 +638,43 @@ export async function fetchUnstopStats(): Promise<Record<string, UnstopEventStat
     return {};
   }
 }
+
+
+// ==================== SPONSOR PARTNERSHIP INQUIRIES ====================
+
+export type SponsorTierChoice = "title" | "track" | "expo" | "ecosystem" | "custom";
+
+export interface SponsorInquiryPayload {
+  company_name: string;
+  contact_name: string;
+  email: string;
+  phone?: string;
+  website?: string;
+  tier: SponsorTierChoice;
+  budget_range?: string;
+  message?: string;
+  company_fax?: string;
+}
+
+export interface SponsorInquiryResult {
+  success: boolean;
+  id?: number;
+  ref?: string;
+  message: string;
+}
+
+export async function submitSponsorInquiry(
+  payload: SponsorInquiryPayload,
+): Promise<ApiResult<SponsorInquiryResult>> {
+  const attr = getAttribution();
+  return apiFetch<SponsorInquiryResult>("/public/sponsor-inquiry", {
+    method: "POST",
+    body: JSON.stringify({
+      ...payload,
+      source_page: "/sponsors",
+      utm_source: attr.utm_source || "",
+      utm_medium: attr.utm_medium || "",
+      utm_campaign: attr.utm_campaign || "",
+    }),
+  });
+}

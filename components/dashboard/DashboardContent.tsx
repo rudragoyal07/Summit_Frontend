@@ -25,6 +25,7 @@ import { downloadSummitIcs, SUMMIT_GOOGLE_CALENDAR_URL } from "@/lib/calendar";
 import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 
+const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/Jl1SAf1uJ68HLeC8mMDWCZ";
 const NOC_DOC_URL = "https://docs.google.com/document/d/19OMtV08uVhVLM267CBp5HTmAELYmjVX0/export?format=pdf";
 
 function formatRoleLabel(role?: string): string {
@@ -328,7 +329,7 @@ export default function DashboardContent() {
       {/* Main Two-Column Workspace */}
       <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left: Architectural E-Pass Credential */}
-        <aside className="lg:sticky lg:top-28 lg:col-span-5">
+        <aside className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
           <div className="overflow-hidden rounded-[4px] border border-white/[0.16] bg-[#060f2b]">
             {/* Masthead */}
             <div className="flex items-baseline justify-between border-b border-white/[0.1] px-6 py-4">
@@ -459,6 +460,38 @@ export default function DashboardContent() {
                 {isPassConfirmed ? "View Passes →" : "Book Pass →"}
               </Link>
             </div>
+          </div>
+
+          {/* Official E-Summit 27 WhatsApp Community (open to all signed-in delegates) */}
+          <div className="rounded-[4px] border border-emerald-400/25 bg-[#061326] p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-geist-mono text-[10px] uppercase tracking-[0.16em] text-emerald-300">
+                  Official Community · WhatsApp
+                </p>
+                <h2 className="mt-1 font-satoshi text-[16.5px] font-bold text-white">
+                  Join E-Summit&apos;27 Updates
+                </h2>
+              </div>
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
+                <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .39.01.57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.67-.15.27.1 1.74.82 2.04.97.3.15.49.22.57.34.07.13.07.72-.17 1.4Z" />
+                </svg>
+              </span>
+            </div>
+            <p className="mt-2 font-rubik text-[13px] leading-[1.6] text-white/68">
+              Get speaker reveals, workshop drops, competition deadlines, and campus updates directly from the IIT Roorkee team.
+            </p>
+            <a
+              href={WHATSAPP_COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("dashboard_action", { category: "engagement", label: "join_whatsapp_community" })}
+              className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[3px] bg-emerald-400 px-4 font-satoshi text-[13.5px] font-semibold text-[#04131d] transition-colors hover:bg-emerald-300"
+            >
+              <span>Join WhatsApp Community</span>
+              <ArrowUpRight className="size-4" />
+            </a>
           </div>
         </aside>
 
