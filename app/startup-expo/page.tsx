@@ -5,6 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import StartupExpoContent from "@/components/startup-expo/StartupExpoContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/startup-expo" },
   title: "Startup Expo & Internship Fair",
   description:
     "See the startups and investors from the 2026 Expo and explore product demos, investor pitches and the Internship & Job Fair at E-Summit'27, IIT Roorkee.",

@@ -5,6 +5,7 @@ import SponsorsContent from "@/components/sponsors/SponsorsContent";
 import { getPreviousPartnerLogos } from "@/lib/previousPartners";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sponsors" },
   title: "Sponsors & Partners",
   description:
     "Title Partners, Track Sponsors, Venture & Ecosystem Allies powering E-Summit'27 IIT Roorkee.",

@@ -31,6 +31,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState<string>(ROUTES.events);
   const [loggedIn, setLoggedIn] = useState(false);
+  const [userInitials, setUserInitials] = useState("");
+  const [hasActivePass, setHasActivePass] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const isAuthPage = pathname.startsWith("/signup") || pathname.startsWith("/login");
 
@@ -79,7 +81,21 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const syncSession = () => setLoggedIn(Boolean(getStoredSession()));
+    const syncSession = () => {
+      const sess = getStoredSession();
+      setLoggedIn(Boolean(sess));
+      if (sess?.user) {
+        const parts = (sess.user.fullName || sess.user.email || "").trim().split(/\s+/);
+        setUserInitials(((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "ES");
+        const paid =
+          (sess.user.paymentStatus || "").toLowerCase() === "success" ||
+          (sess.user.passTier && sess.user.passTier !== "none");
+        setHasActivePass(Boolean(paid));
+      } else {
+        setUserInitials("");
+        setHasActivePass(false);
+      }
+    };
     syncSession();
     window.addEventListener("storage", syncSession);
     window.addEventListener("focus", syncSession);
@@ -136,7 +152,7 @@ export default function Header() {
                     <motion.span
                       layoutId="nav-active-tab"
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-[4px] bg-white/10"
+                      className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[#b3c7ff]"
                     />
                   )}
                 </Link>
@@ -146,10 +162,30 @@ export default function Header() {
         )}
 
         <div className="hidden shrink-0 items-center gap-[12px] min-[1120px]:flex">
-          <Button variant="outline" size="sm" href={loggedIn ? ROUTES.dashboard : ROUTES.login} className="h-[42px] px-5 text-[14px]">
-            {loggedIn ? "Dashboard" : "Login"}
-          </Button>
-          <CtaButton href={ROUTES.passes} className="h-[42px] px-5 py-0 text-[14px]" />
+          {loggedIn ? (
+            <Link
+              href={ROUTES.dashboard}
+              title={hasActivePass ? "Dashboard · Active Pass" : "Dashboard · Pass Pending"}
+              className="inline-flex h-[40px] items-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3.5 font-satoshi text-[13.5px] font-medium text-white transition-colors hover:border-[#b3c7ff]/60 hover:bg-white/[0.08]"
+            >
+              <span className="inline-flex size-[22px] items-center justify-center rounded-full bg-white/[0.12] font-geist-mono text-[10px] font-semibold text-[#dfe8ff]">
+                {userInitials || "ES"}
+              </span>
+              <span>Dashboard</span>
+              <span
+                aria-label={hasActivePass ? "Active Pass" : "No Pass Yet"}
+                className={cn(
+                  "size-1.5 rounded-full",
+                  hasActivePass ? "bg-emerald-400" : "bg-amber-300",
+                )}
+              />
+            </Link>
+          ) : (
+            <Button variant="outline" size="sm" href={ROUTES.login} className="h-[40px] px-4 text-[13.5px]">
+              Login
+            </Button>
+          )}
+          <CtaButton href={ROUTES.passes} trackLabel="header_get_pass" className="h-[40px] px-5 py-0 text-[13.5px]" />
         </div>
 
         <button

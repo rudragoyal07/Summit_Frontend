@@ -5,6 +5,7 @@ import EventSection from "@/components/event-details/EventSection";
 import EventStageList from "@/components/event-details/EventStageList";
 import { ED_ICONS, type EventDetails } from "@/data/eventDetails";
 import SplitText from "@/components/ui/SplitText";
+import EventPassBanner from "@/components/event-details/EventPassBanner";
 
 interface EventMainColumnProps {
   event: EventDetails;
@@ -76,6 +77,8 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
           </ul>
         </EventSection>
       )}
+
+      <EventPassBanner slug={event.slug} title={event.title} />
 
       {/* Full details note */}
       <div className={`flex w-full flex-col items-start gap-[12px] px-[20px] py-[16px] sm:flex-row sm:items-center sm:justify-between ${glassCard}`}>

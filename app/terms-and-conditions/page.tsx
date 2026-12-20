@@ -5,6 +5,7 @@ import { FOOTER_CONTACTS } from "@/data/footer";
 import { TERMS_SECTIONS } from "@/data/terms";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms-and-conditions" },
   title: "Terms & Conditions",
   description:
     "Registration, passes, cancellations, campus guidelines and privacy for E-Summit'27 at IIT Roorkee.",

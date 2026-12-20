@@ -17,7 +17,7 @@ function NamePlate({ name, role, className }: { name: string; role: string; clas
   return (
     <div
       className={cn(
-        "flex w-[320.108px] flex-col items-center gap-[2.286px] overflow-clip whitespace-nowrap rounded-[4.573px] border-[1.143px] border-solid border-[rgba(178,199,255,0.6)] bg-[rgba(3,0,21,0.24)] px-[18.292px] py-[11.432px] leading-[normal] text-white backdrop-blur-[6.859px]",
+        "flex w-[320.108px] flex-col items-center gap-[2.286px] overflow-clip whitespace-nowrap rounded-[4.573px] border border-solid border-white/[0.22] bg-[#040a1d]/80 px-[18.292px] py-[11.432px] leading-[normal] text-white backdrop-blur-[6.859px]",
         className,
       )}
     >
@@ -42,9 +42,9 @@ export default function SpeakerCard({ speaker, delay = 0, className }: SpeakerCa
       <div className={cn("flex-none", mirrored ? "-scale-y-100 rotate-[174deg]" : "rotate-6")}>
         <article
           aria-label={`${speaker.name}, ${speaker.role}`}
-          className="relative h-[514.46px] w-[365.838px] overflow-clip rounded-[6.859px] border-[2.286px] border-solid border-[rgba(153,184,255,0.7)] bg-[#0d1740]"
+          className="relative h-[514.46px] w-[365.838px] overflow-clip rounded-[6.859px] border border-solid border-white/[0.2] bg-[#060f2b]"
         >
-          <div className="absolute left-[-2.29px] top-[-2.29px] h-[514.46px] w-[365.838px] bg-gradient-to-b from-[#4d73f2] to-[#0a1238]" />
+          <div className="absolute left-[-2.29px] top-[-2.29px] h-[514.46px] w-[365.838px] bg-gradient-to-b from-[#1a2f6e] to-[#050b1f]" />
           <div className="absolute left-[-6.64px] top-[-8.73px] h-[523.19px] w-[392.393px]">
             <Image src={speaker.photo} alt="" fill sizes="(max-width: 767px) 500px, 1200px" className={cn("pointer-events-none object-cover", speaker.photoClassName)} />
           </div>

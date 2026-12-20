@@ -277,3 +277,11 @@
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
+
+
+/* Disable heavy SVG feDisplacementMap wind filter on mobile/touch viewports for smooth 60fps scrolling. */
+@media (max-width: 1023px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .fabric {
+    filter: none !important;
+  }
+}

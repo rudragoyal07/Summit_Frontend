@@ -94,7 +94,7 @@ export const SIGNUP_COPY = {
   termsLink: "Terms & Privacy Policy",
   successHeading: "You're all set!",
   successBody: "Your E-Summit'27 account has been created. Grab your pass and start exploring events, workshops and speakers.",
-  successPrimary: "Get Tickets",
+  successPrimary: "Get Pass",
   successSecondary: "Back to home",
 } as const;
 

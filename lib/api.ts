@@ -1,5 +1,6 @@
 // Live backend API adapter for E-Summit'27 (Django API at https://api.esummit.in).
 import type { SignupValues } from "@/lib/signupValidation";
+import { getAttribution, reportClientError } from "@/lib/analytics";
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.esummit.in"
@@ -98,17 +99,23 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<ApiResult<
       }
     }
     if (!res.ok) {
+      const errMsg = extractErrorMessage(body, res.status);
+      if (res.status >= 500 || path.startsWith("/ticket/") || path.startsWith("/user/register") || path.startsWith("/user/login")) {
+        reportClientError(`api_${res.status}`, errMsg, { endpoint: path });
+      }
       return {
         ok: false,
         status: res.status,
-        error: extractErrorMessage(body, res.status),
+        error: errMsg,
       };
     }
     return { ok: true, status: res.status, data: body as T };
   } catch (err) {
+    const msg = err instanceof Error ? err.message : "Unable to reach E-Summit server. Please check your connection.";
+    reportClientError("api_network_error", msg, { endpoint: path });
     return {
       ok: false,
-      error: err instanceof Error ? err.message : "Unable to reach E-Summit server. Please check your connection.",
+      error: msg,
     };
   }
 }
@@ -454,19 +461,32 @@ export async function createTicketOrder(payload: {
   plan_type: string;
   has_workshop?: boolean;
 }): Promise<ApiResult<TicketOrderResult>> {
+  const token = getStoredSession()?.token;
+  const attr = getAttribution();
   return apiFetch<TicketOrderResult>("/ticket/create-order", {
     method: "POST",
-    body: JSON.stringify(payload),
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify({
+      ...payload,
+      utm_source: attr.utm_source,
+      utm_medium: attr.utm_medium,
+      utm_campaign: attr.utm_campaign,
+      referrer_host: attr.referrer_host,
+    }),
   });
 }
 
-/** Query ticket purchase records (`GET /ticket/purchaseInfo?email=...`). */
+/** Query pass purchase records (`GET /ticket/purchaseInfo`). */
 export async function checkTicketInfo(
   email: string,
 ): Promise<ApiResult<{ has_ticket: boolean; tickets?: TicketRecord[] }>> {
+  const token = getStoredSession()?.token;
   return apiFetch<{ has_ticket: boolean; tickets?: TicketRecord[] }>(
     `/ticket/purchaseInfo?email=${encodeURIComponent(email.trim().toLowerCase())}`,
-    { method: "GET" },
+    {
+      method: "GET",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    },
   );
 }
 
@@ -509,4 +529,112 @@ export async function submitNetworkingInterest(payload: {
       message: formattedMessage,
     }),
   });
+}
+
+
+// ==================== CONTINGENT / TEAM FORMATION ====================
+
+export interface ContingentMember {
+  name: string;
+  email: string;
+  esummit_id: string | null;
+  college: string;
+  has_pass: boolean;
+  pass_plan: string | null;
+  is_self?: boolean;
+}
+
+export interface ContingentInfo {
+  success?: boolean;
+  message?: string;
+  group_code: string;
+  group_name: string;
+  member_count: number;
+  paid_count: number;
+  members: ContingentMember[];
+}
+
+export async function getMyContingent(): Promise<ApiResult<ContingentInfo>> {
+  const token = getStoredSession()?.token;
+  if (!token) return { ok: false, status: 401, error: "Not signed in." };
+  return apiFetch<ContingentInfo>("/user/group/me", {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export async function joinContingent(groupCode: string): Promise<ApiResult<ContingentInfo>> {
+  const token = getStoredSession()?.token;
+  if (!token) return { ok: false, status: 401, error: "Not signed in." };
+  return apiFetch<ContingentInfo>("/user/group/update", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ group_code: groupCode.trim().toUpperCase() }),
+  });
+}
+
+export async function createOrRenameContingent(
+  groupName: string,
+  mode: "rename" | "new" = "rename",
+): Promise<ApiResult<ContingentInfo>> {
+  const token = getStoredSession()?.token;
+  if (!token) return { ok: false, status: 401, error: "Not signed in." };
+  return apiFetch<ContingentInfo>("/user/group/create", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ group_name: groupName.trim(), mode }),
+  });
+}
+
+export async function leaveContingent(): Promise<ApiResult<ContingentInfo>> {
+  const token = getStoredSession()?.token;
+  if (!token) return { ok: false, status: 401, error: "Not signed in." };
+  return apiFetch<ContingentInfo>("/user/group/leave", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+// ==================== SELF-SERVE PASS UPGRADE ====================
+
+export interface PassUpgradeResult {
+  success: boolean;
+  txnid: string;
+  current_plan: string;
+  target_plan: string;
+  delta: number;
+  smartpay_url: string | null;
+  whatsapp_url: string;
+}
+
+export async function requestPassUpgrade(
+  targetPlan: "Premium Student Pass" | "Professional Pass",
+  phone?: string,
+): Promise<ApiResult<PassUpgradeResult>> {
+  const token = getStoredSession()?.token;
+  if (!token) return { ok: false, status: 401, error: "Not signed in." };
+  return apiFetch<PassUpgradeResult>("/ticket/request-upgrade", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ target_plan: targetPlan, phone: phone || "" }),
+  });
+}
+
+// ==================== LIVE UNSTOP REGISTRATION SYNC ====================
+
+export interface UnstopEventStat {
+  registered: number;
+  views: number | null;
+  unstop_id: number;
+}
+
+export async function fetchUnstopStats(): Promise<Record<string, UnstopEventStat>> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events/unstop-stats`, { cache: "no-store" });
+    if (!res.ok) return {};
+    const body = (await res.json()) as { events?: Record<string, UnstopEventStat> };
+    return body.events ?? {};
+  } catch {
+    return {};
+  }
 }

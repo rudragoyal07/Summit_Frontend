@@ -4,6 +4,7 @@ import PageShell from "@/components/layout/PageShell";
 import LoginContent from "@/components/auth/LoginContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/login" },
   title: "Login",
   description: "Sign in to your E-Summit'27 IIT Roorkee Dashboard to access your digital QR Pass and registrations.",
 };

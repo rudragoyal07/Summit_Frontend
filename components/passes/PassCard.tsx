@@ -10,6 +10,7 @@ import { buildSmartPayUrl, type Pass } from "@/data/passes";
 import { createTicketOrder, type TicketOrderResult } from "@/lib/api";
 import { passLoginHref, requireDelegateSession } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 
 export interface PassCardProps {

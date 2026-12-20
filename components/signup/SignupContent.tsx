@@ -17,6 +17,7 @@ import { registerUser, sendEmailOtp, verifyEmailOtp } from "@/lib/api";
 import { getCheckoutPass } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
+import { trackEvent } from "@/lib/analytics";
 import {
   STEP_VALIDATORS,
   validateEmail,
@@ -28,7 +29,7 @@ import {
 } from "@/lib/signupValidation";
 
 const PRIMARY_BTN =
-  "inline-flex items-center justify-center overflow-clip whitespace-nowrap rounded-[6px] bg-[#1e74ff] px-[20px] py-[10px] font-satoshi text-[16px] font-medium leading-[normal] text-white transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#3a86ff] hover:shadow-[0px_0px_18.1px_0px_rgba(31,92,255,0.46)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a1f] disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center overflow-clip whitespace-nowrap rounded-[3px] bg-white px-[22px] py-[11px] font-satoshi text-[15px] font-semibold leading-[normal] text-[#040c24] transition-colors duration-200 hover:bg-[#dfe8ff] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#040a1d] disabled:pointer-events-none disabled:opacity-55";
 
 const BACK_BTN =
   "flex min-w-px flex-1 items-center justify-center overflow-clip rounded-[4px] border border-solid border-[rgba(255,255,255,0.3)] bg-[rgba(255,255,255,0.03)] px-[20px] py-[15px] font-rubik text-[15px] font-medium leading-[normal] text-white transition-colors duration-200 hover:border-[rgba(255,255,255,0.5)] hover:bg-[rgba(255,255,255,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]";
@@ -93,6 +94,7 @@ export default function SignupContent() {
     setErrors({});
     setFormError("");
     setStep(next);
+    trackEvent("signup_step", { category: "funnel", label: `step_${next}` });
   };
 
   const handleSendOtp = async () => {
@@ -112,6 +114,7 @@ export default function SignupContent() {
       return;
     }
     setOtpSent(true);
+    trackEvent("signup_step", { category: "funnel", label: "otp_sent" });
     setOtpCooldown(60);
     setOtpNotice("6-digit code sent! Check your Inbox and Spam/Promotions folder (valid for 10 minutes).");
     document.getElementById(signupFieldId("otp"))?.focus();
@@ -133,6 +136,7 @@ export default function SignupContent() {
       return false;
     }
     setOtpVerified(true);
+    trackEvent("signup_step", { category: "funnel", label: "otp_verified" });
     setOtpNotice("Email verified.");
     return true;
   };
@@ -170,6 +174,7 @@ export default function SignupContent() {
       setIssuedId(res.data.user.esummitId);
       pendingFocus.current = "signup-success-heading";
       setSubmitted(true);
+      trackEvent("signup_step", { category: "funnel", label: "completed", meta: { role: values.role } });
     } finally {
       setSubmitting(false);
     }
@@ -202,7 +207,7 @@ export default function SignupContent() {
 
         <div
           className={cn(
-            "mx-auto flex w-full max-w-[560px] flex-col items-start gap-[22px] overflow-clip rounded-[10px] border border-solid border-[rgba(179,199,255,0.2)] bg-[rgba(5,10,31,0.78)] p-[20px] backdrop-blur-[14px] sm:p-[36px] lg:mx-0 lg:w-[560px] lg:shrink-0 min-[1440px]:transition-[margin] min-[1440px]:duration-300 motion-reduce:transition-none",
+            "mx-auto flex w-full max-w-[560px] flex-col items-start gap-[22px] overflow-clip rounded-[4px] border border-solid border-white/[0.15] bg-[#040a1d]/95 p-[22px] backdrop-blur-[12px] sm:p-[36px] lg:mx-0 lg:w-[560px] lg:shrink-0 min-[1440px]:transition-[margin] min-[1440px]:duration-300 motion-reduce:transition-none",
             meta.cardOffsetClass,
           )}
         >
@@ -224,7 +229,7 @@ export default function SignupContent() {
                 <div className="mt-5">
                   <Link
                     href={ROUTES.dashboard}
-                    className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#1e74ff] font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff]"
+                    className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[4px] bg-white font-satoshi text-[15px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff]"
                   >
                     Open Your Dashboard
                     <ArrowRight className="size-4" />

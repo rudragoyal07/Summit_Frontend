@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import type { Event } from "@/data/events";
 
-export default function EventCard({ event }: { event: Event }) {
+export default function EventCard({ event, liveRegistered }: { event: Event; liveRegistered?: string }) {
   const comingSoon = event.status === "Live Soon";
   return (
     <Link
@@ -32,7 +32,7 @@ export default function EventCard({ event }: { event: Event }) {
             ) : (
               <>
                 <Image src="/images/home/event-registered-avatars.svg" alt="" unoptimized width={62} height={26} className="w-10 xl:w-[62px]" />
-                {event.registered} registered
+                {liveRegistered || event.registered} registered
               </>
             )}
           </span>

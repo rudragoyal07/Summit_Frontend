@@ -1,9 +1,14 @@
-// Right-hand register card (Figma 383:520): days left, CTA to /signup, Unstop link, stats, share.
+"use client";
+// Right-hand register card: days left, CTA, live Unstop registration count, pass handoff & share.
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import EventShareButton from "@/components/event-details/EventShareButton";
 import { ED_ICONS, type EventDetails } from "@/data/eventDetails";
 import { ROUTES } from "@/lib/routes";
+import { formatRegistrationCount, useUnstopStats } from "@/lib/useUnstopStats";
+import { trackEvent } from "@/lib/analytics";
 
 interface EventRegisterCardProps {
   event: EventDetails;
@@ -11,51 +16,83 @@ interface EventRegisterCardProps {
 
 export default function EventRegisterCard({ event }: EventRegisterCardProps) {
   const { register } = event;
+  const unstopStats = useUnstopStats();
+  const liveCount = unstopStats[event.slug]?.registered;
+
+  const stats = register.stats.map((s) => {
+    if (liveCount && s.label.toLowerCase().includes("register")) {
+      return { ...s, value: `${formatRegistrationCount(liveCount)} (Live on Unstop)` };
+    }
+    return s;
+  });
+
   return (
     <aside
       aria-label={`Register for ${event.title}`}
-      className="flex w-full flex-col items-start gap-[16px] overflow-clip rounded-[6px] border border-solid border-[rgba(178,199,255,0.35)] bg-gradient-to-b from-[#14266b] to-[#080f2e] p-[20px] sm:p-[24px]"
+      className="flex w-full flex-col items-start gap-[16px] overflow-clip rounded-[4px] border border-solid border-white/[0.14] bg-[#040a1d] p-[20px] sm:p-[24px]"
     >
-      <p className="flex items-center gap-[6px] rounded-[3px] bg-[rgba(255,255,255,0.08)] px-[10px] py-[6px] font-geist-mono text-[11px] font-medium leading-[normal] text-[#b3c7ff]">
+      <p className="flex items-center gap-[6px] font-geist-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#b3c7ff]">
         <Image src={`${ED_ICONS}/icon-clock.svg`} alt="" width={14} height={14} className="size-[14px] shrink-0" />
         {register.daysLeft}
       </p>
-      <h2 className="font-rubik text-[22px] font-medium leading-[normal] text-white sm:text-[24px]">{register.heading}</h2>
-      <p className="w-full font-rubik text-[14px] font-normal leading-[1.5] text-[rgba(255,255,255,0.7)]">
+      <h2 className="font-satoshi text-[22px] font-bold leading-[1.2] text-white sm:text-[24px]">{register.heading}</h2>
+      <p className="w-full font-rubik text-[14px] font-normal leading-[1.55] text-white/68">
         {register.note ?? (
           <>Registrations for {event.title} are handled on Unstop. You&apos;ll be redirected to complete your team registration.</>
         )}
       </p>
 
-      <Button href={ROUTES.signup} variant="primary" size="sm" className="w-full gap-[4px] !text-[16px] !font-bold">
-        {register.ctaLabel}
-        <Image src={`${ED_ICONS}/icon-arrow-up-right-white.svg`} alt="" width={16} height={16} className="size-[16px]" />
-      </Button>
+      {event.unstopUrl ? (
+        <a
+          href={event.unstopUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent("event_register_click", {
+              category: "funnel",
+              label: `unstop:${event.slug}`,
+              meta: { slug: event.slug },
+            })
+          }
+          className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[3px] bg-white font-satoshi text-[14.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
+        >
+          {register.moreInfoLabel}
+          <ArrowUpRight className="size-4" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      ) : (
+        <Button href={ROUTES.signup} variant="primary" size="sm" className="w-full gap-[4px] !text-[15px] !font-bold">
+          {register.ctaLabel}
+          <ArrowUpRight className="size-4" />
+        </Button>
+      )}
 
-      <a
-        // No link set in data/eventLinks.ts → rendered without href, so it doesn't navigate anywhere.
-        href={event.unstopUrl || undefined}
-        target={event.unstopUrl ? "_blank" : undefined}
-        rel={event.unstopUrl ? "noopener noreferrer" : undefined}
-        aria-disabled={event.unstopUrl ? undefined : true}
-        className="flex w-full items-center justify-center gap-[8px] rounded-[4px] border border-solid border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.04)] py-[13px] font-satoshi text-[15px] font-medium leading-[normal] text-white transition-colors duration-200 hover:border-[rgba(255,255,255,0.6)] hover:bg-[rgba(255,255,255,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff] active:scale-[0.98]"
+      <Link
+        href={ROUTES.passes}
+        onClick={() =>
+          trackEvent("cta_click", {
+            category: "funnel",
+            label: `event_card_get_pass:${event.slug}`,
+            meta: { slug: event.slug },
+          })
+        }
+        className="flex h-[42px] w-full items-center justify-center gap-1.5 rounded-[3px] border border-white/[0.2] bg-transparent font-satoshi text-[14px] font-medium text-white transition-colors hover:border-[#b3c7ff]/60 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
       >
-        {register.moreInfoLabel}
-        <Image src={`${ED_ICONS}/icon-arrow-up-right-white-sm.svg`} alt="" width={14} height={14} className="size-[14px]" />
-        {event.unstopUrl && <span className="sr-only">(opens in a new tab)</span>}
-      </a>
+        Get E-Summit Pass
+        <ArrowUpRight className="size-4 text-[#b3c7ff]" />
+      </Link>
 
-      <dl className="flex w-full flex-col border-t border-solid border-[rgba(255,255,255,0.12)]">
-        {register.stats.map((s) => (
+      <dl className="flex w-full flex-col border-t border-solid border-white/[0.1]">
+        {stats.map((s) => (
           <div
             key={s.label}
-            className="flex w-full items-center justify-between gap-[12px] border-b border-solid border-[rgba(255,255,255,0.12)] py-[14px] font-rubik text-[14px] leading-[normal]"
+            className="flex w-full items-center justify-between gap-[12px] border-b border-solid border-white/[0.1] py-[13px] font-rubik text-[13.5px] leading-[normal]"
           >
-            <dt className="flex items-center gap-[10px] font-normal text-[rgba(255,255,255,0.7)]">
-              <Image src={s.icon} alt="" width={16} height={16} className="size-[16px] shrink-0" />
+            <dt className="flex items-center gap-[10px] font-normal text-white/60">
+              <Image src={s.icon} alt="" width={15} height={15} className="size-[15px] shrink-0 opacity-80" />
               {s.label}
             </dt>
-            <dd className="text-right font-medium text-white">{s.value}</dd>
+            <dd className="text-right font-medium text-white tabular-nums">{s.value}</dd>
           </div>
         ))}
       </dl>

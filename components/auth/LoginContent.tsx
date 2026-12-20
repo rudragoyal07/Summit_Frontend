@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { type CheckoutPass, getCheckoutPass, hasPaidPass, passPaymentUrl } from "@/lib/checkout";
 import { ROUTES } from "@/lib/routes";
+import { trackEvent } from "@/lib/analytics";
 import { SUMMIT_DATES_LABEL } from "@/data/siteConfig";
 
 type ResetStep = "email" | "otp" | "password" | "done";
@@ -72,6 +73,7 @@ export default function LoginContent() {
     const res = await loginUser(identifier.trim(), password);
     setSubmitting(false);
     if (!res.ok) {
+      trackEvent("login_attempt", { category: "funnel", label: "failed" });
       setError(res.error ?? "Unable to sign in. Please check your credentials.");
       return;
     }
@@ -261,7 +263,7 @@ export default function LoginContent() {
               <button
                 type="submit"
                 disabled={submitting || redirectingToPayment}
-                className="mt-2 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#1e74ff] font-satoshi text-[15px] font-semibold text-white transition-colors hover:bg-[#3a86ff] disabled:opacity-60"
+                className="mt-2 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-white font-satoshi text-[15px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff] disabled:opacity-60"
               >
                 {redirectingToPayment
                   ? "Taking you to secure payment..."

@@ -17,7 +17,12 @@ import {
   type AuthSession,
   type TicketRecord,
 } from "@/lib/api";
+import { CalendarPlus, MapPin } from "lucide-react";
 import { cn } from "@/lib/cn";
+import ContingentCard from "@/components/dashboard/ContingentCard";
+import PassUpgradeCard from "@/components/dashboard/PassUpgradeCard";
+import { downloadSummitIcs, SUMMIT_GOOGLE_CALENDAR_URL } from "@/lib/calendar";
+import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 
 const NOC_DOC_URL = "https://docs.google.com/document/d/19OMtV08uVhVLM267CBp5HTmAELYmjVX0/export?format=pdf";
@@ -388,6 +393,7 @@ export default function DashboardContent() {
                   <a
                     href={qrDataUrl}
                     download={`ESummit27-${user.esummitId}.png`}
+                    onClick={() => trackEvent("dashboard_action", { category: "engagement", label: "download_qr" })}
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3.5 font-satoshi text-[13px] font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.08]"
                   >
                     <Download className="size-3.5" />
@@ -396,6 +402,7 @@ export default function DashboardContent() {
                 )}
                 <a
                   href={NOC_DOC_URL}
+                  onClick={() => trackEvent("dashboard_action", { category: "engagement", label: "download_noc" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
@@ -407,6 +414,39 @@ export default function DashboardContent() {
                   Download NOC
                 </a>
               </div>
+            </div>
+
+            {/* Calendar & Travel Utility Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.1] bg-[#040a1d]/70 px-6 py-3">
+              <div className="flex items-center gap-3">
+                <a
+                  href={SUMMIT_GOOGLE_CALENDAR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("dashboard_action", { category: "engagement", label: "dashboard_google_calendar" })}
+                  className="inline-flex items-center gap-1.5 font-satoshi text-[12px] font-medium text-white/75 transition-colors hover:text-white"
+                >
+                  <CalendarPlus className="size-3.5 text-[#b3c7ff]" />
+                  Google Cal
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent("dashboard_action", { category: "engagement", label: "dashboard_ics" });
+                    downloadSummitIcs();
+                  }}
+                  className="font-satoshi text-[12px] font-medium text-white/60 transition-colors hover:text-white"
+                >
+                  .ics
+                </button>
+              </div>
+              <Link
+                href="/#reaching-iitr"
+                className="inline-flex items-center gap-1 font-satoshi text-[12px] font-medium text-[#b3c7ff] transition-colors hover:text-white"
+              >
+                <MapPin className="size-3.5" />
+                Reaching IITR
+              </Link>
             </div>
 
             {/* Footer Link */}
@@ -587,6 +627,17 @@ export default function DashboardContent() {
               </div>
             </section>
           )}
+
+          {/* Self-Serve Pass Upgrade */}
+          {isPassConfirmed && (
+            <PassUpgradeCard
+              currentPlan={activePlanTitle}
+              user={{ fullName: user.fullName, email: user.email, phone: user.phone }}
+            />
+          )}
+
+          {/* Contingent / Team Formation */}
+          <ContingentCard />
 
           {/* Summit Directory (Competitions & Workshops) */}
           <section className="rounded-[4px] border border-white/[0.13] bg-[#040a1d]">

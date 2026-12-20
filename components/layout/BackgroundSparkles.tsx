@@ -18,7 +18,7 @@ function rand(seed: number): number {
 export default function BackgroundSparkles({ page = "home", className }: BackgroundSparklesProps) {
   const dots = SPARKLES[page];
   // Startup Expo uses a livelier twinkle (opacity + slight scale flicker); other pages keep the gentle one.
-  const twinkleCls = page === "startup-expo" ? "motion-safe:animate-flicker" : "motion-safe:animate-twinkle";
+  const twinkleCls = page === "startup-expo" ? "md:motion-safe:animate-flicker" : "md:motion-safe:animate-twinkle";
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 z-0 overflow-hidden", className)}>
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
@@ -36,7 +36,7 @@ export default function BackgroundSparkles({ page = "home", className }: Backgro
             animationDelay: `${-rand(i + 11) * 5}s`,
           } as CSSProperties;
           return (
-            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className={cn("absolute", i % 4 !== 0 && "hidden md:block", d.kind === "dot" ? "sparkle-rise" : "motion-safe:animate-float")}>
+            <span key={`${d.x}-${d.y}-${i}`} style={floatStyle} className={cn("absolute", i % 7 !== 0 && "hidden md:block", d.kind === "dot" ? "md:sparkle-rise" : "md:motion-safe:animate-float")}>
               {d.kind === "dot" ? (
                 <span
                   style={twinkleStyle}

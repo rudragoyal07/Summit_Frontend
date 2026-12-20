@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
 import EventCard from "@/components/home/EventCard";
+import { formatRegistrationCount, useUnstopStats } from "@/lib/useUnstopStats";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { EVENTS } from "@/data/events";
@@ -30,6 +31,7 @@ function SectionFrame() {
 export default function EventsSection() {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const unstopStats = useUnstopStats();
   const reduce = useReducedMotion();
   const term = query.trim().toLowerCase();
   const results = catalog.filter(event => event.title.toLowerCase().includes(term));
@@ -68,7 +70,7 @@ export default function EventsSection() {
                 exit={reduce ? undefined : { opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 transition={{ duration: 0.55, delay: reduce || term ? 0 : (i % 3) * 0.06, ease: EASE_OUT_EXPO }}
               >
-                <EventCard event={event} />
+                <EventCard event={event} liveRegistered={unstopStats[event.slug]?.registered ? formatRegistrationCount(unstopStats[event.slug].registered) : undefined} />
               </motion.li>
             ))}
           </AnimatePresence>

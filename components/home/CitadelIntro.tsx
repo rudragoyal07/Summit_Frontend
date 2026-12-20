@@ -18,8 +18,9 @@ export default function CitadelIntro() {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const reload = navigation?.type === "reload";
     const deepLink = location.hash && location.hash !== "#hero";
+    const isCampaign = new URLSearchParams(location.search).has("utm_source");
     const resume = navigation?.type === "back_forward" || (!reload && (deepLink || window.scrollY > 0));
-    if (reduced.matches || played || resume) {
+    if (reduced.matches || played || resume || isCampaign) {
       setFinished(true);
       return;
     }
@@ -108,9 +109,7 @@ export default function CitadelIntro() {
           </div>
         </div>
       )}
-      <button type="button" className={styles.skip} onClick={skip}>
-        Skip <span aria-hidden="true">&rarr;</span>
-      </button>
+
     </dialog>
   );
 }

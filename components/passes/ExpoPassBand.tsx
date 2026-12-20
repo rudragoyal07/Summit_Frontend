@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { buildSmartPayUrl, EXPO_PASS } from "@/data/passes";
 import { passLoginHref, requireDelegateSession } from "@/lib/checkout";
 
