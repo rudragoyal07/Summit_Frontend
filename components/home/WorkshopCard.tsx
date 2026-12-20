@@ -1,67 +1,58 @@
-import Image from "next/image";
-import { BriefcaseBusiness, ChartNoAxesCombined, Cpu, PenTool } from "lucide-react";
-import Button from "@/components/ui/Button";
-import AnimatedCounter from "@/components/ui/AnimatedCounter";
-import type { Workshop } from "@/data/workshops";
+import { Check } from "lucide-react";
+import type { PreviousWorkshop } from "@/data/previousWorkshops";
 
-const hostIcons = {
-  "AI & Tech": Cpu,
-  "Fundraising & Finance": ChartNoAxesCombined,
-  "Product & Design": PenTool,
-  "Strategy & Growth": BriefcaseBusiness,
+const logoSheets = {
+  1: { src: "/images/workshops/workshop-logos-1.jpg", height: 663 },
+  2: { src: "/images/workshops/workshop-logos-2.jpg", height: 730 },
 };
 
-const caption = "font-geist-mono text-[11px] leading-normal text-[#b3c7ff]/80 sm:text-xs";
-
-export default function WorkshopCard({ workshop }: { workshop: Workshop }) {
-  const Icon = hostIcons[workshop.track];
-  const stats = [
-    { label: "Duration", value: workshop.duration },
-    { label: "Seats", value: workshop.seatsTotal },
-    { label: "Schedule", value: `Day ${workshop.day}` },
-  ];
+export default function WorkshopCard({ workshop }: { workshop: PreviousWorkshop }) {
+  const { logo, host, title, description, takeaways } = workshop;
+  const sheet = logoSheets[logo.sheet];
 
   return (
-    <article className="group flex h-full flex-col gap-3 rounded-md border border-white/[.12] bg-[#0a1122] p-3 transition-[border-color,transform] duration-500 hover:border-[#b3c7ff]/50 motion-safe:hover:-translate-y-1.5 sm:p-4 md:flex-row md:gap-4 md:pr-0">
-      <div className="relative h-[132px] shrink-0 overflow-hidden rounded bg-gradient-to-br from-[#6b8cff] to-[#142473] sm:h-[200px] md:h-auto md:min-h-[325px] md:w-1/4 xl:min-h-[366px]">
-        <Image src={workshop.image} alt="" fill sizes="(min-width: 768px) 330px, 100vw" draggable={false} className="pointer-events-none scale-[1.13] object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.18]" />
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-white/[.12] bg-[#0a1122] transition-[border-color,transform] duration-500 hover:border-[#b3c7ff]/50 motion-safe:hover:-translate-y-1.5 md:flex-row">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative grid shrink-0 place-items-center overflow-hidden bg-[#11234b] px-5 py-6 md:w-[34%] md:px-6 lg:px-9"
+      >
+        <div className="absolute inset-0 bg-[url('/images/home/hero-citadel-horizon.jpg')] bg-cover bg-left-bottom transition-transform duration-700 motion-safe:group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-600/10 via-blue-500/25 to-transparent" />
+        <div className={`relative w-full max-w-[200px] overflow-hidden rounded-lg shadow-[0_8px_40px_#0d235d80] md:max-w-[296px] ${logo.fullBleed ? "" : "bg-white p-3"}`}>
+          {/* Show only this host's logo within the shared artwork. */}
+          <svg
+            viewBox={`${logo.x} ${logo.y} 272 132`}
+            width={272}
+            height={132}
+            className="block h-auto w-full overflow-hidden"
+          >
+            <image href={sheet.src} width={1080} height={sheet.height} />
+          </svg>
+        </div>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col divide-y divide-white/10">
-        <div className="flex items-center gap-3 pb-4 sm:gap-4 md:p-5 xl:p-6">
-          <div className="grid size-10 shrink-0 place-items-center rounded border border-white/15 bg-white/5 text-[#bfd0ff] sm:size-14">
-            <Icon aria-hidden="true" className="size-5 sm:size-6" strokeWidth={1.5} />
-          </div>
-          <div>
-            <p className={caption}>Hosted by {workshop.host}</p>
-            <h3 className="mt-1 font-rubik text-xl font-medium leading-tight tracking-[-.02em] text-white sm:text-2xl lg:text-[30px] xl:text-[32px]">
-              {workshop.title}
-            </h3>
-          </div>
-        </div>
-        <p className="py-4 font-rubik text-sm leading-relaxed text-white/85 md:px-5 lg:text-base xl:px-6">
-          {workshop.description}
+      <div className="flex min-w-0 flex-1 flex-col justify-center p-5 sm:p-7 lg:p-9 xl:px-12">
+        <p className="font-geist-mono text-xs leading-relaxed text-[#b3c7ff] sm:text-sm">
+          Hosted by {host}
         </p>
-        <dl className="grid grid-cols-3 divide-x divide-white/10">
-          {stats.map((stat, index) => (
-            <div key={stat.label} className="flex flex-col-reverse items-center justify-center gap-1 whitespace-nowrap py-4">
-              <dt className={caption}>{stat.label}</dt>
-              <dd className="font-rubik text-xl font-medium leading-tight text-white sm:text-2xl lg:text-[30px]">
-                <AnimatedCounter value={stat.value} duration={1.1} delay={index * .1} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex flex-1 flex-col justify-between gap-4 pt-4 sm:flex-row sm:items-center md:p-5 xl:px-6">
-          <div>
-            <p className={caption}>You will learn</p>
-            <ul className="mt-2 space-y-1 font-rubik text-sm leading-snug text-white/90 lg:text-[15px]">
-              {workshop.takeaways.slice(0, 2).map(item => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-          <Button href={workshop.registerHref} size="sm" className="h-[42px] sm:w-[104px]">
-            Register<span className="sr-only"> for {workshop.title}</span>
-          </Button>
+        <h3 className="mt-2 font-rubik text-2xl font-medium leading-tight tracking-[-.02em] text-white lg:text-[32px]">
+          {title}
+        </h3>
+        <p className="mt-3 max-w-[65ch] font-rubik text-sm leading-relaxed text-white/80 lg:text-base">
+          {description}
+        </p>
+        <div className="mt-5 border-t border-white/10 pt-4 lg:mt-6 lg:pt-5">
+          <h4 className="font-geist-mono text-xs font-medium uppercase tracking-[.12em] text-[#b3c7ff]">
+            Key takeaways
+          </h4>
+          <ul className="mt-3 space-y-2 font-rubik text-sm leading-snug text-white/90 lg:text-[15px]">
+            {takeaways.map(item => (
+              <li key={item} className="flex items-start gap-2.5">
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#83aeff]" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </article>

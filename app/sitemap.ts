@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/terms-and-conditions`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
 
-  const eventRoutes: MetadataRoute.Sitemap = EVENTS.filter((e) => e.slug !== "coming-soon").map((e) => ({
+  const eventRoutes: MetadataRoute.Sitemap = EVENTS.map((e) => ({
     url: `${BASE}/events/${e.slug}`,
     lastModified: now,
     changeFrequency: "weekly",

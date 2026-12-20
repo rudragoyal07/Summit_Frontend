@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Button from "@/components/ui/Button";
 import EventShareButton from "@/components/event-details/EventShareButton";
 import { ED_ICONS, type EventDetails } from "@/data/eventDetails";
 import { ROUTES } from "@/lib/routes";
@@ -42,30 +41,23 @@ export default function EventRegisterCard({ event }: EventRegisterCardProps) {
         )}
       </p>
 
-      {event.unstopUrl ? (
-        <a
-          href={event.unstopUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            trackEvent("event_register_click", {
-              category: "funnel",
-              label: `unstop:${event.slug}`,
-              meta: { slug: event.slug },
-            })
-          }
-          className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[3px] bg-white font-satoshi text-[14.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
-        >
-          {register.moreInfoLabel}
-          <ArrowUpRight className="size-4" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      ) : (
-        <Button href={ROUTES.signup} variant="primary" size="sm" className="w-full gap-[4px] !text-[15px] !font-bold">
-          {register.ctaLabel}
-          <ArrowUpRight className="size-4" />
-        </Button>
-      )}
+      <a
+        href={event.unstopUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackEvent("event_register_click", {
+            category: "funnel",
+            label: `unstop:${event.slug}`,
+            meta: { slug: event.slug },
+          })
+        }
+        className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[3px] bg-white font-satoshi text-[14.5px] font-semibold text-[#040c24] transition-colors hover:bg-[#dfe8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"
+      >
+        {register.ctaLabel}
+        <ArrowUpRight className="size-4" />
+        <span className="sr-only"> on Unstop (opens in a new tab)</span>
+      </a>
 
       <Link
         href={ROUTES.passes}

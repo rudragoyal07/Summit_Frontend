@@ -1,24 +1,34 @@
-// Event images — the ONE place to update when an event goes live.
-//   cardImage → image on the event's card in the home page Events grid
-//   banner    → banner at the top of the event's own page (/events/<slug>)
-// Paths are relative to public/ (e.g. "/workshop-brain.webp" = public/workshop-brain.webp).
+import type { EventSlug } from "@/data/eventLinks";
 
-export const COMING_SOON_IMAGE = "/workshop-brain.webp";
-
-export interface EventMedia {
+// Use the event's own Unstop artwork. The portrait poster is from E-Cell IIT Roorkee.
+interface EventMedia {
   cardImage: string;
-  banner: string;
+  wideBanner?: string;
 }
 
-export const EVENT_MEDIA: Record<string, EventMedia> = {
-  ideastorm: { cardImage: COMING_SOON_IMAGE, banner: "/images/event-details/event-banner-brain.webp" },
-  productathon: { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE },
-  "case-quest": { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE },
-  dataforge: { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE },
-  "mind-the-product": { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE },
-  "coming-soon": { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE },
+export const EVENT_MEDIA: Record<EventSlug, EventMedia> = {
+  "ideastorm": {
+    cardImage: "/images/event-details/ideastorm-card.png",
+    wideBanner: "/images/event-details/ideastorm-banner.png",
+  },
+  // https://www.instagram.com/p/DhBVnm4qfGO/
+  "mind-the-product": {
+    cardImage: "/images/event-details/mind-the-product-card.jpeg",
+  },
+  "case-quest": {
+    cardImage: "/images/event-details/case-quest-card.png",
+    wideBanner: "/images/event-details/case-quest-banner.png",
+  },
+  "dataforge": {
+    cardImage: "/images/event-details/dataforge-card.png",
+    wideBanner: "/images/event-details/dataforge-banner.png",
+  },
+  // Temporary artwork until the Productathon poster is ready.
+  "productathon": {
+    cardImage: "/workshop-brain.webp",
+  },
+  "build-and-break": {
+    cardImage: "/images/event-details/build-and-break-card.jpeg",
+    wideBanner: "/images/event-details/build-and-break-banner.png",
+  },
 };
-
-export function getEventMedia(slug: string): EventMedia {
-  return EVENT_MEDIA[slug] ?? { cardImage: COMING_SOON_IMAGE, banner: COMING_SOON_IMAGE };
-}
