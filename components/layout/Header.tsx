@@ -31,7 +31,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState<string>(ROUTES.events);
   const [loggedIn, setLoggedIn] = useState(false);
-  const [userInitials, setUserInitials] = useState("");
   const [hasActivePass, setHasActivePass] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const isAuthPage = pathname.startsWith("/signup") || pathname.startsWith("/login");
@@ -85,14 +84,11 @@ export default function Header() {
       const sess = getStoredSession();
       setLoggedIn(Boolean(sess));
       if (sess?.user) {
-        const parts = (sess.user.fullName || sess.user.email || "").trim().split(/\s+/);
-        setUserInitials(((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "ES");
         const paid =
           (sess.user.paymentStatus || "").toLowerCase() === "success" ||
           (sess.user.passTier && sess.user.passTier !== "none");
         setHasActivePass(Boolean(paid));
       } else {
-        setUserInitials("");
         setHasActivePass(false);
       }
     };
@@ -168,9 +164,6 @@ export default function Header() {
               title={hasActivePass ? "Dashboard · Active Pass" : "Dashboard · Pass Pending"}
               className="inline-flex h-[40px] items-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3.5 font-satoshi text-[13.5px] font-medium text-white transition-colors hover:border-[#b3c7ff]/60 hover:bg-white/[0.08]"
             >
-              <span className="inline-flex size-[22px] items-center justify-center rounded-full bg-white/[0.12] font-geist-mono text-[10px] font-semibold text-[#dfe8ff]">
-                {userInitials || "ES"}
-              </span>
               <span>Dashboard</span>
               <span
                 aria-label={hasActivePass ? "Active Pass" : "No Pass Yet"}
