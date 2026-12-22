@@ -7,21 +7,25 @@ import type { Event } from "@/data/events";
 
 export default function EventCard({ event, liveRegistered }: { event: Event; liveRegistered?: string }) {
   const { registered, url } = UNSTOP_LISTINGS[event.slug];
-  const portrait = event.slug === "mind-the-product";
-  const { cardImage } = EVENT_MEDIA[event.slug];
+  const { cardImage, portrait } = EVENT_MEDIA[event.slug];
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#0a1122] transition-[border-color,box-shadow,transform] duration-500 hover:border-[#b3c7ff]/40 hover:shadow-[0_8px_32px_#1f5cff30] motion-safe:hover:-translate-y-1.5">
       <div className="relative aspect-[7/4] overflow-hidden bg-[radial-gradient(ellipse_at_bottom,#00719a,#051c44_57%,#010420)]">
-        {/* Frame the title and face from the portrait poster inside a landscape card. */}
-        <div className={portrait ? "absolute inset-y-0 inset-x-[12.25%] [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]" : "absolute inset-0"}>
+        <div
+          className="absolute inset-0"
+          style={portrait ? {
+            insetInline: portrait.cardInset,
+            maskImage: `linear-gradient(to right, transparent, black ${portrait.edgeFade}, black calc(100% - ${portrait.edgeFade}), transparent)`,
+          } : undefined}
+        >
           <Image
             src={cardImage}
             alt=""
             fill
             sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
             className="pointer-events-none object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.015]"
-            style={portrait ? { objectPosition: "center 24%" } : undefined}
+            style={{ objectPosition: portrait?.cardPosition }}
           />
         </div>
       </div>

@@ -4,6 +4,7 @@ import EventKeyInfo from "@/components/event-details/EventKeyInfo";
 import EventSection from "@/components/event-details/EventSection";
 import EventStageList from "@/components/event-details/EventStageList";
 import { ED_ICONS, type EventDetails } from "@/data/eventDetails";
+import { EVENT_MEDIA } from "@/data/eventMedia";
 import SplitText from "@/components/ui/SplitText";
 import EventPassBanner from "@/components/event-details/EventPassBanner";
 
@@ -14,9 +15,11 @@ interface EventMainColumnProps {
 const glassCard = "rounded-[6px] border border-solid border-white/[0.1] bg-white/[0.025]";
 
 export default function EventMainColumn({ event }: EventMainColumnProps) {
+  const { portrait } = EVENT_MEDIA[event.slug];
+
   return (
     <div className="flex w-full min-w-0 flex-col items-start gap-[32px]">
-      {event.slug === "mind-the-product" ? (
+      {portrait ? (
         <div className="relative isolate flex w-full justify-center overflow-hidden rounded-md bg-[#030b26]">
           <div
             aria-hidden="true"
@@ -26,8 +29,8 @@ export default function EventMainColumn({ event }: EventMainColumnProps) {
           <Image
             src={event.banner.src}
             alt={event.banner.alt}
-            width={1080}
-            height={1349}
+            width={portrait.width}
+            height={portrait.height}
             priority
             className="h-auto max-h-[65svh] w-auto max-w-full object-contain"
           />
