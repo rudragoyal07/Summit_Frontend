@@ -1,13 +1,61 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import EventCard from "@/components/home/EventCard";
 import { formatRegistrationCount, useUnstopStats } from "@/lib/useUnstopStats";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { EVENTS } from "@/data/events";
+
+// These previews only appear on the homepage. They have no Unstop listing or detail route.
+const ON_SPOT_EVENTS = [
+  {
+    slug: "investopedia",
+    title: "Invest-O-Pedia",
+    brief: "Read the market and choose where to invest. Which opportunities are worth the risk?",
+  },
+  {
+    slug: "ipl-auction",
+    title: "IPL Auction",
+    brief: "Bid for players and build a balanced cricket squad before your auction budget runs out.",
+  },
+];
+
+const HOME_EVENTS = [...EVENTS, ...ON_SPOT_EVENTS];
+
+function searchKey(text: string) {
+  return text.toLowerCase().replace(/[\s-]+/g, "");
+}
+
+function OnSpotEventCard({ event }: { event: (typeof ON_SPOT_EVENTS)[number] }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#0a1122] lg:flex-row">
+      <div className="relative aspect-[7/4] overflow-hidden lg:aspect-auto lg:w-[35%] lg:shrink-0">
+        <Image
+          src="/workshop-brain.webp"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 220px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.015]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1122] via-transparent lg:bg-gradient-to-l" />
+      </div>
+      <div className="flex flex-1 flex-col justify-center gap-2 p-5 lg:pl-3 xl:py-7 xl:pr-7">
+        <p className="flex items-center gap-1.5 font-satoshi text-[13px] font-medium text-[#b3c7ff]">
+          <MapPin aria-hidden="true" className="size-4 shrink-0" />
+          On-the-spot event · IIT Roorkee
+        </p>
+        <h3 className="font-satoshi text-[21px] font-medium leading-tight text-white xl:text-[22px]">
+          {event.title}
+        </h3>
+        <p className="font-satoshi text-[15px] leading-relaxed text-white/75">{event.brief}</p>
+      </div>
+    </article>
+  );
+}
 
 function SectionFrame() {
   return (
@@ -25,8 +73,8 @@ export default function EventsSection() {
   const [query, setQuery] = useState("");
   const unstopStats = useUnstopStats();
   const reduce = useReducedMotion();
-  const term = query.trim().toLowerCase();
-  const results = EVENTS.filter(event => event.title.toLowerCase().includes(term));
+  const term = searchKey(query);
+  const results = HOME_EVENTS.filter(event => searchKey(event.title).includes(term));
 
   return (
     <section id="events" aria-labelledby="events-heading" className="relative w-full scroll-mt-[96px] py-16 lg:pb-16 lg:pt-20">
@@ -51,25 +99,39 @@ export default function EventsSection() {
           </label>
         </div>
 
-        <ul id="event-results" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+        <ul id="event-results" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-6">
           <AnimatePresence initial={false} mode="popLayout">
             {results.map((event, i) => (
               <motion.li
                 key={event.slug}
+                className={"brief" in event ? "lg:col-span-3" : "lg:col-span-2"}
                 initial={reduce ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 transition={{ duration: 0.55, delay: reduce || term ? 0 : (i % 3) * 0.06, ease: EASE_OUT_EXPO }}
               >
-                <EventCard event={event} liveRegistered={unstopStats[event.slug]?.registered ? formatRegistrationCount(unstopStats[event.slug].registered) : undefined} />
+                {"brief" in event ? (
+                  <OnSpotEventCard event={event} />
+                ) : (
+                  <EventCard
+                    event={event}
+                    liveRegistered={unstopStats[event.slug]?.registered ? formatRegistrationCount(unstopStats[event.slug].registered) : undefined}
+                  />
+                )}
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
 
+        {!term && (
+          <p className="mt-8 text-center font-satoshi text-base font-medium text-[#b3c7ff] sm:text-lg">
+            More events coming soon
+          </p>
+        )}
+
         {term && (
           <p role="status" className={results.length ? "sr-only" : "py-14 text-center text-[#b3c7ff]"}>
-            {results.length ? `${results.length} matching events` : "No matching events. Try another name."}
+            {results.length ? `${results.length} matching event${results.length === 1 ? "" : "s"}` : "No matching events. Try another name."}
           </p>
         )}
       </div>
