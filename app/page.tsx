@@ -132,8 +132,11 @@ export default function HomePage() {
         <TravelAndCalendarBand />
         <FaqSection />
       </div>
-      <WhatsAppFloat />
-      <StickyMobileCta />
+      {/* Pin both actions to the viewport until the end of main, clear of the footer. */}
+      <div className="pointer-events-none sticky bottom-0 z-40 -mt-16 flex flex-col items-end gap-3 md:pb-6">
+        <WhatsAppFloat />
+        <StickyMobileCta />
+      </div>
     </PageShell>
   );
 }

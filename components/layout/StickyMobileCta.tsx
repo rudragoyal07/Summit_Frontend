@@ -21,8 +21,8 @@ export default function StickyMobileCta() {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.14] bg-[#040a1d]/95 px-4 py-2.5 backdrop-blur-md transition-transform duration-300 md:hidden ${
-        visible ? "translate-y-0" : "pointer-events-none translate-y-full"
+      className={`w-full border-t border-white/[0.14] bg-[#040a1d]/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 md:hidden ${
+        visible ? "pointer-events-auto translate-y-0" : "pointer-events-none translate-y-full"
       }`}
     >
       <div className="mx-auto flex max-w-[600px] items-center justify-between gap-3">
