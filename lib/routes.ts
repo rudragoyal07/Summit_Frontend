@@ -6,6 +6,7 @@ export const ROUTES = {
   workshops: "/#workshops",
   experiences: "/#experiences",
   startupExpo: "/startup-expo",
+  internshipFair: "/internship-and-job-fair",
   generalChampionship: "/general-championship",
   sponsors: "/sponsors",
   passes: "/passes",

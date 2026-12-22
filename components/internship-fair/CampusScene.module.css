@@ -1,0 +1,71 @@
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 533;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 51% 50%, #ffbd8e 0%, #ac91ce 14%, #446acc 30%, transparent 58%),
+    url("/images/home/hero-citadel-horizon.jpg") center / cover;
+  mask-image: linear-gradient(transparent, black 17% 71%, transparent 99%),
+    linear-gradient(90deg, transparent, black 23% 85%, transparent);
+  mask-composite: intersect;
+}
+
+.scene > * { position: absolute; }
+.campus, .light { inset: 0; width: 100%; height: 100%; }
+.campus {
+  --cutout: url("/images/internship-fair/campus.png");
+  background:
+    linear-gradient(transparent 45%, #10163c44 65%, #051539ef 90%),
+    radial-gradient(ellipse at 51% 56%, #ffdeac 0%, #a9c6ff 17%, #5671c4 34%, #10245b 55%),
+    var(--cutout) center / cover;
+  background-blend-mode: normal, multiply, normal;
+  mask: var(--cutout) center / cover;
+}
+.moon {
+  width: 7%;
+  aspect-ratio: 1;
+  top: 18%;
+  right: 24%;
+  border-radius: 50%;
+  background: url("/images/home/hero-moon.svg") center / contain no-repeat;
+  box-shadow: 0 0 18px #fff6e5b3, 0 0 70px 20px #729fff77;
+}
+.comet {
+  top: 6%;
+  left: 28%;
+  width: 26%;
+  aspect-ratio: 810 / 565;
+  background: url("/images/home/hero-shooting-star.webp") center / contain no-repeat;
+}
+.light { mix-blend-mode: screen; }
+.trail { stroke-dasharray: 18 82; }
+.mist {
+  width: 114%;
+  height: 52%;
+  left: -7%;
+  bottom: 1%;
+  background: url("/images/home/hero-clouds.webp") center bottom / 100% 100% no-repeat;
+  opacity: .74;
+  mask-image: linear-gradient(black 56%, transparent 98%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mist { animation: drift 16s ease-in-out infinite alternate; }
+  .glow, .moon { animation: pulse 3s ease-in-out infinite alternate; }
+  .comet { animation: shoot 9s ease-in-out infinite; }
+  .trail { animation: travel 3.6s linear infinite; }
+}
+@keyframes drift {
+  from { transform: translate3d(-4%, 2%, 0); }
+  to { transform: translate3d(4%, -4%, 0); }
+}
+@keyframes pulse { from { opacity: .58; } to { opacity: 1; } }
+@keyframes shoot {
+  0% { transform: translate(46%, -44%); opacity: 0; }
+  20% { opacity: 1; }
+  60% { transform: translate(-16%, 17%); opacity: .84; }
+  82%, 100% { transform: translate(-36%, 42%); opacity: 0; }
+}
+@keyframes travel { to { stroke-dashoffset: -100; } }

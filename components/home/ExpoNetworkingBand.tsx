@@ -1,12 +1,10 @@
-// Home "Flagship Experiences" 2x2 visual grid:
-// - Startup Expo & General Championship redirect to their dedicated pages.
-// - Networking Lounge & Pitch on Wheels are self-contained visual cards with zero redirect.
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import CampusScene from "@/components/internship-fair/CampusScene";
 import { EASE_OUT_EXPO } from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import { ROUTES } from "@/lib/routes";
@@ -15,7 +13,7 @@ interface ExperienceCardData {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   imagePosition?: string;
   href?: string;
   ctaLabel?: string;
@@ -43,6 +41,14 @@ const EXPERIENCES: ExperienceCardData[] = [
     ctaLabel: "Explore General Championship",
   },
   {
+    id: "internship-fair",
+    title: "Internship & Job Fair",
+    description:
+      "Meet teams hiring for summer and winter internships and full-time roles. See past recruiters and find out how screening and interviews work.",
+    href: ROUTES.internshipFair,
+    ctaLabel: "Explore the fair",
+  },
+  {
     id: "networking-lounge",
     title: "Networking Lounge",
     description:
@@ -60,7 +66,18 @@ const EXPERIENCES: ExperienceCardData[] = [
   },
 ];
 
-function CardBackdrop({ image, imagePosition }: { image: string; imagePosition?: string }) {
+function CardBackdrop({ image, imagePosition }: { image?: string; imagePosition?: string }) {
+  if (!image) {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute right-[-18%] top-1/2 w-[105%] -translate-y-1/2 opacity-40 sm:right-[-10%] sm:w-[80%] sm:opacity-60 lg:right-[-3%] lg:w-[58%] lg:opacity-100">
+          <CampusScene />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050b1f] via-[#050b1f]/50 to-transparent lg:via-[#050b1f]/10" />
+      </div>
+    );
+  }
+
   return (
     <>
       <Image
@@ -101,7 +118,7 @@ export default function ExpoNetworkingBand() {
             <SplitText text="Flagship Experiences" />
           </h2>
           <p className="mt-3 font-rubik text-[15.5px] leading-[1.6] text-white/60">
-            Four signature spaces across the IIT Roorkee campus during E-Summit&apos;27.
+            Five signature experiences across the IIT Roorkee campus during E-Summit&apos;27.
           </p>
         </div>
 
@@ -118,7 +135,7 @@ export default function ExpoNetworkingBand() {
 
             if (item.href) {
               return (
-                <motion.div key={item.id} {...motionProps} className="h-full">
+                <motion.div key={item.id} {...motionProps} className={item.id === "internship-fair" ? "h-full lg:col-span-2" : "h-full"}>
                   <Link
                     href={item.href}
                     className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#050b1f] p-8 transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#b3c7ff]/45 sm:p-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3c7ff]"

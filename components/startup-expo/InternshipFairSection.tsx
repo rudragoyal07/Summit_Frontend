@@ -55,7 +55,12 @@ export default function InternshipFairSection() {
       <section id="internship-fair" aria-labelledby="internship-fair-heading" className="mt-14 scroll-mt-[110px]">
         <Reveal className="grid gap-8 rounded-lg border border-white/15 bg-gradient-to-br from-[#001256]/85 via-[#060e28] to-[#040a1d] p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
           <div>
-            <h3 id="internship-fair-heading" className="text-3xl font-bold sm:text-4xl">Internship &amp; Job Fair</h3>
+            <h3 id="internship-fair-heading" className="text-3xl font-bold sm:text-4xl">
+              <Link href={ROUTES.internshipFair} className="group inline-flex items-center gap-2 rounded hover:text-[#b3c7ff] focus-visible:outline-2 focus-visible:outline-offset-4">
+                Internship &amp; Job Fair
+                <ArrowUpRight aria-hidden="true" className="size-6 shrink-0 text-[#b3c7ff] transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1" />
+              </Link>
+            </h3>
             <p className={styles.intro}>
               Meet startup teams hiring for internships and full-time roles. Offers in 2026 spanned AI,
               software, product management, consulting, finance and marketing.

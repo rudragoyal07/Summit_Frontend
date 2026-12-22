@@ -71,7 +71,10 @@ export default function ExpoHero() {
         <Reveal delay={0.45}>
         <p className="mt-[8px] max-w-[620px] font-rubik text-[16px] font-normal leading-[1.55] text-[rgba(255,255,255,0.75)] sm:text-[18px] lg:mt-px lg:max-w-[500px] xl:max-w-[560px] min-[1440px]:max-w-[620px]">
           For three days, founders turn IIT Roorkee into a live showcase of their work. Try the products,
-          pitch to investors or meet the team behind your next internship.
+          pitch to investors or meet hiring teams at the{" "}
+          <Link href={ROUTES.internshipFair} className="text-[#c3d7ff] underline decoration-[#89b5ff]/60 underline-offset-4 hover:text-white">
+            Internship &amp; Job Fair
+          </Link>.
         </p>
         </Reveal>
         <Reveal delay={0.6} className="mt-[32px] grid gap-3 min-[375px]:grid-cols-2 sm:flex sm:items-start">
